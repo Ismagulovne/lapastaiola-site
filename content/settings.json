@@ -62,5 +62,16 @@
     "en",
     "it",
     "es"
-  ]
+  ],
+  "analytics": {
+    "ga4_id": "",
+    "ads_id": "",
+    "ads_labels": {
+      "call": "",
+      "email": "",
+      "directions": "",
+      "catering": "",
+      "meal_kits": ""
+    }
+  }
 }

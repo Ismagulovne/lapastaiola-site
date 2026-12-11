@@ -46,7 +46,7 @@
       collections_title: "Collections", collections_hint: "Collections group products on the Shop page. Use the arrows to change the order of products.",
       c_title: "Name", c_desc: "Description", c_show: "Show on the Shop page", c_products: "Products in this collection", c_add_product: "Add a product…", up: "Move up", down: "Move down", remove: "Remove",
       pages_title: "Page texts", pages_hint: "Texts of each page. Fields marked “Google” are what search engines show.",
-      page_names: { home: "Home page", shop: "Shop", contact: "Contact & ordering", about: "About us", our_shop: "Our shop", classes: "Pasta classes", catering: "Catering", meal_kits: "Meal kits", not_found: "Page not found (404)" },
+      page_names: { home: "Home page", shop: "Shop", contact: "Contact & ordering", about: "About us", our_shop: "Our shop", classes: "Pasta classes", catering: "Catering", meal_kits: "Meal kits", privacy: "Privacy policy", not_found: "Page not found (404)" },
       strings_title: "Interface texts", strings_hint: "Buttons, menu items and small labels used on every page, in all languages at once.",
       help_title: "Help",
       help: [
@@ -95,7 +95,7 @@
       collections_title: "Коллекции", collections_hint: "Коллекции группируют товары на странице магазина. Стрелками меняется порядок товаров.",
       c_title: "Название", c_desc: "Описание", c_show: "Показывать на странице магазина", c_products: "Товары в коллекции", c_add_product: "Добавить товар…", up: "Выше", down: "Ниже", remove: "Убрать",
       pages_title: "Тексты страниц", pages_hint: "Тексты каждой страницы. Поля с пометкой «Google» показываются в поисковиках.",
-      page_names: { home: "Главная", shop: "Магазин", contact: "Контакты и заказ", about: "О нас", our_shop: "Наш магазин", classes: "Мастер-классы", catering: "Кейтеринг", meal_kits: "Наборы-ужины", not_found: "Страница не найдена (404)" },
+      page_names: { home: "Главная", shop: "Магазин", contact: "Контакты и заказ", about: "О нас", our_shop: "Наш магазин", classes: "Мастер-классы", catering: "Кейтеринг", meal_kits: "Наборы-ужины", privacy: "Политика конфиденциальности", not_found: "Страница не найдена (404)" },
       strings_title: "Надписи интерфейса", strings_hint: "Кнопки, пункты меню и мелкие подписи на всех страницах, сразу на всех языках.",
       help_title: "Справка",
       help: [
@@ -125,7 +125,7 @@
       catering_title: ["Карточка кейтеринга: заголовок"], catering_text: ["Карточка кейтеринга: текст"], mealkits_title: ["Карточка наборов: заголовок"], mealkits_text: ["Карточка наборов: текст"], visit_title: ["Заголовок «Приходите к нам»"],
       review_1: ["Отзыв 1"], review_1_author: ["Автор отзыва 1"], review_2: ["Отзыв 2"], review_2_author: ["Автор отзыва 2"], review_3: ["Отзыв 3"], review_3_author: ["Автор отзыва 3"] }
   };
-  const PAGE_PATHS = { home: "/", shop: "/collections/all/", contact: "/pages/contact-us/", about: "/pages/about-us/", our_shop: "/pages/our-shop/", classes: "/pages/book-master-class-1/", catering: "/pages/caterings-1/", meal_kits: "/pages/meal-kits/", not_found: "/404.html" };
+  const PAGE_PATHS = { home: "/", shop: "/collections/all/", contact: "/pages/contact-us/", about: "/pages/about-us/", our_shop: "/pages/our-shop/", classes: "/pages/book-master-class-1/", catering: "/pages/caterings-1/", meal_kits: "/pages/meal-kits/", privacy: "/pages/privacy-policy/", not_found: "/404.html" };
 
   // ---------------------------------------------------------------- state
   const store = (() => { try { return window.localStorage; } catch { return null; } })();
