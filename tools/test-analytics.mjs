@@ -54,6 +54,7 @@ const withTag = b => b.pages.filter(f => readFileSync(f, "utf8").includes("/tag.
   ok(b.read("it/pages/privacy-policy/index.html").includes("Google Analytics"), "IT privacy falls back to English text");
   ok(b.read("policies/privacy-policy/index.html").includes("pages/privacy-policy/"), "old Shopify privacy URL redirects");
   ok(!b.read("admin/index.html").includes("tag.js"), "admin page has no tag");
+  ok((b.read("pages/book-master-class-1/index.html").match(/data-lead="classes"/g) || []).length === 2, "class booking links marked");
   b.cleanup();
 }
 { // 3. hostile / malformed IDs are dropped, never reach the HTML
@@ -90,7 +91,7 @@ function runTag({ dataset, gpc = false, readyState = "loading" }) {
   vm.runInNewContext(TAG, window);
   const calls = () => (window.dataLayer || []).map(a => Array.from(a));
   const fire = (t, target) => (listeners[t] || []).forEach(fn => fn({ target }));
-  const link = href => ({ closest: () => ({ getAttribute: () => href }) });
+  const link = (href, lead = null) => ({ closest: () => ({ getAttribute: n => (n === "href" ? href : n === "data-lead" ? lead : null) }) });
   const form = (valid, kind) => ({ matches: s => s === "form.request", checkValidity: () => valid, dataset: kind ? { kind } : {} });
   return { window, calls, fire, link, form, appended, winListeners };
 }
@@ -101,7 +102,7 @@ function runTag({ dataset, gpc = false, readyState = "loading" }) {
   }
 }
 { // events and conversions
-  const t = runTag({ dataset: { ga4: "G-ABC123XYZ9", ads: "AW-1234567890", labels: '{"call":"CALL1","catering":"CAT1"}' } });
+  const t = runTag({ dataset: { ga4: "G-ABC123XYZ9", ads: "AW-1234567890", labels: '{"call":"CALL1","catering":"CAT1","classes":"CLS1"}' } });
   ok(t.appended.length === 0 && t.winListeners.load?.length === 1, "gtag.js waits for page load");
   t.winListeners.load[0]();
   ok(t.appended.length === 1 && t.appended[0].src.includes("id=G-ABC123XYZ9") && t.appended[0].async, "gtag.js loaded async after load");
@@ -112,6 +113,8 @@ function runTag({ dataset, gpc = false, readyState = "loading" }) {
   t.fire("click", t.link("mailto:info@lapastaiola.co?subject=x"));
   t.fire("click", t.link("https://www.google.com/maps/search/?api=1&query=x"));
   t.fire("click", t.link("/collections/all/"));
+  t.fire("click", t.link("mailto:info@lapastaiola.co?subject=class", "classes"));
+  t.fire("click", t.link("/pages/book-master-class-1/", "classes"));
   t.fire("click", { closest: () => null });
   t.fire("click", {});
   t.fire("submit", t.form(true, "catering"));
@@ -121,9 +124,9 @@ function runTag({ dataset, gpc = false, readyState = "loading" }) {
   t.fire("submit", null);
   const ev = t.calls().slice(base);
   const names = ev.map(c => c[1] === "conversion" ? "conv:" + c[2].send_to : c[1]);
-  ok(JSON.stringify(names) === JSON.stringify(["click_call", "conv:AW-1234567890/CALL1", "click_email", "click_directions", "generate_lead", "conv:AW-1234567890/CAT1", "generate_lead"]),
+  ok(JSON.stringify(names) === JSON.stringify(["click_call", "conv:AW-1234567890/CALL1", "click_email", "click_directions", "generate_lead", "conv:AW-1234567890/CLS1", "generate_lead", "conv:AW-1234567890/CAT1", "generate_lead"]),
     "event sequence " + JSON.stringify(names));
-  ok(ev.find(c => c[1] === "generate_lead")[2].form === "catering", "lead carries form kind");
+  ok(ev.filter(c => c[1] === "generate_lead").map(c => c[2].form).join() === "classes,catering,meal_kits", "leads carry their kind");
 }
 { // GPC denies ad storage; malformed labels don't crash; Ads-only setup
   const t = runTag({ dataset: { ads: "AW-1234567890", labels: "{broken" }, gpc: true, readyState: "complete" });

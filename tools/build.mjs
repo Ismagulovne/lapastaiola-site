@@ -418,12 +418,12 @@ for (const lang of LANGS) {
   <p class="lead">${esc(P("classes", "lead", lang))}</p>
   <div class="order-box">
     <p><strong>${esc(classProduct ? tr(classProduct.title, lang) : P("classes", "title", lang))}</strong> · ${classProduct ? priceLabel(classProduct, lang) : ""} ${esc(P("classes", "price_line", lang))}</p>
-    <div class="actions"><a class="pill" href="${mailto(P("classes", "email_subject", lang), P("classes", "email_body", lang))}">${esc(P("classes", "button", lang))}</a><a class="pill pill-outline" href="tel:${tel}">${esc(S("call", lang))} ${esc(settings.phone)}</a></div>
+    <div class="actions"><a class="pill" data-lead="classes" href="${mailto(P("classes", "email_subject", lang), P("classes", "email_body", lang))}">${esc(P("classes", "button", lang))}</a><a class="pill pill-outline" href="tel:${tel}">${esc(S("call", lang))} ${esc(settings.phone)}</a></div>
   </div>
   <div class="rte">${P("classes", "body_html", lang)}</div>
   <div class="split split-tight">
     <img src="/img/kids-class.jpg" alt="" loading="lazy" decoding="async" width="1000" height="750" sizes="(max-width: 819px) 92vw, 380px">
-    <div><h2>${esc(P("classes", "kids_title", lang))}</h2><div class="rte">${P("classes", "kids_html", lang)}</div><p><a href="mailto:${settings.email}">${esc(settings.email)}</a></p></div>
+    <div><h2>${esc(P("classes", "kids_title", lang))}</h2><div class="rte">${P("classes", "kids_html", lang)}</div><p><a data-lead="classes" href="mailto:${settings.email}">${esc(settings.email)}</a></p></div>
   </div>
 </div></section>`
   });

@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const FILE = join(dirname(fileURLToPath(import.meta.url)), "..", "content", "settings.json");
-const KEYS = ["call", "email", "directions", "catering", "meal_kits"];
+const KEYS = ["call", "email", "directions", "catering", "meal_kits", "classes"];
 const s = JSON.parse(readFileSync(FILE, "utf8"));
 const an = s.analytics ||= { ga4_id: "", ads_id: "", ads_labels: {} };
 an.ads_labels ||= {};

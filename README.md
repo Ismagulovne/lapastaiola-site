@@ -52,11 +52,11 @@ All tools use Node's standard library only (no `npm install`).
 
 ## Analytics (Google tag)
 
-- IDs live in `content/settings.json` → `analytics`: `ga4_id` (`G-…`), `ads_id` (`AW-…`) and `ads_labels` (Google Ads conversion labels for `call`, `email`, `directions`, `catering`, `meal_kits`).
+- IDs live in `content/settings.json` → `analytics`: `ga4_id` (`G-…`), `ads_id` (`AW-…`) and `ads_labels` (Google Ads conversion labels for `call`, `email`, `directions`, `catering`, `meal_kits`, `classes`).
 - While both IDs are empty the site loads no tracking at all, and the privacy page says so. Invalid IDs are ignored with a warning at build time.
 - When an ID is set, every public page gets `static/assets/tag.js` (deferred). It loads Google's `gtag.js` only after the page has loaded and sends these events:
   - `click_call`, `click_email` and `click_directions` for phone, email and Google Maps links;
-  - `generate_lead` for valid submits of the catering and meal-kit forms.
+  - `generate_lead` for valid submits of the catering and meal-kit forms, and for the class booking email links (`data-lead="classes"`).
 
   Each event also fires the matching Ads conversion when its label is set. Browsers with Global Privacy Control get no ad cookies. The admin panel never loads the tag.
 - Privacy policy: `/pages/privacy-policy/`, texts in `content/pages.json` → `privacy`. The cookies section switches automatically with the tag. The old Shopify `/policies/privacy-policy` URL redirects there.

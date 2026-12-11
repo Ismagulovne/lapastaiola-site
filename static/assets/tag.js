@@ -41,11 +41,14 @@
     if (!a) return;
     const href = a.getAttribute("href") || "";
     const params = { link_page: location.pathname };
+    const lead = a.getAttribute("data-lead");
     if (/^tel:/i.test(href)) track("click_call", params, "call");
+    else if (lead && /^mailto:/i.test(href)) track("generate_lead", { form: lead, link_page: location.pathname }, lead);
     else if (/^mailto:/i.test(href)) track("click_email", params, "email");
     else if (MAPS.test(href)) track("click_directions", params, "directions");
   }, true);
 
+  // Booking links with data-lead (pasta classes) count as leads, not plain email clicks.
   // Request forms (catering, meal kits) open the visitor's email app; count only valid submits.
   document.addEventListener("submit", e => {
     const f = e.target;
