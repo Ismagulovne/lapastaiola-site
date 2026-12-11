@@ -60,6 +60,7 @@ All tools use Node's standard library only (no `npm install`).
 
   Each event also fires the matching Ads conversion when its label is set. Browsers with Global Privacy Control get no ad cookies. The admin panel never loads the tag.
 - Privacy policy: `/pages/privacy-policy/`, texts in `content/pages.json` → `privacy`. The cookies section switches automatically with the tag. The old Shopify `/policies/privacy-policy` URL redirects there.
+- Set IDs: `node tools/set-analytics.mjs --ga4 G-… --ads AW-… --label call=… --label catering=…` (validates, then writes settings.json).
 - Tests: `node tools/test-analytics.mjs` (also runs in CI before every deploy).
 
 ## Domains and DNS
