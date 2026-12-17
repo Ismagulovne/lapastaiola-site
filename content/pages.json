@@ -337,28 +337,44 @@
   },
   "privacy": {
     "title": {
-      "en": "Privacy policy"
+      "en": "Privacy policy",
+      "it": "Informativa sulla privacy",
+      "es": "Política de privacidad"
     },
     "description": {
-      "en": "How La Pastaiola in Basalt, Colorado handles your information, cookies and analytics on lapastaiola.co."
+      "en": "How La Pastaiola in Basalt, Colorado handles your information, cookies and analytics on lapastaiola.co.",
+      "it": "Come La Pastaiola di Basalt, Colorado, tratta le vostre informazioni, i cookie e le statistiche su lapastaiola.co.",
+      "es": "Cómo La Pastaiola en Basalt, Colorado, maneja tu información, las cookies y la analítica en lapastaiola.co."
     },
     "heading": {
-      "en": "Privacy policy"
+      "en": "Privacy policy",
+      "it": "Informativa sulla privacy",
+      "es": "Política de privacidad"
     },
     "updated": {
-      "en": "Last updated: December 12, 2026"
+      "en": "Last updated: December 12, 2026",
+      "it": "Ultimo aggiornamento: 12 dicembre 2026",
+      "es": "Última actualización: 12 de diciembre de 2026"
     },
     "intro_html": {
-      "en": "<p>This page explains what information La Pastaiola (Hospitality Adventure LLC) collects on lapastaiola.co and how we use it.</p><h2>What we collect</h2><p>This website has no accounts, no online checkout and no database. The order and request forms do not send anything by themselves: they open your own email app with a pre-filled message, and we receive your details only if you choose to send that email. We use them only to answer you and handle your order or event. When you call or email us, we use your number and address for the same purpose.</p><p>We do not sell or rent your personal information.</p>"
+      "en": "<p>This page explains what information La Pastaiola (Hospitality Adventure LLC) collects on lapastaiola.co and how we use it.</p><h2>What we collect</h2><p>This website has no accounts, no online checkout and no database. The order and request forms do not send anything by themselves: they open your own email app with a pre-filled message, and we receive your details only if you choose to send that email. We use them only to answer you and handle your order or event. When you call or email us, we use your number and address for the same purpose.</p><p>We do not sell or rent your personal information.</p>",
+      "it": "<p>Questa pagina spiega quali informazioni La Pastaiola (Hospitality Adventure LLC) raccoglie su lapastaiola.co e come le utilizziamo.</p><h2>Cosa raccogliamo</h2><p>Questo sito non ha account, pagamenti online né database. I moduli di ordine e di richiesta non inviano nulla da soli: aprono la vostra app di posta con un messaggio già compilato, e riceviamo i vostri dati solo se decidete di inviare quell'email. Li usiamo solo per rispondervi e gestire il vostro ordine o evento. Quando ci chiamate o ci scrivete, usiamo il vostro numero e il vostro indirizzo per lo stesso scopo.</p><p>Non vendiamo né cediamo in affitto i vostri dati personali.</p>",
+      "es": "<p>Esta página explica qué información recopila La Pastaiola (Hospitality Adventure LLC) en lapastaiola.co y cómo la usamos.</p><h2>Qué recopilamos</h2><p>Este sitio no tiene cuentas, pago en línea ni base de datos. Los formularios de pedido y de solicitud no envían nada por sí solos: abren tu propia app de correo con un mensaje ya escrito, y recibimos tus datos solo si decides enviar ese correo. Los usamos únicamente para responderte y atender tu pedido o evento. Cuando nos llamas o nos escribes, usamos tu número y tu dirección con el mismo fin.</p><p>No vendemos ni alquilamos tu información personal.</p>"
     },
     "analytics_html": {
-      "en": "<h2>Cookies and analytics</h2><p>We use Google Analytics and Google Ads conversion tracking to understand how visitors use the site and whether our ads work. These tools set cookies (for example <code>_ga</code> and <code>_gcl_au</code>) and collect the pages you view, your device and browser type, your approximate location, and clicks on our phone number, email address, map link and request forms. They do not receive what you type in the forms.</p><p>Google processes this data under its own <a href=\"https://policies.google.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>.</p><h2>Your choices</h2><ul><li>If your browser sends a Global Privacy Control signal, we turn off advertising cookies automatically.</li><li>You can block or delete cookies in your browser settings.</li><li>You can turn off personalized ads in <a href=\"https://myadcenter.google.com/\" rel=\"noopener\" target=\"_blank\">Google My Ad Center</a>.</li><li>You can opt out of Google Analytics with the <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\" target=\"_blank\">Google Analytics opt-out browser add-on</a>.</li></ul>"
+      "en": "<h2>Cookies and analytics</h2><p>We use Google Analytics and Google Ads conversion tracking to understand how visitors use the site and whether our ads work. These tools set cookies (for example <code>_ga</code> and <code>_gcl_au</code>) and collect the pages you view, your device and browser type, your approximate location, and clicks on our phone number, email address, map link and request forms. They do not receive what you type in the forms.</p><p>Google processes this data under its own <a href=\"https://policies.google.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>.</p><h2>Your choices</h2><ul><li>If your browser sends a Global Privacy Control signal, we turn off advertising cookies automatically.</li><li>You can block or delete cookies in your browser settings.</li><li>You can turn off personalized ads in <a href=\"https://myadcenter.google.com/\" rel=\"noopener\" target=\"_blank\">Google My Ad Center</a>.</li><li>You can opt out of Google Analytics with the <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\" target=\"_blank\">Google Analytics opt-out browser add-on</a>.</li></ul>",
+      "it": "<h2>Cookie e statistiche</h2><p>Usiamo Google Analytics e il monitoraggio delle conversioni di Google Ads per capire come i visitatori usano il sito e se i nostri annunci funzionano. Questi strumenti impostano cookie (ad esempio <code>_ga</code> e <code>_gcl_au</code>) e raccolgono le pagine che visitate, il tipo di dispositivo e di browser, la vostra posizione approssimativa e i clic sul nostro numero di telefono, sull'indirizzo email, sul link alla mappa e sui moduli di richiesta. Non ricevono ciò che scrivete nei moduli.</p><p>Google tratta questi dati secondo la propria <a href=\"https://policies.google.com/privacy?hl=it\" rel=\"noopener\" target=\"_blank\">informativa sulla privacy</a>.</p><h2>Le vostre scelte</h2><ul><li>Se il vostro browser invia il segnale Global Privacy Control, disattiviamo automaticamente i cookie pubblicitari.</li><li>Potete bloccare o eliminare i cookie nelle impostazioni del browser.</li><li>Potete disattivare gli annunci personalizzati in <a href=\"https://myadcenter.google.com/?hl=it\" rel=\"noopener\" target=\"_blank\">Il mio Centro annunci di Google</a>.</li><li>Potete escludervi da Google Analytics con il <a href=\"https://tools.google.com/dlpage/gaoptout?hl=it\" rel=\"noopener\" target=\"_blank\">componente aggiuntivo del browser per la disattivazione di Google Analytics</a>.</li></ul>",
+      "es": "<h2>Cookies y analítica</h2><p>Usamos Google Analytics y el seguimiento de conversiones de Google Ads para entender cómo los visitantes usan el sitio y si nuestros anuncios funcionan. Estas herramientas instalan cookies (por ejemplo <code>_ga</code> y <code>_gcl_au</code>) y recopilan las páginas que ves, el tipo de dispositivo y navegador, tu ubicación aproximada y los clics en nuestro número de teléfono, correo electrónico, enlace al mapa y formularios de solicitud. No reciben lo que escribes en los formularios.</p><p>Google procesa estos datos según su propia <a href=\"https://policies.google.com/privacy?hl=es\" rel=\"noopener\" target=\"_blank\">política de privacidad</a>.</p><h2>Tus opciones</h2><ul><li>Si tu navegador envía la señal Global Privacy Control, desactivamos automáticamente las cookies publicitarias.</li><li>Puedes bloquear o borrar las cookies en la configuración de tu navegador.</li><li>Puedes desactivar los anuncios personalizados en <a href=\"https://myadcenter.google.com/?hl=es\" rel=\"noopener\" target=\"_blank\">Mi Centro de anuncios de Google</a>.</li><li>Puedes excluirte de Google Analytics con el <a href=\"https://tools.google.com/dlpage/gaoptout?hl=es\" rel=\"noopener\" target=\"_blank\">complemento de inhabilitación para navegadores de Google Analytics</a>.</li></ul>"
     },
     "no_analytics_html": {
-      "en": "<h2>Cookies and analytics</h2><p>This website does not use analytics or advertising cookies.</p>"
+      "en": "<h2>Cookies and analytics</h2><p>This website does not use analytics or advertising cookies.</p>",
+      "it": "<h2>Cookie e statistiche</h2><p>Questo sito non usa cookie analitici né pubblicitari.</p>",
+      "es": "<h2>Cookies y analítica</h2><p>Este sitio no usa cookies de analítica ni de publicidad.</p>"
     },
     "contact_html": {
-      "en": "<h2>Contact us</h2><p>Questions about your information or requests to delete it: {email}, {phone}, {address}.</p>"
+      "en": "<h2>Contact us</h2><p>Questions about your information or requests to delete it: {email}, {phone}, {address}.</p>",
+      "it": "<h2>Contatti</h2><p>Domande sulle vostre informazioni o richieste di cancellazione: {email}, {phone}, {address}.</p>",
+      "es": "<h2>Contáctanos</h2><p>Preguntas sobre tu información o solicitudes para borrarla: {email}, {phone}, {address}.</p>"
     }
   }
 }
