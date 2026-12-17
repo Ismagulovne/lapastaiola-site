@@ -12,3 +12,4 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
 - Optional: Cloudflare Pages for long cache/Brotli (DNS change, owner's OK).
 - 2026-11-27: fixed opening hours blank on every page since 24.11 (time regex in tools/build.mjs lost backslashes); crash + gentle stress tests passed.
 - Gotcha: "Re-run" of a failed Pages deploy fails (no github-pages artifact); push a commit or use workflow_dispatch.
+- 2026-12-17: new production footage (14.12, iPhone, vertical) in ~/projects/la-pastaiola-media/ (not git; INVENTORY.md, previews/). Photos IMG_3025/3028/3042 fit a "How we make it" block; clips -> 3-5 s silent loops (compress in Actions, not on main). IMG_2968/2969 show a woman's face: owner allowed publishing them on 2026-12-17 (relayed by the La Pastaiola server session). Nothing from it goes on the site without the owner's OK; Drive originals stay untouched. 17 files >10 MB (~2.2 GB) not downloaded yet, waiting for the owner.
