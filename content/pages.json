@@ -199,7 +199,7 @@
       "es": "Clases de pasta"
     },
     "description": {
-      "en": "Hands-on fresh pasta classes in Basalt, Colorado. Groups of up to 6, 2–3 hours, all ingredients and tools provided.",
+      "en": "Hands-on fresh pasta classes in Basalt, Colorado, on request: $150 per person, groups of up to 6, 2–3 hours, all ingredients and tools provided.",
       "it": "Corsi pratici di pasta fresca a Basalt, Colorado. Gruppi fino a 6 persone, 2–3 ore, ingredienti e attrezzatura inclusi.",
       "es": "Clases prácticas de pasta fresca en Basalt, Colorado. Grupos de hasta 6 personas, de 2 a 3 horas, con todos los ingredientes y utensilios incluidos."
     },
@@ -214,9 +214,9 @@
       "es": "Sumérgete en el arte de la auténtica pasta hecha a mano. Nuestras clases prácticas te llevan al corazón de la cocina italiana, donde aprenderás a preparar una pasta exquisita desde cero."
     },
     "price_line": {
-      "en": "per person · about 2–3 hours · up to 6 guests",
-      "it": "a persona · circa 2–3 ore · fino a 6 partecipanti",
-      "es": "por persona · unas 2–3 horas · hasta 6 personas"
+      "en": "per person · about 2–3 hours · up to 6 guests · on request, you pick the date",
+      "it": "a persona · circa 2–3 ore · fino a 6 partecipanti · su richiesta, scegli tu la data",
+      "es": "por persona · unas 2–3 horas · hasta 6 personas · a pedido, usted elige la fecha"
     },
     "button": {
       "en": "Request a class",
@@ -333,6 +333,32 @@
       "en": "This page may have moved when our website was updated.",
       "it": "Questa pagina potrebbe essere stata spostata con l'aggiornamento del nostro sito.",
       "es": "Es posible que esta página haya cambiado de lugar al actualizar nuestro sitio web."
+    }
+  },
+  "privacy": {
+    "title": {
+      "en": "Privacy policy"
+    },
+    "description": {
+      "en": "How La Pastaiola in Basalt, Colorado handles your information, cookies and analytics on lapastaiola.co."
+    },
+    "heading": {
+      "en": "Privacy policy"
+    },
+    "updated": {
+      "en": "Last updated: December 12, 2026"
+    },
+    "intro_html": {
+      "en": "<p>This page explains what information La Pastaiola (Hospitality Adventure LLC) collects on lapastaiola.co and how we use it.</p><h2>What we collect</h2><p>This website has no accounts, no online checkout and no database. The order and request forms do not send anything by themselves: they open your own email app with a pre-filled message, and we receive your details only if you choose to send that email. We use them only to answer you and handle your order or event. When you call or email us, we use your number and address for the same purpose.</p><p>We do not sell or rent your personal information.</p>"
+    },
+    "analytics_html": {
+      "en": "<h2>Cookies and analytics</h2><p>We use Google Analytics and Google Ads conversion tracking to understand how visitors use the site and whether our ads work. These tools set cookies (for example <code>_ga</code> and <code>_gcl_au</code>) and collect the pages you view, your device and browser type, your approximate location, and clicks on our phone number, email address, map link and request forms. They do not receive what you type in the forms.</p><p>Google processes this data under its own <a href=\"https://policies.google.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>.</p><h2>Your choices</h2><ul><li>If your browser sends a Global Privacy Control signal, we turn off advertising cookies automatically.</li><li>You can block or delete cookies in your browser settings.</li><li>You can turn off personalized ads in <a href=\"https://myadcenter.google.com/\" rel=\"noopener\" target=\"_blank\">Google My Ad Center</a>.</li><li>You can opt out of Google Analytics with the <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\" target=\"_blank\">Google Analytics opt-out browser add-on</a>.</li></ul>"
+    },
+    "no_analytics_html": {
+      "en": "<h2>Cookies and analytics</h2><p>This website does not use analytics or advertising cookies.</p>"
+    },
+    "contact_html": {
+      "en": "<h2>Contact us</h2><p>Questions about your information or requests to delete it: {email}, {phone}, {address}.</p>"
     }
   }
 }

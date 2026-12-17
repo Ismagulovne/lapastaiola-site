@@ -29,6 +29,8 @@ jobs:
           node-version: 22
       - name: Install image optimizer (cloud only)
         run: npm install --no-save --no-audit --no-fund sharp@0.33.5
+      - name: Test Google tag and privacy page
+        run: node tools/test-analytics.mjs
       - name: Build
         env:
           SELFHOST_FONTS: "1"

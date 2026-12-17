@@ -25,6 +25,16 @@ const LANG_NAMES = { en: "English", it: "Italiano", es: "Español" };
 const LOCALES = { en: "en_US", it: "it_IT", es: "es_US" };
 const BUILD = Date.now().toString(36);
 
+// Analytics: Google tag only when valid IDs are set in settings.json → analytics (empty = no tracking at all).
+const AN = settings.analytics || {};
+const validId = (v, re, name) => { v = String(v ?? "").trim(); if (v && !re.test(v)) console.warn(`analytics: ignoring invalid ${name} "${v}"`); return re.test(v) ? v : ""; };
+const GA4_ID = validId(AN.ga4_id, /^G-[A-Z0-9]{4,20}$/, "ga4_id");
+const ADS_ID = validId(AN.ads_id, /^AW-\d{6,15}$/, "ads_id");
+const ADS_LABELS = Object.fromEntries(Object.entries(AN.ads_labels || {})
+  .filter(([k, v]) => /^[a-z_]{1,20}$/.test(k) && /^[A-Za-z0-9_-]{4,40}$/.test(String(v ?? "").trim()))
+  .map(([k, v]) => [k, String(v).trim()]));
+const TRACKING = Boolean(GA4_ID || ADS_ID);
+
 // ---------- helpers ----------
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tr = (v, lang) => (v && typeof v === "object") ? (v[lang] || v[DEFAULT] || "") : (v ?? "");
@@ -161,6 +171,7 @@ ${noindex ? `<meta name="robots" content="noindex">` : `<meta name="robots" cont
 ${preload ? `<link rel="preload" as="image" href="${preload}" fetchpriority="high">` : ""}
 ${HEAD_ASSETS}
 <script src="/assets/site.js?v=${BUILD}" defer></script>
+${TRACKING ? `<script src="/assets/tag.js?v=${BUILD}" defer data-ga4="${GA4_ID}" data-ads="${ADS_ID}" data-labels="${esc(JSON.stringify(ADS_LABELS))}"></script>` : ""}
 ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>
@@ -197,7 +208,7 @@ ${body}
       ${settings.facebook ? `<li><a href="${esc(settings.facebook)}" rel="noopener" target="_blank" aria-label="Facebook" title="Facebook">${ICON_FACEBOOK}</a></li>` : ""}
     </ul></div>
   </div>
-  <div class="wrap legal">© ${new Date().getFullYear()} ${esc(settings.name)} · ${esc(settings.legal_name)}</div>
+  <div class="wrap legal">© ${new Date().getFullYear()} ${esc(settings.name)} · ${esc(settings.legal_name)} · <a href="${L(lang, "/pages/privacy-policy/")}">${esc(S("privacy", lang))}</a></div>
 </footer>
 </body>
 </html>
@@ -219,7 +230,7 @@ const orderBox = (what, lang) => `<div class="order-box">
   </div>
 </div>`;
 
-const requestForm = (topic, lang) => `<form class="request" data-topic="${esc(topic)}" data-to="${esc(settings.email)}" data-from="${esc(S("form_from", lang))}"
+const requestForm = (topic, lang, kind = "request") => `<form class="request" data-kind="${esc(kind)}" data-topic="${esc(topic)}" data-to="${esc(settings.email)}" data-from="${esc(S("form_from", lang))}"
   data-l-name="${esc(S("form_name", lang))}" data-l-email="${esc(S("form_email", lang))}" data-l-phone="${esc(S("form_phone", lang))}" data-l-date="${esc(S("form_date", lang))}" data-l-guests="${esc(S("form_guests", lang))}">
   <div class="field"><label for="f-name">${esc(S("form_name", lang))}</label><input id="f-name" name="name" autocomplete="name" required></div>
   <div class="field"><label for="f-email">${esc(S("form_email", lang))}</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -407,12 +418,12 @@ for (const lang of LANGS) {
   <p class="lead">${esc(P("classes", "lead", lang))}</p>
   <div class="order-box">
     <p><strong>${esc(classProduct ? tr(classProduct.title, lang) : P("classes", "title", lang))}</strong> · ${classProduct ? priceLabel(classProduct, lang) : ""} ${esc(P("classes", "price_line", lang))}</p>
-    <div class="actions"><a class="pill" href="${mailto(P("classes", "email_subject", lang), P("classes", "email_body", lang))}">${esc(P("classes", "button", lang))}</a><a class="pill pill-outline" href="tel:${tel}">${esc(S("call", lang))} ${esc(settings.phone)}</a></div>
+    <div class="actions"><a class="pill" data-lead="classes" href="${mailto(P("classes", "email_subject", lang), P("classes", "email_body", lang))}">${esc(P("classes", "button", lang))}</a><a class="pill pill-outline" href="tel:${tel}">${esc(S("call", lang))} ${esc(settings.phone)}</a></div>
   </div>
   <div class="rte">${P("classes", "body_html", lang)}</div>
   <div class="split split-tight">
     <img src="/img/kids-class.jpg" alt="" loading="lazy" decoding="async" width="1000" height="750" sizes="(max-width: 819px) 92vw, 380px">
-    <div><h2>${esc(P("classes", "kids_title", lang))}</h2><div class="rte">${P("classes", "kids_html", lang)}</div><p><a href="mailto:${settings.email}">${esc(settings.email)}</a></p></div>
+    <div><h2>${esc(P("classes", "kids_title", lang))}</h2><div class="rte">${P("classes", "kids_html", lang)}</div><p><a data-lead="classes" href="mailto:${settings.email}">${esc(settings.email)}</a></p></div>
   </div>
 </div></section>`
   });
@@ -424,7 +435,7 @@ for (const lang of LANGS) {
   <img src="/img/marco.jpg" alt="" loading="lazy" decoding="async" width="1000" height="750" sizes="(max-width: 819px) 92vw, 560px">
   <div><h1 class="page-title">${esc(P("catering", "heading", lang))}</h1><p class="lead">${esc(P("catering", "lead", lang))}</p><p>${esc(P("catering", "text", lang))}</p></div>
 </div></section>
-<section class="section band-light"><div class="wrap narrow"><h2>${esc(P("catering", "form_title", lang))}</h2>${requestForm(P("catering", "form_subject", lang), lang)}</div></section>`
+<section class="section band-light"><div class="wrap narrow"><h2>${esc(P("catering", "form_title", lang))}</h2>${requestForm(P("catering", "form_subject", lang), lang, "catering")}</div></section>`
   });
 
   // Meal kits
@@ -435,7 +446,7 @@ for (const lang of LANGS) {
   <p class="lead">${esc(P("meal_kits", "lead", lang))}</p>
   <p>${esc(P("meal_kits", "text", lang))}</p>
   <h2>${esc(P("meal_kits", "form_title", lang))}</h2>
-  ${requestForm(P("meal_kits", "form_subject", lang), lang)}
+  ${requestForm(P("meal_kits", "form_subject", lang), lang, "meal_kits")}
 </div></section>`
   });
 
@@ -446,10 +457,21 @@ for (const lang of LANGS) {
     body: `<section class="section"><div class="wrap"><h1 class="page-title">${esc(tr(med.title, lang))}</h1><div class="rte lead">${tr(med.description_html, lang)}</div>${grid(colProducts(med), lang)}</div></section>`
   });
 
+  // Privacy policy: the analytics section appears only while the Google tag is switched on.
+  add("/pages/privacy-policy/", {
+    title: P("privacy", "title", lang), description: P("privacy", "description", lang),
+    body: `<section class="section"><div class="wrap narrow">
+  <h1 class="page-title">${esc(P("privacy", "heading", lang))}</h1>
+  <p class="hint">${esc(P("privacy", "updated", lang))}</p>
+  <div class="rte">${P("privacy", "intro_html", lang)}${P("privacy", TRACKING ? "analytics_html" : "no_analytics_html", lang)}${P("privacy", "contact_html", lang).replace("{email}", `<a href="mailto:${settings.email}">${esc(settings.email)}</a>`).replace("{phone}", `<a href="tel:${tel}">${esc(settings.phone)}</a>`).replace("{address}", esc(`${settings.street}, ${cityLine}`))}</div>
+</div></section>`
+  });
+
   // Redirects for retired Shopify URLs
   for (const [from, to] of [["/collections/", "/collections/all/"], ["/collections/frontpage/", "/collections/all/"], ["/products/", "/collections/all/"],
     ["/cart/", "/pages/contact-us/"], ["/pages/location/", "/pages/contact-us/"], ["/pages/contact/", "/pages/contact-us/"],
-    ["/pages/book-master-class/", "/pages/book-master-class-1/"], ["/pages/caterings/", "/pages/caterings-1/"], ["/blogs/news/", "/"], ["/blogs/", "/"]])
+    ["/pages/book-master-class/", "/pages/book-master-class-1/"], ["/pages/caterings/", "/pages/caterings-1/"], ["/blogs/news/", "/"], ["/blogs/", "/"],
+    ["/policies/privacy-policy/", "/pages/privacy-policy/"], ["/policies/", "/pages/privacy-policy/"]])
     redirect(L(lang, from), L(lang, to));
 }
 
