@@ -128,6 +128,15 @@ function runTag({ dataset, gpc = false, readyState = "loading" }) {
     "event sequence " + JSON.stringify(names));
   ok(ev.filter(c => c[1] === "generate_lead").map(c => c[2].form).join() === "classes,catering,meal_kits", "leads carry their kind");
 }
+{ // order form: valid submit -> generate_lead(form=order) + Ads conversion; invalid/empty -> nothing
+  const t = runTag({ dataset: { ga4: "G-ABC123XYZ9", ads: "AW-1234567890", labels: '{"order":"ORD1"}' }, readyState: "complete" });
+  const base = t.calls().length;
+  t.fire("submit", t.form(false, "order"));
+  ok(t.calls().slice(base).length === 0, "invalid order form not counted");
+  t.fire("submit", t.form(true, "order"));
+  const ev = t.calls().slice(base);
+  ok(ev.length === 2 && ev[0][1] === "generate_lead" && ev[0][2].form === "order" && ev[1][1] === "conversion" && ev[1][2].send_to === "AW-1234567890/ORD1", "order submit fires lead + order conversion");
+}
 { // GPC denies ad storage; malformed labels don't crash; Ads-only setup
   const t = runTag({ dataset: { ads: "AW-1234567890", labels: "{broken" }, gpc: true, readyState: "complete" });
   const consent = t.calls().find(c => c[0] === "consent")[2];
