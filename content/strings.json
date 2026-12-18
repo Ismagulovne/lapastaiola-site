@@ -114,6 +114,11 @@
     "it": "Chiuso",
     "es": "Cerrado"
   },
+  "per_lb": {
+    "en": "/ lb",
+    "it": "/ lb",
+    "es": "/ lb"
+  },
   "price_from": {
     "en": "From",
     "it": "Da",

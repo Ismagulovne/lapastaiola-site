@@ -64,11 +64,14 @@ const prod = h => products.find(p => p.handle === h);
 const col = h => catalog.collections.find(c => c.handle === h);
 const shopCols = catalog.collections.filter(c => c.show_in_shop);
 const imgOf = p => (p.image ? `/img/p/${p.image}` : "/img/logo.png");
+// Products sold by weight carry "unit": "lb"; their prices read "$16.98 / lb" and the order form takes pounds.
+const byLb = p => p.unit === "lb";
+const per = (p, lang) => (byLb(p) ? ` ${S("per_lb", lang)}` : "");
 const priceLabel = (p, lang) => {
   const prices = pricesOf(p);
   if (!prices.length) return "";
   const lo = Math.min(...prices), hi = Math.max(...prices);
-  return lo === hi ? money(lo) : `${S("price_from", lang)} ${money(lo)}`;
+  return (lo === hi ? money(lo) : `${S("price_from", lang)} ${money(lo)}`) + per(p, lang);
 };
 // Search snippet: trimmed at a word boundary to about 155 characters.
 const clip = (text, max = 155) => {
@@ -268,7 +271,7 @@ const orderRows = (p, lang) => {
     : [{ name: title, price: pricesOf(p)[0] ?? null }];
   return opts.filter(o => o.price !== null).map((o, i) => {
     const id = `q-${p.handle}-${i}`;
-    return `<div class="order-row"><label for="${id}"><span>${esc(o.name)}</span> <span class="price">${money(o.price)}</span></label><input id="${id}" class="qty" name="qty" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" data-handle="${esc(p.handle)}" data-item="${esc(o.name)}" data-price="${o.price}"></div>`;
+    return `<div class="order-row"><label for="${id}"><span>${esc(o.name)}</span> <span class="price">${money(o.price)}${per(p, lang)}</span></label><input id="${id}" class="qty" name="qty" type="number" min="0" max="99" value="0" data-handle="${esc(p.handle)}" data-item="${esc(o.name)}" data-price="${o.price}"${byLb(p) ? ` step="0.5" inputmode="decimal" data-unit="lb"` : ` step="1" inputmode="numeric"`}>${byLb(p) ? `<span class="unit">lb</span>` : ""}</div>`;
   }).join("");
 };
 const orderForm = (lang, groups) => `<form ${formAttrs(lang, "order", P("order", "form_subject", lang), P("order", "pickup_date", lang))} data-l-total="${esc(P("order", "total", lang))}" data-l-none="${esc(P("order", "none_selected", lang))}">
@@ -321,7 +324,8 @@ function productLd(p, lang, title, desc) {
   const base = { priceCurrency: "USD", availability: "https://schema.org/InStoreOnly", url, seller: { "@id": BIZ_ID } };
   const offers = !prices.length ? undefined : prices.length > 1
     ? { "@type": "AggregateOffer", lowPrice: Math.min(...prices).toFixed(2), highPrice: Math.max(...prices).toFixed(2), offerCount: prices.length, ...base }
-    : { "@type": "Offer", price: prices[0].toFixed(2), itemCondition: "https://schema.org/NewCondition", ...base };
+    : { "@type": "Offer", price: prices[0].toFixed(2), itemCondition: "https://schema.org/NewCondition", ...base,
+        ...(byLb(p) ? { priceSpecification: { "@type": "UnitPriceSpecification", price: prices[0].toFixed(2), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "LBR" } } } : {}) };
   return { "@context": "https://schema.org", "@type": "Product", name: title, image: SITE_URL + imgOf(p), description: plain(desc) || title, url, inLanguage: lang,
     brand: { "@type": "Brand", name: settings.name }, offers };
 }
@@ -396,7 +400,7 @@ for (const lang of LANGS) {
     const firstCol = cols.find(c => c.show_in_shop) || cols[0];
     const related = products.filter(x => x !== p && x.handle !== "fresh-pasta-making-class" && cols.some(c => c.products.includes(x.handle))).slice(0, 4);
     const title = tr(p.title, lang), desc = tr(p.description_html, lang);
-    const variants = p.variants?.length > 1 ? `<table class="variants"><caption>${esc(S("options", lang))}</caption>${p.variants.map(v => `<tr><th scope="row">${esc(tr(v.name, lang))}</th><td>${num(v.price) === null ? "" : money(v.price)}</td></tr>`).join("")}</table>` : "";
+    const variants = p.variants?.length > 1 ? `<table class="variants"><caption>${esc(S("options", lang))}</caption>${p.variants.map(v => `<tr><th scope="row">${esc(tr(v.name, lang))}</th><td>${num(v.price) === null ? "" : money(v.price) + per(p, lang)}</td></tr>`).join("")}</table>` : "";
     const isClass = p.handle === "fresh-pasta-making-class";
     add(`/products/${p.handle}/`, {
       title: firstCol && (title + tr(firstCol.title, lang)).length < 46 ? `${title} · ${tr(firstCol.title, lang)}` : title,
