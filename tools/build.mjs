@@ -35,6 +35,15 @@ const ADS_LABELS = Object.fromEntries(Object.entries(AN.ads_labels || {})
   .map(([k, v]) => [k, String(v).trim()]));
 const TRACKING = Boolean(GA4_ID || ADS_ID);
 
+// Forms: with a Web3Forms access key (settings.json → forms.web3forms_key) request and order forms are emailed
+// to the shop directly; without one they open the visitor's email app with the message filled in, as before.
+const KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const FORM_KEY = (() => {
+  const v = String(settings.forms?.web3forms_key ?? "").trim();
+  if (v && !KEY_RE.test(v)) console.warn("forms: ignoring invalid web3forms_key");
+  return KEY_RE.test(v) ? v : "";
+})();
+
 // ---------- helpers ----------
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tr = (v, lang) => (v && typeof v === "object") ? (v[lang] || v[DEFAULT] || "") : (v ?? "");
@@ -186,7 +195,7 @@ ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/<
     <a class="brand" href="${L(lang, "/")}"><img src="/img/logo.png" alt="${esc(settings.name)}" width="180" height="90" sizes="180px"></a>
     <div class="header-actions">
       ${langSwitcher(lang, path)}
-      <a class="pill pill-sm header-cta" href="${L(lang, "/pages/contact-us/")}">${esc(S("order", lang))}</a>
+      <a class="pill pill-sm header-cta" href="${L(lang, "/pages/order/")}">${esc(S("order", lang))}</a>
     </div>
   </div>
   <nav class="wrap desktop-nav" aria-label="Main">${nav}</nav>
@@ -222,26 +231,60 @@ const card = (p, lang) => `<a class="card" href="${L(lang, `/products/${p.handle
 const grid = (list, lang) => `<div class="grid">${list.map(p => card(p, lang)).join("")}</div>`;
 const colProducts = c => c.products.map(prod).filter(Boolean);
 
-const orderBox = (what, lang) => `<div class="order-box">
+const orderBox = (what, lang, handle = "") => `<div class="order-box">
   <p><strong>${esc(S("how_to_order_title", lang))}</strong> ${esc(S("how_to_order_text", lang))}</p>
   <div class="actions">
-    <a class="pill" href="${mailto(`${S("order_subject", lang)}: ${what}`, S("order_body", lang).replace("{item}", what))}">${esc(S("order_by_email", lang))}</a>
+    <a class="pill" href="${L(lang, "/pages/order/")}${handle ? `?item=${encodeURIComponent(handle)}` : ""}">${esc(S("order_online", lang))}</a>
+    <a class="pill pill-outline" href="${mailto(`${S("order_subject", lang)}: ${what}`, S("order_body", lang).replace("{item}", what))}">${esc(S("order_by_email", lang))}</a>
     <a class="pill pill-outline" href="tel:${tel}">${esc(S("call", lang))} ${esc(settings.phone)}</a>
   </div>
 </div>`;
 
-const requestForm = (topic, lang, kind = "request") => `<form class="request" data-kind="${esc(kind)}" data-topic="${esc(topic)}" data-to="${esc(settings.email)}" data-from="${esc(S("form_from", lang))}"
-  data-l-name="${esc(S("form_name", lang))}" data-l-email="${esc(S("form_email", lang))}" data-l-phone="${esc(S("form_phone", lang))}" data-l-date="${esc(S("form_date", lang))}" data-l-guests="${esc(S("form_guests", lang))}">
-  <div class="field"><label for="f-name">${esc(S("form_name", lang))}</label><input id="f-name" name="name" autocomplete="name" required></div>
-  <div class="field"><label for="f-email">${esc(S("form_email", lang))}</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-  <div class="field"><label for="f-phone">${esc(S("form_phone", lang))}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+// Shared form attributes: labels for the email text and the status messages, in the page language.
+const formAttrs = (lang, kind, topic, dateLabel) => `class="request" data-kind="${esc(kind)}" data-topic="${esc(topic)}" data-to="${esc(settings.email)}" data-from="${esc(S("form_from", lang))}"${FORM_KEY ? ` data-key="${FORM_KEY}"` : ""} data-site="${esc(settings.name)}"
+  data-l-name="${esc(S("form_name", lang))}" data-l-email="${esc(S("form_email", lang))}" data-l-phone="${esc(S("form_phone", lang))}" data-l-date="${esc(dateLabel || S("form_date", lang))}" data-l-guests="${esc(S("form_guests", lang))}"
+  data-l-sending="${esc(S("form_sending", lang))}" data-l-sent="${esc(S("form_sent", lang))}" data-l-failed="${esc(S("form_failed", lang))}" data-l-fallback="${esc(S("form_fallback", lang))}"`;
+const formTail = (lang, sendKey = "form_send") => `<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="pill" type="submit">${esc(S(sendKey, lang))}</button>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+  <p class="hint">${esc(S(FORM_KEY ? "form_hint_direct" : "form_hint", lang))} <a href="mailto:${settings.email}">${esc(settings.email)}</a> · <a href="tel:${tel}">${esc(settings.phone)}</a></p>`;
+const SCRIPT_FORMS = `<script src="/assets/request.js?v=${BUILD}" defer></script>`;
+const requestForm = (topic, lang, kind = "request") => `<form ${formAttrs(lang, kind, topic)}>
+  <div class="field"><label for="f-name">${esc(S("form_name", lang))}</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
+  <div class="field"><label for="f-email">${esc(S("form_email", lang))}</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+  <div class="field"><label for="f-phone">${esc(S("form_phone", lang))}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
   <div class="field"><label for="f-date">${esc(S("form_date", lang))}</label><input id="f-date" name="date" type="date"></div>
-  <div class="field"><label for="f-guests">${esc(S("form_guests", lang))}</label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric"></div>
-  <div class="field field-wide"><label for="f-msg">${esc(S("form_message", lang))}</label><textarea id="f-msg" name="message" rows="5"></textarea></div>
-  <button class="pill" type="submit">${esc(S("form_send", lang))}</button>
-  <p class="hint">${esc(S("form_hint", lang))} <a href="mailto:${settings.email}">${esc(settings.email)}</a> · <a href="tel:${tel}">${esc(settings.phone)}</a></p>
+  <div class="field"><label for="f-guests">${esc(S("form_guests", lang))}</label><input id="f-guests" name="guests" type="number" min="1" max="10000" inputmode="numeric"></div>
+  <div class="field field-wide"><label for="f-msg">${esc(S("form_message", lang))}</label><textarea id="f-msg" name="message" rows="5" maxlength="4000"></textarea></div>
+  ${formTail(lang)}
 </form>
-<script src="/assets/request.js?v=${BUILD}" defer></script>`;
+${SCRIPT_FORMS}`;
+
+// Order form: every product with a price (one row per option), quantities, pick-up date and contact details.
+const orderRows = (p, lang) => {
+  const title = tr(p.title, lang);
+  const opts = p.variants?.length > 1
+    ? p.variants.map(v => ({ name: `${title} (${tr(v.name, lang)})`, price: num(v.price) }))
+    : [{ name: title, price: pricesOf(p)[0] ?? null }];
+  return opts.filter(o => o.price !== null).map((o, i) => {
+    const id = `q-${p.handle}-${i}`;
+    return `<div class="order-row"><label for="${id}"><span>${esc(o.name)}</span> <span class="price">${money(o.price)}</span></label><input id="${id}" class="qty" name="qty" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" data-handle="${esc(p.handle)}" data-item="${esc(o.name)}" data-price="${o.price}"></div>`;
+  }).join("");
+};
+const orderForm = (lang, groups) => `<form ${formAttrs(lang, "order", P("order", "form_subject", lang), P("order", "pickup_date", lang))} data-l-total="${esc(P("order", "total", lang))}" data-l-none="${esc(P("order", "none_selected", lang))}">
+  <fieldset class="order-items field-wide"><legend>${esc(P("order", "items_title", lang))}</legend>
+  ${groups.map(([name, list]) => { const rows = list.map(p => orderRows(p, lang)).join(""); return rows ? `<h3>${esc(name)}</h3>${rows}` : ""; }).join("\n  ")}
+  <p class="order-total">${esc(P("order", "total", lang))}: <output>$0.00</output></p>
+  <p class="hint">${esc(P("order", "total_note", lang))}</p>
+  </fieldset>
+  <div class="field"><label for="f-name">${esc(S("form_name", lang))}</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required></div>
+  <div class="field"><label for="f-email">${esc(S("form_email", lang))}</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+  <div class="field"><label for="f-phone">${esc(S("form_phone", lang))}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></div>
+  <div class="field"><label for="f-date">${esc(P("order", "pickup_date", lang))}</label><input id="f-date" name="date" type="date"></div>
+  <div class="field field-wide"><label for="f-msg">${esc(S("form_message", lang))}</label><textarea id="f-msg" name="message" rows="4" maxlength="4000"></textarea></div>
+  ${formTail(lang, "order_send")}
+</form>
+${SCRIPT_FORMS}`;
 
 const contactBlock = lang => `<div class="contact-grid">
   <div class="panel"><h2>${esc(S("contact_call", lang))}</h2><p><a class="big" href="tel:${tel}">${esc(settings.phone)}</a></p></div>
@@ -370,7 +413,7 @@ for (const lang of LANGS) {
       ${variants}
       <div class="rte">${desc}</div>
       ${cols.some(c => PASTA.has(c.handle)) ? `<p class="note">${esc(S("vegan_note", lang))}</p>` : ""}
-      ${isClass ? `<div class="actions"><a class="pill" href="${L(lang, "/pages/book-master-class-1/")}">${esc(S("class_details", lang))}</a></div>` : orderBox(title, lang)}
+      ${isClass ? `<div class="actions"><a class="pill" href="${L(lang, "/pages/book-master-class-1/")}">${esc(S("class_details", lang))}</a></div>` : orderBox(title, lang, p.handle)}
     </div>
   </div>
   ${related.length ? `<h2 class="section-title small">${esc(S("related", lang))}</h2>${grid(related, lang)}` : ""}
@@ -450,6 +493,17 @@ for (const lang of LANGS) {
 </div></section>`
   });
 
+  // Online order form (pick-up at the shop)
+  add("/pages/order/", {
+    title: P("order", "title", lang), description: P("order", "description", lang),
+    body: `<section class="section"><div class="wrap narrow">
+  <h1 class="page-title">${esc(P("order", "heading", lang))}</h1>
+  <p class="lead">${esc(P("order", "lead", lang))}</p>
+  ${orderForm(lang, [...shopCols.map(c => [tr(c.title, lang), colProducts(c).filter(p => p.handle !== "fresh-pasta-making-class")]), [P("order", "other_title", lang), rest]]
+    .map(([n, list], i, all) => [n, list.filter(p => !all.slice(0, i).some(([, prev]) => prev.includes(p)))]))}
+</div></section>`
+  });
+
   // Mediterranean Delights (old Shopify page) mirrors its collection
   const med = col("mediterranean-delights");
   if (med) add("/pages/mediterranean-delights/", {
@@ -463,7 +517,7 @@ for (const lang of LANGS) {
     body: `<section class="section"><div class="wrap narrow">
   <h1 class="page-title">${esc(P("privacy", "heading", lang))}</h1>
   <p class="hint">${esc(P("privacy", "updated", lang))}</p>
-  <div class="rte">${P("privacy", "intro_html", lang)}${P("privacy", TRACKING ? "analytics_html" : "no_analytics_html", lang)}${P("privacy", "contact_html", lang).replace("{email}", `<a href="mailto:${settings.email}">${esc(settings.email)}</a>`).replace("{phone}", `<a href="tel:${tel}">${esc(settings.phone)}</a>`).replace("{address}", esc(`${settings.street}, ${cityLine}`))}</div>
+  <div class="rte">${P("privacy", "intro_html", lang).replace("{forms}", P("privacy", FORM_KEY ? "forms_direct_html" : "forms_mailto_html", lang))}${P("privacy", TRACKING ? "analytics_html" : "no_analytics_html", lang)}${P("privacy", "contact_html", lang).replace("{email}", `<a href="mailto:${settings.email}">${esc(settings.email)}</a>`).replace("{phone}", `<a href="tel:${tel}">${esc(settings.phone)}</a>`).replace("{address}", esc(`${settings.street}, ${cityLine}`))}</div>
 </div></section>`
   });
 

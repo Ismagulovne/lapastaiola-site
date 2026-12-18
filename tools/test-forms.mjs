@@ -1,0 +1,183 @@
+// Tests for the request and order forms: build output with and without a Web3Forms key, bad and hostile
+// keys and prices, and the browser script (request.js) against a minimal fake DOM. Node stdlib only.
+// Usage: node tools/test-forms.mjs
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, readdirSync, statSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+let failed = 0, passed = 0;
+const ok = (cond, name) => { if (cond) passed++; else { failed++; console.log("FAIL " + name); } };
+const KEY = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
+
+// ---------- build tests ----------
+function buildWith(forms, editCatalog) {
+  const dir = mkdtempSync(join(tmpdir(), "lp-forms-"));
+  for (const d of ["content", "static", "tools"]) cpSync(join(ROOT, d), join(dir, d), { recursive: true });
+  const sp = join(dir, "content", "settings.json");
+  const s = JSON.parse(readFileSync(sp, "utf8"));
+  if (forms === undefined) delete s.forms; else s.forms = forms;
+  writeFileSync(sp, JSON.stringify(s));
+  if (editCatalog) {
+    const cp = join(dir, "content", "catalog.json");
+    const c = JSON.parse(readFileSync(cp, "utf8")); editCatalog(c); writeFileSync(cp, JSON.stringify(c));
+  }
+  const r = spawnSync("node", ["tools/build.mjs"], { cwd: dir, encoding: "utf8" });
+  if (r.status !== 0) throw new Error("build failed: " + r.stderr);
+  const walk = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]);
+  const pages = walk(join(dir, "dist")).filter(f => f.endsWith(".html"));
+  const read = p => readFileSync(join(dir, "dist", p), "utf8");
+  return { out: r.stdout + r.stderr, pages, read, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
+}
+const FORM_PAGES = ["pages/order/", "pages/caterings-1/", "pages/meal-kits/"].flatMap(p => ["", "it/", "es/"].map(l => `${l}${p}index.html`));
+const rows = html => (html.match(/class="qty"/g) || []).length;
+const catalog = JSON.parse(readFileSync(join(ROOT, "content", "catalog.json"), "utf8"));
+const num = v => { if (v === "" || v === null || v === undefined) return null; const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; };
+const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fresh-pasta-making-class")
+  .reduce((t, p) => t + (p.variants?.length > 1 ? p.variants.filter(v => num(v.price) !== null).length : ((p.variants?.length ? num(p.variants[0].price) : num(p.price)) !== null ? 1 : 0)), 0);
+
+{ // 1. no forms section: email-app mode, privacy says forms open the email app
+  const b = buildWith(undefined);
+  try {
+    ok(FORM_PAGES.every(p => !b.read(p).includes("data-key=")), "no key attribute without a key");
+    ok(FORM_PAGES.every(p => b.read(p).includes('class="request"') && b.read(p).includes("/assets/request.js")), "form and script on every form page");
+    ok(b.read("pages/privacy-policy/index.html").includes("open your own email app"), "privacy: email-app text");
+    ok(!b.read("pages/privacy-policy/index.html").includes("Web3Forms"), "privacy: no Web3Forms text without a key");
+    ok(!b.read("pages/privacy-policy/index.html").includes("{forms}"), "privacy: placeholder replaced");
+    ok(rows(b.read("pages/order/index.html")) === expectedRows, `order page lists every priced option (${rows(b.read("pages/order/index.html"))}/${expectedRows})`);
+    ok(b.read("pages/order/index.html").includes('data-kind="order"'), "order form has kind=order");
+    ok(b.pages.every(f => !/\bNaN\b|>undefined<|\$undefined/.test(readFileSync(f, "utf8"))), "no NaN/undefined anywhere");
+    ok(b.read("index.html").includes('header-cta" href="pages/order/"') || /header-cta" href="[./]*pages\/order\/"/.test(b.read("index.html")), "header Order button goes to the order page");
+    ok(/pages\/order\/\?item=arrabbiata-spicy/.test(b.read("products/arrabbiata-spicy/index.html")), "product page links to the order form with the item");
+  } finally { b.cleanup(); }
+}
+{ // 2. valid key: direct sending on every form page, privacy names Web3Forms in all languages
+  const b = buildWith({ web3forms_key: KEY });
+  try {
+    ok(FORM_PAGES.every(p => b.read(p).includes(`data-key="${KEY}"`)), "key on every form page");
+    ok(["", "it/", "es/"].every(l => b.read(`${l}pages/privacy-policy/index.html`).includes("Web3Forms")), "privacy names Web3Forms (EN/IT/ES)");
+    ok(!b.read("pages/privacy-policy/index.html").includes("open your own email app with a pre-filled"), "privacy: email-app text replaced");
+    ok(b.read("pages/order/index.html").includes("We get your message by email"), "direct-send hint shown");
+  } finally { b.cleanup(); }
+}
+{ // 3. bad and hostile keys are ignored with a warning, never written into pages
+  for (const bad of ["abc", `${KEY}"><script>alert(1)</script>`, " ", 42, null, { x: 1 }]) {
+    const b = buildWith({ web3forms_key: bad });
+    try {
+      ok(FORM_PAGES.every(p => !b.read(p).includes("data-key=")), `bad key ignored: ${JSON.stringify(bad)}`);
+      ok(b.pages.every(f => !readFileSync(f, "utf8").includes("<script>alert")), `no injection: ${JSON.stringify(bad)}`);
+    } finally { b.cleanup(); }
+  }
+  const w = buildWith({ web3forms_key: "abc" }); ok(/ignoring invalid web3forms_key/.test(w.out), "warning for invalid key"); w.cleanup();
+  const n = buildWith({ web3forms_key: ` ${KEY.toUpperCase()} ` });
+  ok(n.read("pages/order/index.html").includes(`data-key="${KEY.toUpperCase()}"`), "key with spaces/upper case accepted"); n.cleanup();
+  const s = buildWith("not-an-object"); ok(!s.read("pages/order/index.html").includes("data-key="), "forms as a string: no crash"); s.cleanup();
+}
+{ // 4. broken prices: bad rows are skipped, the build never shows $NaN
+  const b = buildWith({ web3forms_key: KEY }, c => {
+    const [a, x, y] = c.products.filter(p => !p.hidden && !p.variants.length && p.handle !== "fresh-pasta-making-class");
+    a.price = "abc"; x.price = -5; y.price = "";
+    const v = c.products.find(p => p.variants.length > 1); v.variants[0].price = null; v.variants[1].price = "12.5";
+    v.title = { en: `Bad "<b>title</b>` };
+  });
+  try {
+    const html = b.read("pages/order/index.html");
+    ok(rows(html) === expectedRows - 4, `broken prices skipped (${rows(html)}/${expectedRows - 4})`);
+    ok(html.includes("$12.50"), "string price formatted");
+    ok(!html.includes("<b>title</b>") && html.includes("&lt;b&gt;title&lt;/b&gt;"), "titles escaped");
+    ok(!/NaN|undefined/.test(html), "no NaN/undefined with broken prices");
+  } finally { b.cleanup(); }
+}
+
+// ---------- request.js: pure message builder ----------
+const src = readFileSync(join(ROOT, "static", "assets", "request.js"), "utf8");
+const mod = { exports: {} };
+vm.runInNewContext(src, { module: mod, URLSearchParams });
+const { buildMessage, qtyOf, priceOf } = mod.exports;
+const D = { topic: "Order", from: "from", lName: "Name", lEmail: "Email", lPhone: "Phone", lDate: "Pick-up date", lGuests: "Guests", lTotal: "Estimated total" };
+{
+  const m = buildMessage(D, { name: "Ann", email: "a@b.co", date: "2026-12-24", message: "Thanks" },
+    [{ item: "Tagliatelle", price: "12", qty: "2" }, { item: "Pesto", price: "16", qty: "0" }, { item: "Ravioli (Cacio e Pepe)", price: "25", qty: "1" }]);
+  ok(m.subject === "Order from Ann", "subject");
+  ok(m.body.includes("2 × Tagliatelle - $24.00") && m.body.includes("1 × Ravioli (Cacio e Pepe) - $25.00"), "item lines");
+  ok(!m.body.includes("Pesto"), "zero quantity left out");
+  ok(m.body.includes("Estimated total: $49.00") && m.total === 49 && m.count === 2, "total");
+  ok(m.body.includes("Pick-up date: 2026-12-24") && !m.body.includes("Phone:"), "only filled fields");
+  ok(m.body.trim().endsWith("Thanks"), "message last");
+}
+{ // crash cases: nothing throws, nothing prints NaN/undefined
+  const weird = [undefined, null, {}, [], [null, undefined, 5, "x"], [{ item: "A", price: "abc", qty: "1e9" }, { item: "", qty: 3 }, { item: "B", price: -1, qty: -2 }, { item: "C", price: Infinity, qty: NaN }]];
+  for (const items of weird) {
+    let m; try { m = buildMessage(undefined, undefined, items); } catch (e) { m = null; }
+    ok(m && !/NaN|undefined/.test(m.subject + m.body), `no crash/NaN: ${JSON.stringify(items)}`);
+  }
+  const m = buildMessage(D, { name: "x".repeat(500), message: "y".repeat(9000) }, [{ item: "A", price: "abc", qty: "1e9" }]);
+  ok(m.body.includes("99 × A") && !m.body.includes("A -"), "huge qty capped, bad price hidden");
+  ok(m.subject.length < 120 && m.body.length < 4400, "long input trimmed");
+  ok(qtyOf("2.7") === 2 && qtyOf("-1") === 0 && qtyOf("abc") === 0 && qtyOf(1e9) === 99, "qtyOf");
+  ok(priceOf("12.5") === 12.5 && priceOf("x") === 0 && priceOf(-3) === 0, "priceOf");
+}
+
+// ---------- request.js: submit flow against a fake DOM ----------
+function fakeForm({ key = "", qty = [], values = {}, bot = false } = {}) {
+  const listeners = {};
+  const status = { hidden: true, className: "", textContent: "", kids: [], appendChild(a) { this.kids.push(a); } };
+  const btn = { disabled: false };
+  const qtys = qty.map(([item, price, v]) => ({ value: v, dataset: { item, price, handle: item }, msg: "", setCustomValidity(m) { this.msg = m; }, closest: () => null }));
+  const form = {
+    dataset: { ...D, to: "info@lapastaiola.co", key, lNone: "Choose", lSending: "Sending", lSent: "Sent", lFailed: "Failed", lFallback: "Email instead" },
+    resetCount: 0,
+    addEventListener: (t, fn) => { (listeners[t] ||= []).push(fn); },
+    querySelector: s => s.startsWith("button") ? btn : s === ".form-status" ? status : s.startsWith(".order-total") ? { value: "" } : null,
+    querySelectorAll: s => s === "input.qty" ? qtys : [],
+    reportValidity: () => qtys.length ? qtys[0].msg === "" : true,
+    reset() { this.resetCount++; },
+    submit: async () => { for (const fn of listeners.submit || []) await fn({ preventDefault() {} }); }
+  };
+  const fd = { ...values, ...(bot ? { botcheck: "on" } : {}) };
+  return { form, status, btn, qtys, fd };
+}
+async function run(opts, fetchImpl) {
+  const t = fakeForm(opts), calls = [];
+  const loc = { search: "", href: "" };
+  const ctx = {
+    module: undefined, URLSearchParams, location: loc, window: { location: loc },
+    document: { querySelectorAll: () => [t.form], createElement: () => ({ href: "", textContent: "" }) },
+    FormData: function () { return { get: k => t.fd[k] ?? null }; },
+    fetch: async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return fetchImpl(); },
+    AbortController: class { constructor() { this.signal = {}; } abort() {} }, setTimeout: () => 0, clearTimeout: () => {}
+  };
+  vm.runInNewContext(src, ctx);
+  await t.form.submit();
+  return { ...t, calls, loc };
+}
+const okJson = () => ({ ok: true, json: async () => ({ success: true }) });
+{
+  const r = await run({ values: { name: "Ann", email: "a@b.co" } }, okJson);
+  ok(r.calls.length === 0 && r.loc.href.startsWith("mailto:info@lapastaiola.co?subject=") && r.loc.href.includes("Ann"), "no key: opens email app");
+}
+{
+  const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, qty: [["Tagliatelle", "12", "2"]] }, okJson);
+  ok(r.calls.length === 1 && r.calls[0].url === "https://api.web3forms.com/submit", "key: posts to Web3Forms");
+  ok(r.calls[0].body.access_key === KEY && r.calls[0].body.replyto === "a@b.co" && r.calls[0].body.message.includes("2 × Tagliatelle"), "payload");
+  ok(r.status.textContent === "Sent" && r.status.className.includes("ok") && r.form.resetCount === 1 && !r.btn.disabled, "success: thanks + reset");
+}
+for (const [name, impl] of [["network error", () => { throw new Error("offline"); }], ["HTTP 500", () => ({ ok: false, json: async () => ({}) })],
+  ["success:false", () => ({ ok: true, json: async () => ({ success: false }) })], ["bad JSON", () => ({ ok: true, json: async () => { throw new Error("x"); } })]]) {
+  const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" } }, impl);
+  ok(r.status.className.includes("err") && r.status.kids[0]?.href.startsWith("mailto:") && r.form.resetCount === 0 && !r.btn.disabled, `failure (${name}): error + email fallback, form kept`);
+}
+{
+  const r = await run({ key: KEY, values: { name: "Bot", email: "b@b.co" }, bot: true }, okJson);
+  ok(r.calls.length === 0 && r.status.textContent === "Sent", "honeypot: nothing sent");
+}
+{
+  const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, qty: [["Tagliatelle", "12", "0"]] }, okJson);
+  ok(r.calls.length === 0 && r.qtys[0].msg === "Choose", "empty order blocked");
+}
+
+console.log(`${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

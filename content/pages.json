@@ -352,14 +352,14 @@
       "es": "Política de privacidad"
     },
     "updated": {
-      "en": "Last updated: December 12, 2026",
-      "it": "Ultimo aggiornamento: 12 dicembre 2026",
-      "es": "Última actualización: 12 de diciembre de 2026"
+      "en": "Last updated: December 18, 2026",
+      "it": "Ultimo aggiornamento: 18 dicembre 2026",
+      "es": "Última actualización: 18 de diciembre de 2026"
     },
     "intro_html": {
-      "en": "<p>This page explains what information La Pastaiola (Hospitality Adventure LLC) collects on lapastaiola.co and how we use it.</p><h2>What we collect</h2><p>This website has no accounts, no online checkout and no database. The order and request forms do not send anything by themselves: they open your own email app with a pre-filled message, and we receive your details only if you choose to send that email. We use them only to answer you and handle your order or event. When you call or email us, we use your number and address for the same purpose.</p><p>We do not sell or rent your personal information.</p>",
-      "it": "<p>Questa pagina spiega quali informazioni La Pastaiola (Hospitality Adventure LLC) raccoglie su lapastaiola.co e come le utilizziamo.</p><h2>Cosa raccogliamo</h2><p>Questo sito non ha account, pagamenti online né database. I moduli di ordine e di richiesta non inviano nulla da soli: aprono la vostra app di posta con un messaggio già compilato, e riceviamo i vostri dati solo se decidete di inviare quell'email. Li usiamo solo per rispondervi e gestire il vostro ordine o evento. Quando ci chiamate o ci scrivete, usiamo il vostro numero e il vostro indirizzo per lo stesso scopo.</p><p>Non vendiamo né cediamo in affitto i vostri dati personali.</p>",
-      "es": "<p>Esta página explica qué información recopila La Pastaiola (Hospitality Adventure LLC) en lapastaiola.co y cómo la usamos.</p><h2>Qué recopilamos</h2><p>Este sitio no tiene cuentas, pago en línea ni base de datos. Los formularios de pedido y de solicitud no envían nada por sí solos: abren tu propia app de correo con un mensaje ya escrito, y recibimos tus datos solo si decides enviar ese correo. Los usamos únicamente para responderte y atender tu pedido o evento. Cuando nos llamas o nos escribes, usamos tu número y tu dirección con el mismo fin.</p><p>No vendemos ni alquilamos tu información personal.</p>"
+      "en": "<p>This page explains what information La Pastaiola (Hospitality Adventure LLC) collects on lapastaiola.co and how we use it.</p><h2>What we collect</h2><p>This website has no accounts, no online checkout and no database. {forms} We use them only to answer you and handle your order or event. When you call or email us, we use your number and address for the same purpose.</p><p>We do not sell or rent your personal information.</p>",
+      "it": "<p>Questa pagina spiega quali informazioni La Pastaiola (Hospitality Adventure LLC) raccoglie su lapastaiola.co e come le utilizziamo.</p><h2>Cosa raccogliamo</h2><p>Questo sito non ha account, pagamenti online né database. {forms} Li usiamo solo per rispondervi e gestire il vostro ordine o evento. Quando ci chiamate o ci scrivete, usiamo il vostro numero e il vostro indirizzo per lo stesso scopo.</p><p>Non vendiamo né cediamo in affitto i vostri dati personali.</p>",
+      "es": "<p>Esta página explica qué información recopila La Pastaiola (Hospitality Adventure LLC) en lapastaiola.co y cómo la usamos.</p><h2>Qué recopilamos</h2><p>Este sitio no tiene cuentas, pago en línea ni base de datos. {forms} Los usamos únicamente para responderte y atender tu pedido o evento. Cuando nos llamas o nos escribes, usamos tu número y tu dirección con el mismo fin.</p><p>No vendemos ni alquilamos tu información personal.</p>"
     },
     "analytics_html": {
       "en": "<h2>Cookies and analytics</h2><p>We use Google Analytics and Google Ads conversion tracking to understand how visitors use the site and whether our ads work. These tools set cookies (for example <code>_ga</code> and <code>_gcl_au</code>) and collect the pages you view, your device and browser type, your approximate location, and clicks on our phone number, email address, map link and request forms. They do not receive what you type in the forms.</p><p>Google processes this data under its own <a href=\"https://policies.google.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>.</p><h2>Your choices</h2><ul><li>If your browser sends a Global Privacy Control signal, we turn off advertising cookies automatically.</li><li>You can block or delete cookies in your browser settings.</li><li>You can turn off personalized ads in <a href=\"https://myadcenter.google.com/\" rel=\"noopener\" target=\"_blank\">Google My Ad Center</a>.</li><li>You can opt out of Google Analytics with the <a href=\"https://tools.google.com/dlpage/gaoptout\" rel=\"noopener\" target=\"_blank\">Google Analytics opt-out browser add-on</a>.</li></ul>",
@@ -375,6 +375,73 @@
       "en": "<h2>Contact us</h2><p>Questions about your information or requests to delete it: {email}, {phone}, {address}.</p>",
       "it": "<h2>Contatti</h2><p>Domande sulle vostre informazioni o richieste di cancellazione: {email}, {phone}, {address}.</p>",
       "es": "<h2>Contáctanos</h2><p>Preguntas sobre tu información o solicitudes para borrarla: {email}, {phone}, {address}.</p>"
+    },
+    "forms_mailto_html": {
+      "en": "The order and request forms do not send anything by themselves: they open your own email app with a pre-filled message, and we receive your details only if you choose to send that email.",
+      "it": "I moduli di ordine e di richiesta non inviano nulla da soli: aprono la vostra app di posta con un messaggio già compilato, e riceviamo i vostri dati solo se decidete di inviare quell'email.",
+      "es": "Los formularios de pedido y de solicitud no envían nada por sí solos: abren tu propia app de correo con un mensaje ya escrito, y recibimos tus datos solo si decides enviar ese correo."
+    },
+    "forms_direct_html": {
+      "en": "When you send an order or request form, the details you enter (name, email, phone, date and message) are delivered to our inbox through Web3Forms, a form delivery service, under its own <a href=\"https://web3forms.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>. If sending fails, the form offers to open your own email app instead.",
+      "it": "Quando inviate un modulo di ordine o di richiesta, i dati inseriti (nome, email, telefono, data e messaggio) arrivano alla nostra casella tramite Web3Forms, un servizio di inoltro dei moduli, secondo la sua <a href=\"https://web3forms.com/privacy\" rel=\"noopener\" target=\"_blank\">informativa sulla privacy</a>. Se l'invio non riesce, il modulo vi propone di aprire la vostra app di posta.",
+      "es": "Cuando envías un formulario de pedido o de solicitud, los datos que escribes (nombre, correo, teléfono, fecha y mensaje) llegan a nuestro correo a través de Web3Forms, un servicio de envío de formularios, según su <a href=\"https://web3forms.com/privacy\" rel=\"noopener\" target=\"_blank\">política de privacidad</a>. Si el envío falla, el formulario te ofrece abrir tu propia app de correo."
+    }
+  },
+  "order": {
+    "title": {
+      "en": "Order online · pick-up in Basalt",
+      "it": "Ordina online · ritiro a Basalt",
+      "es": "Pide en línea · recogida en Basalt"
+    },
+    "description": {
+      "en": "Order La Pastaiola fresh pasta, sauces and Italian specialties online and pick them up at our shop in Basalt, Colorado.",
+      "it": "Ordinate online la pasta fresca, i sughi e le specialità italiane di La Pastaiola e ritirateli nel nostro negozio a Basalt, Colorado.",
+      "es": "Pide en línea la pasta fresca, las salsas y los productos italianos de La Pastaiola y recógelos en nuestra tienda de Basalt, Colorado."
+    },
+    "heading": {
+      "en": "Order for pick-up",
+      "it": "Ordina e ritira",
+      "es": "Pide y recoge"
+    },
+    "lead": {
+      "en": "Choose what you'd like and send the form. We'll confirm your order and the pick-up time by email or phone.",
+      "it": "Scegliete i prodotti e inviate il modulo: vi confermeremo l'ordine e l'orario di ritiro via email o per telefono.",
+      "es": "Elige lo que quieras y envía el formulario: te confirmaremos el pedido y la hora de recogida por correo o por teléfono."
+    },
+    "form_subject": {
+      "en": "Order",
+      "it": "Ordine",
+      "es": "Pedido"
+    },
+    "items_title": {
+      "en": "What would you like?",
+      "it": "Cosa desiderate?",
+      "es": "¿Qué te gustaría pedir?"
+    },
+    "other_title": {
+      "en": "More from our shop",
+      "it": "Altro dal nostro negozio",
+      "es": "Más de nuestra tienda"
+    },
+    "total": {
+      "en": "Estimated total",
+      "it": "Totale indicativo",
+      "es": "Total estimado"
+    },
+    "total_note": {
+      "en": "Prices may change; we confirm the final total with your order.",
+      "it": "I prezzi possono variare; confermiamo il totale finale con l'ordine.",
+      "es": "Los precios pueden cambiar; confirmamos el total final con tu pedido."
+    },
+    "none_selected": {
+      "en": "Please choose at least one item.",
+      "it": "Scegliete almeno un prodotto.",
+      "es": "Elige al menos un producto."
+    },
+    "pickup_date": {
+      "en": "Preferred pick-up date",
+      "it": "Data di ritiro preferita",
+      "es": "Fecha de recogida preferida"
     }
   }
 }
