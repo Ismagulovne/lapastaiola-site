@@ -63,6 +63,15 @@ All tools use Node's standard library only (no `npm install`).
 - Set IDs: `node tools/set-analytics.mjs --ga4 G-… --ads AW-… --label call=… --label catering=…` (validates, then writes settings.json). It only sets values and cannot clear them: to turn tracking off, empty `ga4_id`/`ads_id` in `content/settings.json` (or in the admin panel) and push.
 - Tests: `node tools/test-analytics.mjs` (also runs in CI before every deploy).
 
+## Order and request forms
+
+- `/pages/order/` (EN/IT/ES): every product with a price (one row per option), quantities, estimated total, pick-up date and contact details. The header "Order" button and each product page link to it; `?item=<handle>` preselects one item.
+- The catering and meal-kit forms and the order form share `static/assets/request.js`.
+- Sending: set a Web3Forms access key in `content/settings.json` → `forms.web3forms_key` (a UUID). The key is created at web3forms.com for `info@lapastaiola.co` and arrives in that inbox; it is public by design (it can only send to that address). With a key, forms post to Web3Forms and the shop gets an email with the visitor's address as Reply-To; if sending fails, the form offers the visitor's email app instead. Without a key (or with an invalid one) forms open the visitor's email app, as before. The privacy page switches its forms paragraph automatically.
+- Free Web3Forms plan: 250 submissions a month. Spam: hidden honeypot field `botcheck`.
+- Analytics: valid submits count as `generate_lead` with `form` = `catering`, `meal_kits` or `order` (an empty order is not valid and is not counted).
+- Tests: `node tools/test-forms.mjs` (also runs in CI before every deploy).
+
 ## Domains and DNS
 
 See `../reference/godaddy/dns-plan.md` in the project folder. `lapastaiola.co` points to GitHub Pages (`A @` 185.199.108–111.153, `CNAME www` → `ismagulovne.github.io`); `lapastaiola.com` forwards (301) to `https://lapastaiola.co`. Rollback to Shopify: `A @` → 23.227.38.32, `CNAME www` → `@`.

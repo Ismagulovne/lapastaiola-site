@@ -130,9 +130,9 @@
     "es": "Cómo pedir:"
   },
   "how_to_order_text": {
-    "en": "online checkout is paused. Call or email us and pick up at the shop in Basalt.",
-    "it": "gli acquisti online sono sospesi. Chiamateci o scriveteci e ritirate in negozio a Basalt.",
-    "es": "el pago en línea está en pausa. Llámanos o escríbenos y recoge tu pedido en la tienda de Basalt."
+    "en": "order online, by email or by phone, and pick up at the shop in Basalt.",
+    "it": "ordinate online, via email o per telefono e ritirate in negozio a Basalt.",
+    "es": "pide en línea, por correo o por teléfono, y recoge tu pedido en la tienda de Basalt."
   },
   "order_by_email": {
     "en": "Order by email",
@@ -283,5 +283,40 @@
     "en": "Privacy policy",
     "it": "Informativa sulla privacy",
     "es": "Política de privacidad"
+  },
+  "order_online": {
+    "en": "Order online",
+    "it": "Ordina online",
+    "es": "Pedir en línea"
+  },
+  "order_send": {
+    "en": "Send order",
+    "it": "Invia ordine",
+    "es": "Enviar pedido"
+  },
+  "form_hint_direct": {
+    "en": "We get your message by email and reply to confirm. You can also write to us or call.",
+    "it": "Riceviamo il messaggio via email e vi rispondiamo per conferma. Potete anche scriverci o chiamarci.",
+    "es": "Recibimos tu mensaje por correo y te respondemos para confirmar. También puedes escribirnos o llamarnos."
+  },
+  "form_sending": {
+    "en": "Sending…",
+    "it": "Invio in corso…",
+    "es": "Enviando…"
+  },
+  "form_sent": {
+    "en": "Thank you! We received it and will reply soon.",
+    "it": "Grazie! L'abbiamo ricevuto e vi risponderemo presto.",
+    "es": "¡Gracias! Lo recibimos y te responderemos pronto."
+  },
+  "form_failed": {
+    "en": "Sorry, it didn't go through.",
+    "it": "Spiacenti, l'invio non è riuscito.",
+    "es": "Lo sentimos, no se pudo enviar."
+  },
+  "form_fallback": {
+    "en": "Send it from your email app instead",
+    "it": "Inviatelo dalla vostra app di posta",
+    "es": "Envíalo desde tu app de correo"
   }
 }

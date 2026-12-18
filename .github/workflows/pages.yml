@@ -31,6 +31,8 @@ jobs:
         run: npm install --no-save --no-audit --no-fund sharp@0.33.5
       - name: Test Google tag and privacy page
         run: node tools/test-analytics.mjs
+      - name: Test order and request forms
+        run: node tools/test-forms.mjs
       - name: Build
         env:
           SELFHOST_FONTS: "1"
