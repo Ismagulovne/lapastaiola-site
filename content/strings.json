@@ -318,5 +318,25 @@
     "en": "Send it from your email app instead",
     "it": "Inviatelo dalla vostra app di posta",
     "es": "Envíalo desde tu app de correo"
+  },
+  "form_no_cards": {
+    "en": "Please don't enter card numbers or passwords here. We will never ask for them by email, text or this form.",
+    "it": "Non inserite qui numeri di carta o password. Non ve li chiederemo mai via email, SMS o tramite questo modulo.",
+    "es": "No escribas aquí números de tarjeta ni contraseñas. Nunca te los pediremos por correo, SMS ni por este formulario."
+  },
+  "form_cards_found": {
+    "en": "It looks like you entered a card number. Please remove it: we never need card details in this form.",
+    "it": "Sembra che abbiate inserito un numero di carta. Rimuovetelo: in questo modulo non servono dati della carta.",
+    "es": "Parece que escribiste un número de tarjeta. Bórralo: en este formulario nunca necesitamos datos de tarjeta."
+  },
+  "form_captcha": {
+    "en": "Please complete the \"I am human\" check.",
+    "it": "Completate la verifica \"Sono umano\".",
+    "es": "Completa la verificación \"Soy humano\"."
+  },
+  "form_limit": {
+    "en": "You have sent several messages already. Please call or email us directly.",
+    "it": "Avete già inviato diversi messaggi. Chiamateci o scriveteci direttamente.",
+    "es": "Ya enviaste varios mensajes. Llámanos o escríbenos directamente."
   }
 }

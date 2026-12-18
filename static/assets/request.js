@@ -22,22 +22,45 @@
     return { subject, body, count: chosen.length, total };
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { buildMessage, qtyOf, priceOf };
+  // Pure: true if the text contains something that looks like a payment card number (13-19 digits, Luhn-valid).
+  function hasCard(text) {
+    return (String(text ?? "").match(/\d(?:[ -]?\d){12,18}/g) || []).some(s => {
+      const n = s.replace(/\D/g, "");
+      if (n.length < 13 || n.length > 19 || /^(\d)\1+$/.test(n)) return false;
+      let sum = 0;
+      for (let i = n.length - 1, alt = false; i >= 0; i--, alt = !alt) { let x = +n[i]; if (alt) { x *= 2; if (x > 9) x -= 9; } sum += x; }
+      return sum % 10 === 0;
+    });
+  }
+
+  if (typeof module === "object" && module.exports) module.exports = { buildMessage, qtyOf, priceOf, hasCard };
   if (typeof document === "undefined") return;
 
   const today = () => { const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); return t.toISOString().slice(0, 10); };
   const itemsOf = form => [...form.querySelectorAll("input.qty")].map(q => ({ item: q.dataset.item, price: q.dataset.price, qty: q.value }));
   const mailtoOf = (d, m) => `mailto:${d.to}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
 
-  async function send(d, m, values) {
+  const STARTED = Date.now(), MIN_MS = 3000, LIMIT = 5, WINDOW_MS = 3600e3, STORE = "lp-form-sent";
+  const recent = () => { try { return (JSON.parse(localStorage.getItem(STORE)) || []).filter(t => Date.now() - t < WINDOW_MS); } catch { return []; } };
+  const remember = () => { try { localStorage.setItem(STORE, JSON.stringify([...recent(), Date.now()])); } catch {} };
+
+  // hCaptcha through Web3Forms (free, no own keys): the script loads only when someone starts filling a form.
+  let captchaLoaded = false;
+  const loadCaptcha = () => {
+    if (captchaLoaded) return; captchaLoaded = true;
+    const s = document.createElement("script");
+    s.src = "https://web3forms.com/client/script.js"; s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  };
+
+  async function send(d, m, values, token) {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST", signal: ctl.signal,
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: d.key, subject: m.subject, from_name: `${d.site || "Website"} website`,
-          name: clean(values.name), email: clean(values.email), replyto: clean(values.email), message: m.body, botcheck: false })
-      });
+      const body = new FormData();
+      for (const [k, v] of Object.entries({ access_key: d.key, subject: m.subject, from_name: `${d.site || "Website"} website`,
+        name: clean(values.name), email: clean(values.email), replyto: clean(values.email), message: m.body })) body.append(k, v);
+      if (token) body.append("h-captcha-response", token);
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", signal: ctl.signal, headers: { Accept: "application/json" }, body });
       const j = await res.json().catch(() => ({}));
       if (!res.ok || !j.success) throw new Error("send failed");
     } finally { clearTimeout(timer); }
@@ -48,6 +71,17 @@
     const qtys = [...form.querySelectorAll("input.qty")], out = form.querySelector(".order-total output");
     const date = form.querySelector("input[type=date]");
     if (date) date.min = today();
+    const captcha = form.querySelector(".h-captcha");
+    if (captcha && d.key) { form.addEventListener("focusin", loadCaptcha, { once: true }); form.addEventListener("pointerdown", loadCaptcha, { once: true }); }
+
+    // Card numbers never belong in these forms: the field is marked invalid, so nothing is sent or counted.
+    const msgField = form.querySelector("textarea") || form.querySelector("input[name=name]");
+    const checkCards = () => {
+      if (!msgField || !msgField.setCustomValidity) return;
+      const text = [...form.querySelectorAll("input[name], textarea")].filter(el => el.type !== "checkbox" && !el.classList?.contains("qty")).map(el => el.value).join(" ");
+      msgField.setCustomValidity(hasCard(text) ? (d.lCards || "Please remove the card number.") : "");
+    };
+    form.addEventListener("input", checkCards);
 
     // Order form: at least one item and a running total. The custom validity also keeps analytics
     // from counting an empty order as a lead (tag.js counts only valid submits).
@@ -73,18 +107,24 @@
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      sync();
+      sync(); checkCards();
       if (!form.reportValidity()) return;
       const f = new FormData(form);
       const values = Object.fromEntries(["name", "email", "phone", "date", "guests", "message"].map(k => [k, f.get(k)]));
       const m = buildMessage(d, values, itemsOf(form));
       if (!d.key) { window.location.href = mailtoOf(d, m); return; }
-      if (f.get("botcheck")) { form.reset(); show(d.lSent, "ok"); return; } // only bots tick the hidden box
+      // Bots: they tick the hidden box or submit within seconds of loading the page. They see "sent".
+      if (f.get("botcheck") || Date.now() - STARTED < MIN_MS) { form.reset(); show(d.lSent, "ok"); return; }
+      if (recent().length >= LIMIT) { show(d.lLimit, "err"); return; }
+      const token = captcha ? (f.get("h-captcha-response") || "") : "";
+      if (captcha && typeof window.hcaptcha === "object" && !token) { show(d.lCaptcha, "err"); return; }
       if (btn) btn.disabled = true;
       show(d.lSending);
       try {
-        await send(d, m, values);
+        await send(d, m, values, token);
+        remember();
         form.reset(); show(d.lSent, "ok");
+        if (typeof window.hcaptcha === "object" && window.hcaptcha.reset) try { window.hcaptcha.reset(); } catch {}
       } catch {
         show((d.lFailed || "") + " ", "err");
         const a = document.createElement("a");
