@@ -4,3 +4,8 @@
   document.addEventListener("click", e => close(e.target.closest("details")));
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(null); });
 })();
+// Anti-clickjacking: the site must not run inside another site's frame (a meta CSP cannot forbid framing).
+(() => {
+  if (window.top === window.self) return;
+  try { window.top.location.replace(window.location.href); } catch { document.documentElement.style.display = "none"; }
+})();

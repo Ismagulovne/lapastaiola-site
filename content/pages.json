@@ -385,6 +385,11 @@
       "en": "When you send an order or request form, the details you enter (name, email, phone, date and message) are delivered to our inbox through Web3Forms, a form delivery service, under its own <a href=\"https://web3forms.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>. If sending fails, the form offers to open your own email app instead.",
       "it": "Quando inviate un modulo di ordine o di richiesta, i dati inseriti (nome, email, telefono, data e messaggio) arrivano alla nostra casella tramite Web3Forms, un servizio di inoltro dei moduli, secondo la sua <a href=\"https://web3forms.com/privacy\" rel=\"noopener\" target=\"_blank\">informativa sulla privacy</a>. Se l'invio non riesce, il modulo vi propone di aprire la vostra app di posta.",
       "es": "Cuando envías un formulario de pedido o de solicitud, los datos que escribes (nombre, correo, teléfono, fecha y mensaje) llegan a nuestro correo a través de Web3Forms, un servicio de envío de formularios, según su <a href=\"https://web3forms.com/privacy\" rel=\"noopener\" target=\"_blank\">política de privacidad</a>. Si el envío falla, el formulario te ofrece abrir tu propia app de correo."
+    },
+    "captcha_html": {
+      "en": " To keep out spam bots, the forms use hCaptcha, which checks that you are a person and processes technical data about your browser under its own <a href=\"https://www.hcaptcha.com/privacy\" rel=\"noopener\" target=\"_blank\">privacy policy</a>.",
+      "it": " Per bloccare i bot di spam, i moduli usano hCaptcha, che verifica che siate una persona e tratta dati tecnici sul vostro browser secondo la propria <a href=\"https://www.hcaptcha.com/privacy\" rel=\"noopener\" target=\"_blank\">informativa sulla privacy</a>.",
+      "es": " Para frenar a los bots de spam, los formularios usan hCaptcha, que comprueba que eres una persona y procesa datos técnicos de tu navegador según su propia <a href=\"https://www.hcaptcha.com/privacy\" rel=\"noopener\" target=\"_blank\">política de privacidad</a>."
     }
   },
   "order": {

@@ -96,7 +96,7 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
 const src = readFileSync(join(ROOT, "static", "assets", "request.js"), "utf8");
 const mod = { exports: {} };
 vm.runInNewContext(src, { module: mod, URLSearchParams });
-const { buildMessage, qtyOf, priceOf } = mod.exports;
+const { buildMessage, qtyOf, priceOf, hasCard } = mod.exports;
 const D = { topic: "Order", from: "from", lName: "Name", lEmail: "Email", lPhone: "Phone", lDate: "Pick-up date", lGuests: "Guests", lTotal: "Estimated total" };
 {
   const m = buildMessage(D, { name: "Ann", email: "a@b.co", date: "2026-12-24", message: "Thanks" },
@@ -121,38 +121,85 @@ const D = { topic: "Order", from: "from", lName: "Name", lEmail: "Email", lPhone
   ok(priceOf("12.5") === 12.5 && priceOf("x") === 0 && priceOf(-3) === 0, "priceOf");
 }
 
+// ---------- security: CSP, captcha, framing ----------
+{
+  const off = buildWith(undefined), on = buildWith({ web3forms_key: KEY }), noCap = buildWith({ web3forms_key: KEY, hcaptcha: false });
+  try {
+    const csp = h => (h.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || "";
+    const pub = b => b.pages.filter(f => !f.includes("/admin/") && /<html/i.test(readFileSync(f, "utf8")) && !readFileSync(f, "utf8").includes('http-equiv="refresh"'));
+    ok(pub(on).every(f => csp(readFileSync(f, "utf8")).includes("object-src 'none'")), "CSP on every public page");
+    ok(!csp(on.read("admin/index.html")).includes("googletagmanager") && csp(on.read("admin/index.html")).includes("connect-src https://api.github.com"), "admin keeps its own strict CSP");
+    const c1 = csp(on.read("pages/order/index.html")), c0 = csp(off.read("pages/order/index.html"));
+    ok(!/unsafe-eval/.test(c1) && !/script-src[^;]*unsafe-inline/.test(c1), "no unsafe-eval / inline scripts allowed");
+    ok(c1.includes("https://web3forms.com") && c1.includes("hcaptcha.com") && !c0.includes("web3forms") && !c0.includes("hcaptcha"), "captcha hosts only with a key");
+    ok(/script-src[^;]*googletagmanager/.test(c0), "Google tag allowed while analytics is on");
+    ok(on.read("pages/order/index.html").includes('class="h-captcha') && !off.read("pages/order/index.html").includes("h-captcha") && !noCap.read("pages/order/index.html").includes("h-captcha"), "captcha box only with key and hcaptcha on");
+    ok(!csp(noCap.read("pages/order/index.html")).includes("hcaptcha"), "hcaptcha:false drops captcha hosts");
+    ok(on.read("es/pages/privacy-policy/index.html").includes("hCaptcha") && !noCap.read("pages/privacy-policy/index.html").includes("hCaptcha") && !off.read("pages/privacy-policy/index.html").includes("hCaptcha"), "privacy mentions hCaptcha only when it is on");
+    ok(on.pages.every(f => !/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/.test(readFileSync(f, "utf8").replace(/<script[^>]*http-equiv/g, ""))), "no inline executable scripts");
+    ok(FORM_PAGES.every(p => on.read(p).includes("card numbers") || /tarjeta|carta/.test(on.read(p))), "card warning on every form");
+  } finally { off.cleanup(); on.cleanup(); noCap.cleanup(); }
+}
+{
+  const site = readFileSync(join(ROOT, "static", "assets", "site.js"), "utf8");
+  const run1 = (framed, crossOrigin) => {
+    const top = { location: { replaced: "", replace(u) { if (crossOrigin === "blocked") throw new Error("x"); this.replaced = u; } } };
+    const html = { style: { display: "" } };
+    const w = { location: { href: "https://lapastaiola.co/" } }; w.self = w; w.top = framed ? top : w;
+    vm.runInNewContext(site, { window: w, document: { addEventListener() {}, querySelectorAll: () => [], documentElement: html } });
+    return { top, html };
+  };
+  ok(run1(false).html.style.display === "", "not framed: page untouched");
+  ok(run1(true).top.location.replaced === "https://lapastaiola.co/", "framed: breaks out of the frame");
+  ok(run1(true, "blocked").html.style.display === "none", "framed and blocked: page hidden");
+}
+{
+  ok(hasCard("4111 1111 1111 1111") && hasCard("my card 5500-0000-0000-0004 thanks") && hasCard("378282246310005"), "card numbers found");
+  ok(!hasCard("+1 (970) 975-0858") && !hasCard("4111 1111 1111 1112") && !hasCard("0000000000000000") && !hasCard("2026-12-24 for 12 guests") && !hasCard(null), "no false alarms");
+}
+
 // ---------- request.js: submit flow against a fake DOM ----------
-function fakeForm({ key = "", qty = [], values = {}, bot = false } = {}) {
+class FD { constructor(src) { this.m = new Map(Object.entries(src || {})); } append(k, v) { this.m.set(k, String(v)); } get(k) { return this.m.has(k) ? this.m.get(k) : null; } }
+function fakeForm({ key = "", qty = [], values = {}, bot = false, captcha = false } = {}) {
   const listeners = {};
   const status = { hidden: true, className: "", textContent: "", kids: [], appendChild(a) { this.kids.push(a); } };
   const btn = { disabled: false };
-  const qtys = qty.map(([item, price, v]) => ({ value: v, dataset: { item, price, handle: item }, msg: "", setCustomValidity(m) { this.msg = m; }, closest: () => null }));
+  const qtys = qty.map(([item, price, v]) => ({ value: v, dataset: { item, price, handle: item }, msg: "", classList: { contains: c => c === "qty" }, setCustomValidity(m) { this.msg = m; }, closest: () => null }));
+  const ta = { value: values.message || "", type: "textarea", msg: "", classList: { contains: () => false }, setCustomValidity(m) { this.msg = m; } };
+  const nameEl = { value: values.name || "", type: "text", classList: { contains: () => false } };
   const form = {
-    dataset: { ...D, to: "info@lapastaiola.co", key, lNone: "Choose", lSending: "Sending", lSent: "Sent", lFailed: "Failed", lFallback: "Email instead" },
+    dataset: { ...D, to: "info@lapastaiola.co", key, lNone: "Choose", lSending: "Sending", lSent: "Sent", lFailed: "Failed", lFallback: "Email instead", lCards: "Cards", lCaptcha: "Captcha", lLimit: "Limit" },
     resetCount: 0,
     addEventListener: (t, fn) => { (listeners[t] ||= []).push(fn); },
-    querySelector: s => s.startsWith("button") ? btn : s === ".form-status" ? status : s.startsWith(".order-total") ? { value: "" } : null,
-    querySelectorAll: s => s === "input.qty" ? qtys : [],
-    reportValidity: () => qtys.length ? qtys[0].msg === "" : true,
+    querySelector: s => s.startsWith("button") ? btn : s === ".form-status" ? status : s.startsWith(".order-total") ? { value: "" } : s === "textarea" ? ta : s === ".h-captcha" ? (captcha ? {} : null) : null,
+    querySelectorAll: s => s === "input.qty" ? qtys : s === "input[name], textarea" ? [nameEl, ta, ...qtys] : [],
+    reportValidity: () => (qtys.length ? qtys[0].msg === "" : true) && ta.msg === "",
     reset() { this.resetCount++; },
     submit: async () => { for (const fn of listeners.submit || []) await fn({ preventDefault() {} }); }
   };
   const fd = { ...values, ...(bot ? { botcheck: "on" } : {}) };
-  return { form, status, btn, qtys, fd };
+  return { form, status, btn, qtys, fd, ta, listeners };
 }
-async function run(opts, fetchImpl) {
+async function run(opts, fetchImpl, { elapsed = 10000, sent = [], hcaptcha, token } = {}) {
   const t = fakeForm(opts), calls = [];
   const loc = { search: "", href: "" };
+  let now = 1e12;
+  const store = { "lp-form-sent": JSON.stringify(sent.map(ago => now + elapsed - ago)) };
+  const added = [];
   const ctx = {
-    module: undefined, URLSearchParams, location: loc, window: { location: loc },
-    document: { querySelectorAll: () => [t.form], createElement: () => ({ href: "", textContent: "" }) },
-    FormData: function () { return { get: k => t.fd[k] ?? null }; },
-    fetch: async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return fetchImpl(); },
+    module: undefined, URLSearchParams, location: loc, window: { location: loc, hcaptcha },
+    Date: { now: () => now },
+    localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
+    document: { querySelectorAll: () => [t.form], createElement: () => ({ href: "", textContent: "" }), head: { appendChild: s => added.push(s) } },
+    FormData: function (form) { return form ? new FD({ ...t.fd, ...(token ? { "h-captcha-response": token } : {}) }) : new FD(); },
+    fetch: async (url, init) => { calls.push({ url, body: init.body }); return fetchImpl(); },
     AbortController: class { constructor() { this.signal = {}; } abort() {} }, setTimeout: () => 0, clearTimeout: () => {}
   };
   vm.runInNewContext(src, ctx);
+  now += elapsed;
+  for (const fn of t.listeners.focusin || []) fn();
   await t.form.submit();
-  return { ...t, calls, loc };
+  return { ...t, calls, loc, store, added };
 }
 const okJson = () => ({ ok: true, json: async () => ({ success: true }) });
 {
@@ -162,8 +209,10 @@ const okJson = () => ({ ok: true, json: async () => ({ success: true }) });
 {
   const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, qty: [["Tagliatelle", "12", "2"]] }, okJson);
   ok(r.calls.length === 1 && r.calls[0].url === "https://api.web3forms.com/submit", "key: posts to Web3Forms");
-  ok(r.calls[0].body.access_key === KEY && r.calls[0].body.replyto === "a@b.co" && r.calls[0].body.message.includes("2 × Tagliatelle"), "payload");
+  const b = r.calls[0].body;
+  ok(b.get("access_key") === KEY && b.get("replyto") === "a@b.co" && b.get("message").includes("2 × Tagliatelle"), "payload");
   ok(r.status.textContent === "Sent" && r.status.className.includes("ok") && r.form.resetCount === 1 && !r.btn.disabled, "success: thanks + reset");
+  ok(JSON.parse(r.store["lp-form-sent"]).length === 1, "successful send remembered for the rate limit");
 }
 for (const [name, impl] of [["network error", () => { throw new Error("offline"); }], ["HTTP 500", () => ({ ok: false, json: async () => ({}) })],
   ["success:false", () => ({ ok: true, json: async () => ({ success: false }) })], ["bad JSON", () => ({ ok: true, json: async () => { throw new Error("x"); } })]]) {
@@ -173,6 +222,27 @@ for (const [name, impl] of [["network error", () => { throw new Error("offline")
 {
   const r = await run({ key: KEY, values: { name: "Bot", email: "b@b.co" }, bot: true }, okJson);
   ok(r.calls.length === 0 && r.status.textContent === "Sent", "honeypot: nothing sent");
+  const fast = await run({ key: KEY, values: { name: "Bot", email: "b@b.co" } }, okJson, { elapsed: 800 });
+  ok(fast.calls.length === 0 && fast.status.textContent === "Sent", "submitted within 3 s: treated as a bot");
+}
+{
+  const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" } }, okJson, { sent: [60e3, 120e3, 300e3, 600e3, 900e3] });
+  ok(r.calls.length === 0 && r.status.textContent === "Limit", "6th message within an hour: limit");
+  const old = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" } }, okJson, { sent: [2 * 3600e3, 3 * 3600e3, 4 * 3600e3, 5 * 3600e3, 6 * 3600e3] });
+  ok(old.calls.length === 1, "old messages do not count");
+}
+for (const key of [KEY, ""]) {
+  const r = await run({ key, values: { name: "Ann", email: "a@b.co", message: "pay with 4111 1111 1111 1111" } }, okJson);
+  ok(r.calls.length === 0 && r.loc.href === "" && r.ta.msg === "Cards", `card number blocked (${key ? "direct" : "email app"})`);
+}
+{
+  const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, captcha: true }, okJson, { hcaptcha: {} });
+  ok(r.calls.length === 0 && r.status.textContent === "Captcha", "captcha not done: not sent");
+  ok(r.added.length === 1 && r.added[0].src === "https://web3forms.com/client/script.js", "captcha script loaded on first focus");
+  const t = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, captcha: true }, okJson, { hcaptcha: { reset() {} }, token: "tok123" });
+  ok(t.calls.length === 1 && t.calls[0].body.get("h-captcha-response") === "tok123", "captcha token sent");
+  const blocked = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, captcha: true }, okJson);
+  ok(blocked.calls.length === 1, "captcha script blocked: still sends (server decides)");
 }
 {
   const r = await run({ key: KEY, values: { name: "Ann", email: "a@b.co" }, qty: [["Tagliatelle", "12", "0"]] }, okJson);

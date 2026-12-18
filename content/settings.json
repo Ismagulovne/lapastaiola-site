@@ -76,6 +76,7 @@
     }
   },
   "forms": {
-    "web3forms_key": ""
+    "web3forms_key": "",
+    "hcaptcha": true
   }
 }

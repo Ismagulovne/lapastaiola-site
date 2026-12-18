@@ -43,6 +43,22 @@ const FORM_KEY = (() => {
   if (v && !KEY_RE.test(v)) console.warn("forms: ignoring invalid web3forms_key");
   return KEY_RE.test(v) ? v : "";
 })();
+// hCaptcha (free with Web3Forms, no own keys): on by default whenever a key is set; "hcaptcha": false turns it off.
+const CAPTCHA = Boolean(FORM_KEY) && settings.forms?.hcaptcha !== false;
+
+// Content Security Policy for public pages: scripts only from this site, Google tag/Ads and (with a form key)
+// Web3Forms/hCaptcha; no plugins, no <base> hijacking. Images and network calls stay open to https so ad
+// measurement keeps working. Framing by other sites is blocked in site.js (a meta CSP cannot do that).
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self'${TRACKING ? " https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com" : ""}${CAPTCHA ? " https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com" : ""}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com" + (CAPTCHA ? " https://hcaptcha.com https://*.hcaptcha.com" : ""),
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: https:",
+  "connect-src 'self' https:",
+  `frame-src ${TRACKING || CAPTCHA ? [TRACKING ? "https://td.doubleclick.net https://www.googletagmanager.com" : "", CAPTCHA ? "https://hcaptcha.com https://*.hcaptcha.com" : ""].filter(Boolean).join(" ") : "'none'"}`,
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'"
+].join("; ");
 
 // ---------- helpers ----------
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -159,6 +175,8 @@ function layout({ lang, path, title, description, body, image = "/img/og.jpg", j
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE_URL}${L(lang, path)}">
@@ -243,8 +261,10 @@ const orderBox = (what, lang, handle = "") => `<div class="order-box">
 // Shared form attributes: labels for the email text and the status messages, in the page language.
 const formAttrs = (lang, kind, topic, dateLabel) => `class="request" data-kind="${esc(kind)}" data-topic="${esc(topic)}" data-to="${esc(settings.email)}" data-from="${esc(S("form_from", lang))}"${FORM_KEY ? ` data-key="${FORM_KEY}"` : ""} data-site="${esc(settings.name)}"
   data-l-name="${esc(S("form_name", lang))}" data-l-email="${esc(S("form_email", lang))}" data-l-phone="${esc(S("form_phone", lang))}" data-l-date="${esc(dateLabel || S("form_date", lang))}" data-l-guests="${esc(S("form_guests", lang))}"
-  data-l-sending="${esc(S("form_sending", lang))}" data-l-sent="${esc(S("form_sent", lang))}" data-l-failed="${esc(S("form_failed", lang))}" data-l-fallback="${esc(S("form_fallback", lang))}"`;
+  data-l-sending="${esc(S("form_sending", lang))}" data-l-sent="${esc(S("form_sent", lang))}" data-l-failed="${esc(S("form_failed", lang))}" data-l-fallback="${esc(S("form_fallback", lang))}" data-l-cards="${esc(S("form_cards_found", lang))}" data-l-captcha="${esc(S("form_captcha", lang))}" data-l-limit="${esc(S("form_limit", lang))}"`;
 const formTail = (lang, sendKey = "form_send") => `<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="hint field-wide">${esc(S("form_no_cards", lang))}</p>
+  ${CAPTCHA ? `<div class="h-captcha field-wide" data-captcha="true"></div>` : ""}
   <button class="pill" type="submit">${esc(S(sendKey, lang))}</button>
   <p class="form-status" role="status" aria-live="polite" hidden></p>
   <p class="hint">${esc(S(FORM_KEY ? "form_hint_direct" : "form_hint", lang))} <a href="mailto:${settings.email}">${esc(settings.email)}</a> · <a href="tel:${tel}">${esc(settings.phone)}</a></p>`;
@@ -517,7 +537,7 @@ for (const lang of LANGS) {
     body: `<section class="section"><div class="wrap narrow">
   <h1 class="page-title">${esc(P("privacy", "heading", lang))}</h1>
   <p class="hint">${esc(P("privacy", "updated", lang))}</p>
-  <div class="rte">${P("privacy", "intro_html", lang).replace("{forms}", P("privacy", FORM_KEY ? "forms_direct_html" : "forms_mailto_html", lang))}${P("privacy", TRACKING ? "analytics_html" : "no_analytics_html", lang)}${P("privacy", "contact_html", lang).replace("{email}", `<a href="mailto:${settings.email}">${esc(settings.email)}</a>`).replace("{phone}", `<a href="tel:${tel}">${esc(settings.phone)}</a>`).replace("{address}", esc(`${settings.street}, ${cityLine}`))}</div>
+  <div class="rte">${P("privacy", "intro_html", lang).replace("{forms}", P("privacy", FORM_KEY ? "forms_direct_html" : "forms_mailto_html", lang) + (CAPTCHA ? P("privacy", "captcha_html", lang) : ""))}${P("privacy", TRACKING ? "analytics_html" : "no_analytics_html", lang)}${P("privacy", "contact_html", lang).replace("{email}", `<a href="mailto:${settings.email}">${esc(settings.email)}</a>`).replace("{phone}", `<a href="tel:${tel}">${esc(settings.phone)}</a>`).replace("{address}", esc(`${settings.street}, ${cityLine}`))}</div>
 </div></section>`
   });
 

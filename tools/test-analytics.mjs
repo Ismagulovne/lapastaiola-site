@@ -47,7 +47,7 @@ const withTag = b => b.pages.filter(f => readFileSync(f, "utf8").includes("/tag.
   ok(home.includes('data-ga4="G-ABC123XYZ9"') && home.includes('data-ads="AW-1234567890"'), "IDs in data attributes");
   ok(home.includes("data-labels=\"{&quot;call&quot;:&quot;AbC-123_x&quot;,&quot;catering&quot;:&quot;Zz9_zz9z&quot;}\""), "labels JSON escaped");
   ok(/<script src="[^"]*tag\.js\?v=[a-z0-9]+" defer/.test(home), "tag.js is deferred");
-  ok(!home.includes("googletagmanager.com"), "gtag.js is not in the HTML (loaded after page load)");
+  ok(!/<(script|link)[^>]+googletagmanager\.com/.test(home), "gtag.js is not in the HTML (loaded after page load)");
   const pv = b.read("pages/privacy-policy/index.html");
   ok(pv.includes("Google Analytics") && pv.includes("Global Privacy Control"), "privacy shows analytics section");
   ok(pv.includes('href="mailto:info@lapastaiola.co"') && !pv.includes("{email}") && !pv.includes("{phone}"), "contact placeholders filled");
