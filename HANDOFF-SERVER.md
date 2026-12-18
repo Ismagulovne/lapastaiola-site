@@ -16,7 +16,7 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
 - 2026-12-18: online order form /pages/order/ (EN/IT/ES) and direct sending of all forms via Web3Forms, merged by owner's OK (ce7e134). Until content/settings.json -> forms.web3forms_key is set, forms open the visitor's email app as before. Key: created at web3forms.com for info@lapastaiola.co (owner or client, browser step). Tests: tools/test-forms.mjs in CI. Lighthouse not run (PageSpeed API daily quota exceeded); retry.
 - Analytics: orders count as generate_lead form=order; no Ads label for "order" yet (set-analytics.mjs KEYS has no "order").
 
-## 2026-12-18 evening: two branches waiting for the owner's «да» (not merged, not live)
-- `security` (worktree ../lapastaiola-site-sec): CSP, anti-framing, lazy hCaptcha, 3 s bot trap, 5/hour limit, card-number block. After merge: browser check of GA4/Ads/hCaptcha under CSP (Tag Assistant, from a browser session). DNS advice for the owner: DMARC on .co, SPF -all + DMARC reject on .com.
-- `prices` (worktree ../lapastaiola-site-prices, 1298281): store PLU list of 18 Dec (hub reference/store-price-list-2026-12-18.md), all pasta per lb, 10 new products, 4 shapes hidden. Both branches merge cleanly with each other.
-- Questions passed to Aina by the owner (18.12): photos for the 10 new products; is GF Maccheroni still sold (hidden now); fillings for Summer Squash & Lemon, Prosciutto & Mascarpone, Cappelletti, Cappellacci, Tortellini, Triangoli.
+## 2026-12-18 evening: security + prices LIVE (owner OK, merges 80dc082, d780c6a, deploy 50342695439)
+- Live check: order pages EN/IT/ES 200, 32 per-pound rows, $16.98 / lb, CSP present, /products/linguine/ 404 (hidden). Stress 200 req: all 200, avg 0.39 s, p95 0.46 s. Tests 93/93 + 36/36, 0 broken links.
+- Still open: browser check of GA4/Ads/hCaptcha under CSP (Tag Assistant, browser session); Web3Forms key; owner's DNS: DMARC on .co, SPF -all + DMARC reject on .com.
+- Waiting for Aina (asked 18.12): photos for the 10 new products; GF Maccheroni still sold? (hidden now); fillings for Summer Squash & Lemon, Prosciutto & Mascarpone, Cappelletti, Cappellacci, Tortellini, Triangoli.
