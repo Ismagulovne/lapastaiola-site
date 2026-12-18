@@ -92,15 +92,16 @@
         "it": "Bucatini",
         "es": "Bucatini"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "bucatini.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "butternut-squash-ricotta-ravioli",
@@ -109,63 +110,23 @@
         "it": "Ravioli",
         "es": "Ravioli"
       },
-      "price": 25,
+      "price": 36.98,
       "variants": [
+        {
+          "name": {
+            "en": "Ricotta & Spinach",
+            "it": "Ricotta e spinaci",
+            "es": "Ricotta y espinaca"
+          },
+          "price": 36.98
+        },
         {
           "name": {
             "en": "Cacio e Pepe",
             "it": "Cacio e Pepe",
             "es": "Cacio e Pepe"
           },
-          "price": 25
-        },
-        {
-          "name": {
-            "en": "Eggplant Parmigiana",
-            "it": "Parmigiana di melanzane",
-            "es": "Berenjena a la parmigiana"
-          },
-          "price": 25
-        },
-        {
-          "name": {
-            "en": "Mushroom & Ricotta",
-            "it": "Funghi e ricotta",
-            "es": "Hongos y ricotta"
-          },
-          "price": 28
-        },
-        {
-          "name": {
-            "en": "Nerano",
-            "it": "Nerano",
-            "es": "Nerano"
-          },
-          "price": 25
-        },
-        {
-          "name": {
-            "en": "Caprese",
-            "it": "Caprese",
-            "es": "Caprese"
-          },
-          "price": 28
-        },
-        {
-          "name": {
-            "en": "Spinach & Ricotta Cheese",
-            "it": "Spinaci e ricotta",
-            "es": "Espinaca y queso ricotta"
-          },
-          "price": 25
-        },
-        {
-          "name": {
-            "en": "Butternut Squash and Ricotta",
-            "it": "Zucca e ricotta",
-            "es": "Calabaza butternut y ricotta"
-          },
-          "price": 28
+          "price": 36.98
         },
         {
           "name": {
@@ -173,16 +134,65 @@
             "it": "Carciofi e burrata",
             "es": "Alcachofas y burrata"
           },
-          "price": 28
+          "price": 39.98
+        },
+        {
+          "name": {
+            "en": "Eggplant Parmigiana",
+            "it": "Parmigiana di melanzane",
+            "es": "Berenjena a la parmigiana"
+          },
+          "price": 36.98
+        },
+        {
+          "name": {
+            "en": "Butternut Squash & Ricotta",
+            "it": "Zucca e ricotta",
+            "es": "Calabaza butternut y ricotta"
+          },
+          "price": 39.98
+        },
+        {
+          "name": {
+            "en": "Summer Squash & Lemon",
+            "it": "Zucchine e limone",
+            "es": "Calabacín y limón"
+          },
+          "price": 38.98
+        },
+        {
+          "name": {
+            "en": "Prosciutto & Mascarpone",
+            "it": "Prosciutto e mascarpone",
+            "es": "Prosciutto y mascarpone"
+          },
+          "price": 36.98
+        },
+        {
+          "name": {
+            "en": "Caprese",
+            "it": "Caprese",
+            "es": "Caprese"
+          },
+          "price": 38.98
+        },
+        {
+          "name": {
+            "en": "Mushrooms & Ricotta",
+            "it": "Funghi e ricotta",
+            "es": "Hongos y ricotta"
+          },
+          "price": 38.98
         }
       ],
       "description_html": {
-        "en": "<p>Small: 30 pieces<br></p> <p>Large: 15 pieces<br><br><strong>Ingredients</strong>: Durum wheat flour + eggs</p> <p><strong>Ricotta &amp; Spinach Ravioli:</strong> Ricotta Cheese, Parmigiano Reggiano, Spinach.</p> <p><strong>Cacio e Pepe</strong>: Pecorino Romano, Ricotta, Parmigiano Reggiano, Black Pepper.</p> <p><strong>Eggplant Parmigiana Ravioli:</strong> Roasted eggplant, Mozzarella, Parmigiano, Ricotta, Provolone.</p> <p><strong>Artichokes &amp; Burrata</strong>: Marinated Artichokes, Burrata, Mozzarella.</p> <p><strong>Ricotta &amp; Mushrooms:</strong> Ricotta, Mixed Mushrooms, Parmigiano.</p> <p><strong>Ravioli Caprese:</strong> Mozzarella, Ricotta, Parmigiano, Basil.</p> <p><strong>Butternut Squash &amp; Ricotta:</strong> Oven Roasted Butternut Squash, Ricotta, Parmigiano.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p> <p>*We welcome custom order requests and try to meet them all within our production runs. We can accommodate requests for custom flavors and fillings. Orders must be received 48 hours in advance. They can be placed by email or by filling out Pasta Order sheet on our website.</p>",
-        "it": "<p>Piccoli: 30 pezzi<br></p> <p>Grandi: 15 pezzi<br><br><strong>Ingredienti</strong>: semola di grano duro + uova</p> <p><strong>Ravioli ricotta e spinaci:</strong> ricotta, Parmigiano Reggiano, spinaci.</p> <p><strong>Cacio e Pepe</strong>: Pecorino Romano, ricotta, Parmigiano Reggiano, pepe nero.</p> <p><strong>Ravioli alla parmigiana di melanzane:</strong> melanzane arrostite, mozzarella, parmigiano, ricotta, provolone.</p> <p><strong>Carciofi e burrata</strong>: carciofi marinati, burrata, mozzarella.</p> <p><strong>Ricotta e funghi:</strong> ricotta, funghi misti, parmigiano.</p> <p><strong>Ravioli Caprese:</strong> mozzarella, ricotta, parmigiano, basilico.</p> <p><strong>Zucca e ricotta:</strong> zucca butternut arrostita al forno, ricotta, parmigiano.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p> <p>*Accogliamo volentieri richieste personalizzate e cerchiamo di soddisfarle tutte nei nostri cicli di produzione. Possiamo realizzare gusti e ripieni su misura. Gli ordini vanno ricevuti con 48 ore di anticipo e si possono effettuare via email oppure compilando il modulo d'ordine pasta sul nostro sito.</p>",
-        "es": "<p>Chico: 30 piezas<br></p> <p>Grande: 15 piezas<br><br><strong>Ingredientes</strong>: Harina de trigo duro + huevos</p> <p><strong>Ravioli de ricotta y espinaca:</strong> Queso ricotta, Parmigiano Reggiano, espinaca.</p> <p><strong>Cacio e Pepe</strong>: Pecorino Romano, ricotta, Parmigiano Reggiano, pimienta negra.</p> <p><strong>Ravioli de berenjena a la parmigiana:</strong> Berenjena asada, mozzarella, Parmigiano, ricotta, provolone.</p> <p><strong>Alcachofas y burrata</strong>: Alcachofas marinadas, burrata, mozzarella.</p> <p><strong>Ricotta y hongos:</strong> Ricotta, hongos variados, Parmigiano.</p> <p><strong>Ravioli Caprese:</strong> Mozzarella, ricotta, Parmigiano, albahaca.</p> <p><strong>Calabaza butternut y ricotta:</strong> Calabaza butternut asada al horno, ricotta, Parmigiano.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p> <p>*Con gusto recibimos pedidos personalizados y tratamos de atenderlos todos dentro de nuestras tandas de producción. Podemos preparar sabores y rellenos a tu medida. Los pedidos deben recibirse con 48 horas de anticipación. Puedes hacerlos por email o llenando la hoja de pedido de pasta en nuestro sitio web.</p>"
+        "en": "<p>Sold by the pound.</p> <p><strong>Ingredients</strong>: Durum wheat flour + eggs</p> <p><strong>Ricotta &amp; Spinach Ravioli:</strong> Ricotta Cheese, Parmigiano Reggiano, Spinach.</p> <p><strong>Cacio e Pepe</strong>: Pecorino Romano, Ricotta, Parmigiano Reggiano, Black Pepper.</p> <p><strong>Eggplant Parmigiana Ravioli:</strong> Roasted eggplant, Mozzarella, Parmigiano, Ricotta, Provolone.</p> <p><strong>Artichokes &amp; Burrata</strong>: Marinated Artichokes, Burrata, Mozzarella.</p> <p><strong>Ricotta &amp; Mushrooms:</strong> Ricotta, Mixed Mushrooms, Parmigiano.</p> <p><strong>Ravioli Caprese:</strong> Mozzarella, Ricotta, Parmigiano, Basil.</p> <p><strong>Butternut Squash &amp; Ricotta:</strong> Oven Roasted Butternut Squash, Ricotta, Parmigiano.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p> <p>*We welcome custom order requests and try to meet them all within our production runs. We can accommodate requests for custom flavors and fillings. Orders must be received 48 hours in advance. They can be placed by email or by filling out Pasta Order sheet on our website.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p><strong>Ingredienti</strong>: semola di grano duro + uova</p> <p><strong>Ravioli ricotta e spinaci:</strong> ricotta, Parmigiano Reggiano, spinaci.</p> <p><strong>Cacio e Pepe</strong>: Pecorino Romano, ricotta, Parmigiano Reggiano, pepe nero.</p> <p><strong>Ravioli alla parmigiana di melanzane:</strong> melanzane arrostite, mozzarella, parmigiano, ricotta, provolone.</p> <p><strong>Carciofi e burrata</strong>: carciofi marinati, burrata, mozzarella.</p> <p><strong>Ricotta e funghi:</strong> ricotta, funghi misti, parmigiano.</p> <p><strong>Ravioli Caprese:</strong> mozzarella, ricotta, parmigiano, basilico.</p> <p><strong>Zucca e ricotta:</strong> zucca butternut arrostita al forno, ricotta, parmigiano.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p> <p>*Accogliamo volentieri richieste personalizzate e cerchiamo di soddisfarle tutte nei nostri cicli di produzione. Possiamo realizzare gusti e ripieni su misura. Gli ordini vanno ricevuti con 48 ore di anticipo e si possono effettuare via email oppure compilando il modulo d'ordine pasta sul nostro sito.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p><strong>Ingredientes</strong>: Harina de trigo duro + huevos</p> <p><strong>Ravioli de ricotta y espinaca:</strong> Queso ricotta, Parmigiano Reggiano, espinaca.</p> <p><strong>Cacio e Pepe</strong>: Pecorino Romano, ricotta, Parmigiano Reggiano, pimienta negra.</p> <p><strong>Ravioli de berenjena a la parmigiana:</strong> Berenjena asada, mozzarella, Parmigiano, ricotta, provolone.</p> <p><strong>Alcachofas y burrata</strong>: Alcachofas marinadas, burrata, mozzarella.</p> <p><strong>Ricotta y hongos:</strong> Ricotta, hongos variados, Parmigiano.</p> <p><strong>Ravioli Caprese:</strong> Mozzarella, ricotta, Parmigiano, albahaca.</p> <p><strong>Calabaza butternut y ricotta:</strong> Calabaza butternut asada al horno, ricotta, Parmigiano.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p> <p>*Con gusto recibimos pedidos personalizados y tratamos de atenderlos todos dentro de nuestras tandas de producción. Podemos preparar sabores y rellenos a tu medida. Los pedidos deben recibirse con 48 horas de anticipación. Puedes hacerlos por email o llenando la hoja de pedido de pasta en nuestro sitio web.</p>"
       },
       "image": "butternut-squash-ricotta-ravioli.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "cacio-e-pepe",
@@ -225,15 +235,16 @@
         "it": "Casarecce",
         "es": "Casarecce"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Available<br></p> <p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Disponibile<br></p> <p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Disponible<br></p> <p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Available<br></p> <p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Disponibile<br></p> <p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Disponible<br></p> <p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "casarecce.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "cavatelli",
@@ -250,7 +261,7 @@
         "es": "Harina de trigo duro.<br><br>Disponible<br><br>14.1 oz (400gr)"
       },
       "image": "cavatelli.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "creste-di-gallo",
@@ -267,7 +278,7 @@
         "es": "<p>Creste di Gallo es una forma tradicional de pasta italiana que se parece a la cresta de un gallo, de ahí su nombre. Hecha con harina de trigo duro, tiene una textura firme y un sabor ligeramente a nuez, perfecta para sostener salsas intensas. Sus estrías y su forma única atrapan más salsa, por lo que es ideal para platos contundentes como ragù, pesto o incluso salsas cremosas.</p>"
       },
       "image": "creste-di-gallo.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "extra-virgin-olive-oil-igp-puglia-intense-16-9-fl-oz",
@@ -327,15 +338,16 @@
         "it": "Fettuccine",
         "es": "Fettuccine"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Available<br><br>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Disponibile<br><br>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Disponible<br><br>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Available<br><br><p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Disponibile<br><br><p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Disponible<br><br><p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "fettuccine.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "fresh-pasta-making-class",
@@ -361,15 +373,16 @@
         "it": "Fusilli",
         "es": "Fusilli"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Fusilli pasta is a spiral-shaped variety that’s perfect for holding onto sauces, thanks to its twists and ridges. Made from durum wheat, fusilli has a firm texture and pairs well with a wide range of sauces, from rich tomato-based ones to lighter olive oil or pesto-based dressings. Its shape also makes it great for pasta salads, baked dishes, and hearty casseroles.</p>",
-        "it": "<p>I fusilli sono un formato di pasta a spirale, perfetto per trattenere il sugo grazie alle sue spire e rigature. Preparati con grano duro, hanno una consistenza soda e si abbinano a un'ampia varietà di condimenti, dai ricchi sughi al pomodoro a quelli più leggeri a base di olio d'oliva o pesto. La loro forma li rende ottimi anche per insalate di pasta, pasta al forno e sformati sostanziosi.</p>",
-        "es": "<p>Los fusilli son una pasta en forma de espiral, perfecta para retener la salsa gracias a sus vueltas y estrías. Hechos con trigo duro, tienen una textura firme y combinan bien con una gran variedad de salsas, desde las intensas a base de tomate hasta aderezos más ligeros con aceite de oliva o pesto. Su forma también los hace ideales para ensaladas de pasta, platos al horno y cazuelas contundentes.</p>"
+        "en": "<p>Sold by the pound.</p> <p>Fusilli pasta is a spiral-shaped variety that’s perfect for holding onto sauces, thanks to its twists and ridges. Made from durum wheat, fusilli has a firm texture and pairs well with a wide range of sauces, from rich tomato-based ones to lighter olive oil or pesto-based dressings. Its shape also makes it great for pasta salads, baked dishes, and hearty casseroles.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>I fusilli sono un formato di pasta a spirale, perfetto per trattenere il sugo grazie alle sue spire e rigature. Preparati con grano duro, hanno una consistenza soda e si abbinano a un'ampia varietà di condimenti, dai ricchi sughi al pomodoro a quelli più leggeri a base di olio d'oliva o pesto. La loro forma li rende ottimi anche per insalate di pasta, pasta al forno e sformati sostanziosi.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Los fusilli son una pasta en forma de espiral, perfecta para retener la salsa gracias a sus vueltas y estrías. Hechos con trigo duro, tienen una textura firme y combinan bien con una gran variedad de salsas, desde las intensas a base de tomate hasta aderezos más ligeros con aceite de oliva o pesto. Su forma también los hace ideales para ensaladas de pasta, platos al horno y cazuelas contundentes.</p>"
       },
       "image": "fusilli.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "gf-maccheroni",
@@ -386,7 +399,7 @@
         "es": "<p>Mezcla de harinas sin gluten (fécula de papa, harina de mijo, harina de arroz, harina de tapioca, arrurruz), goma xantana, fibra de cítricos, azúcar fermentada, sal, especias.</p> <p>14.1 oz (400gr)</p>"
       },
       "image": "gf-maccheroni.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "giusti-aged-balsamic-vinegar-of-modena-6-yr",
@@ -463,15 +476,16 @@
         "it": "Gnocchetti Sardi",
         "es": "Gnocchetti Sardi"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "gnocchetti-sardi.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "gourmet-coarse-sicilian-herbs-salt-for-meat-and-fish",
@@ -522,7 +536,7 @@
         "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "linguine.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "mafaldine",
@@ -531,15 +545,16 @@
         "it": "Mafaldine",
         "es": "Mafaldine"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "mafaldine.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "meat-agnolotti",
@@ -548,15 +563,16 @@
         "it": "Agnolotti di carne",
         "es": "Agnolotti de carne"
       },
-      "price": 35,
+      "price": 41.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Beef sirloin, ricotta, parmigiano, raw eggs, 00 flour, &amp; durum flour</p> <p>14.1 oz</p>",
-        "it": "<p>Controfiletto di manzo, ricotta, parmigiano, uova crude, farina 00 e semola di grano duro</p> <p>14.1 oz</p>",
-        "es": "<p>Solomillo de res, ricotta, parmigiano, huevos crudos, harina 00 y harina de trigo duro</p> <p>14.1 oz</p>"
+        "en": "<p>Beef sirloin, ricotta, parmigiano, raw eggs, 00 flour, &amp; durum flour</p> <p>Sold by the pound.</p>",
+        "it": "<p>Controfiletto di manzo, ricotta, parmigiano, uova crude, farina 00 e semola di grano duro</p> <p>Venduta a peso, prezzo per libbra (lb).</p>",
+        "es": "<p>Solomillo de res, ricotta, parmigiano, huevos crudos, harina 00 y harina de trigo duro</p> <p>Se vende por libra (lb).</p>"
       },
       "image": "meat-agnolotti.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "mixed-spicy-veggie-tapenade-7-oz",
@@ -599,15 +615,16 @@
         "it": "Orecchiette",
         "es": "Orecchiette"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "orecchiette.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "organic-sun-dried-cherry-tomatoes-in-evoo-italian",
@@ -633,15 +650,16 @@
         "it": "Pappardelle",
         "es": "Pappardelle"
       },
-      "price": 16,
+      "price": 18.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "pappardelle.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "peranzana-olives-6-34-oz",
@@ -701,15 +719,16 @@
         "it": "Rigatoni",
         "es": "Rigatoni"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "rigatoni.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "semi-dried-cherry-tomatoes-in-evoo-product-of-italy",
@@ -735,15 +754,16 @@
         "it": "Spaghetti alla Chitarra",
         "es": "Spaghetti alla Chitarra"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "spaghetti-alla-chittara.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "spaghetti",
@@ -752,15 +772,16 @@
         "it": "Spaghetti",
         "es": "Spaghetti"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "spaghetti.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "tagliatelle",
@@ -769,15 +790,16 @@
         "it": "Tagliatelle",
         "es": "Tagliatelle"
       },
-      "price": 16,
+      "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "Available<br>Only In-store purchases<br>14.1 oz (400gr)",
-        "it": "Disponibili<br>Solo acquisto in negozio<br>14.1 oz (400gr)",
-        "es": "Disponible<br>Solo compras en tienda<br>14.1 oz (400gr)"
+        "en": "Available<br>Only In-store purchases<br><p>Sold by the pound.</p>",
+        "it": "Disponibili<br>Solo acquisto in negozio<br><p>Venduta a peso, prezzo per libbra (lb).</p>",
+        "es": "Disponible<br>Solo compras en tienda<br><p>Se vende por libra (lb).</p>"
       },
       "image": "tagliatelle.jpg",
-      "hidden": false
+      "hidden": false,
+      "unit": "lb"
     },
     {
       "handle": "tiramisu-16-servings",
@@ -812,6 +834,186 @@
       },
       "image": "tiramisu.jpg",
       "hidden": false
+    },
+    {
+      "handle": "potato-gnocchi",
+      "title": {
+        "en": "Potato Gnocchi",
+        "it": "Gnocchi di patate",
+        "es": "Ñoquis de papa"
+      },
+      "price": 20.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "pici",
+      "title": {
+        "en": "Pici",
+        "it": "Pici",
+        "es": "Pici"
+      },
+      "price": 16.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "tagliolini",
+      "title": {
+        "en": "Tagliolini",
+        "it": "Tagliolini",
+        "es": "Tagliolini"
+      },
+      "price": 16.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "penne",
+      "title": {
+        "en": "Penne",
+        "it": "Penne",
+        "es": "Penne"
+      },
+      "price": 16.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "macaroni",
+      "title": {
+        "en": "Macaroni",
+        "it": "Maccheroni",
+        "es": "Macarrones"
+      },
+      "price": 16.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "campanelle",
+      "title": {
+        "en": "Campanelle",
+        "it": "Campanelle",
+        "es": "Campanelle"
+      },
+      "price": 16.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "cappelletti",
+      "title": {
+        "en": "Cappelletti",
+        "it": "Cappelletti",
+        "es": "Cappelletti"
+      },
+      "price": 41.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade filled pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca ripiena fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca rellena hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "cappellacci",
+      "title": {
+        "en": "Cappellacci",
+        "it": "Cappellacci",
+        "es": "Cappellacci"
+      },
+      "price": 41.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade filled pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca ripiena fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca rellena hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "tortellini",
+      "title": {
+        "en": "Tortellini",
+        "it": "Tortellini",
+        "es": "Tortellini"
+      },
+      "price": 41.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade filled pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca ripiena fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca rellena hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
+    },
+    {
+      "handle": "triangoli",
+      "title": {
+        "en": "Triangoli",
+        "it": "Triangoli",
+        "es": "Triangoli"
+      },
+      "price": 41.98,
+      "variants": [],
+      "description_html": {
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade filled pasta.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca ripiena fatta a mano.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca rellena hecha a mano.</p>"
+      },
+      "image": "",
+      "hidden": false,
+      "unit": "lb"
     }
   ],
   "collections": [
@@ -831,12 +1033,20 @@
       "products": [
         "butternut-squash-ricotta-ravioli",
         "meat-agnolotti",
+        "cappelletti",
+        "cappellacci",
+        "tortellini",
+        "triangoli",
+        "potato-gnocchi",
         "casarecce",
         "rigatoni",
         "orecchiette",
-        "creste-di-gallo",
         "gnocchetti-sardi",
         "fusilli",
+        "penne",
+        "macaroni",
+        "campanelle",
+        "creste-di-gallo",
         "gf-maccheroni",
         "cavatelli"
       ]
@@ -862,7 +1072,9 @@
         "fettuccine",
         "bucatini",
         "spaghetti-alla-chittara",
-        "linguine"
+        "linguine",
+        "pici",
+        "tagliolini"
       ]
     },
     {
@@ -960,7 +1172,15 @@
         "casarecce",
         "orecchiette",
         "meat-agnolotti",
-        "cavatelli"
+        "cavatelli",
+        "potato-gnocchi",
+        "penne",
+        "macaroni",
+        "campanelle",
+        "cappelletti",
+        "cappellacci",
+        "tortellini",
+        "triangoli"
       ]
     }
   ]

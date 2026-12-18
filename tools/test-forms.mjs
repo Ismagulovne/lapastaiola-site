@@ -1,7 +1,7 @@
 // Tests for the request and order forms: build output with and without a Web3Forms key, bad and hostile
 // keys and prices, and the browser script (request.js) against a minimal fake DOM. Node stdlib only.
 // Usage: node tools/test-forms.mjs
-import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync, cpSync, rmSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
@@ -30,7 +30,8 @@ function buildWith(forms, editCatalog) {
   const walk = d => readdirSync(d).flatMap(f => statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]);
   const pages = walk(join(dir, "dist")).filter(f => f.endsWith(".html"));
   const read = p => readFileSync(join(dir, "dist", p), "utf8");
-  return { out: r.stdout + r.stderr, pages, read, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
+  const exists = p => existsSync(join(dir, "dist", p));
+  return { out: r.stdout + r.stderr, pages, read, exists, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }
 const FORM_PAGES = ["pages/order/", "pages/caterings-1/", "pages/meal-kits/"].flatMap(p => ["", "it/", "es/"].map(l => `${l}${p}index.html`));
 const rows = html => (html.match(/class="qty"/g) || []).length;
@@ -52,6 +53,17 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
     ok(b.pages.every(f => !/\bNaN\b|>undefined<|\$undefined/.test(readFileSync(f, "utf8"))), "no NaN/undefined anywhere");
     ok(b.read("index.html").includes('header-cta" href="pages/order/"') || /header-cta" href="[./]*pages\/order\/"/.test(b.read("index.html")), "header Order button goes to the order page");
     ok(/pages\/order\/\?item=arrabbiata-spicy/.test(b.read("products/arrabbiata-spicy/index.html")), "product page links to the order form with the item");
+    // Sold by the pound: price labels, half-pound steps on the order form, unit price in structured data.
+    const order = b.read("pages/order/index.html"), cat = JSON.parse(readFileSync(join(ROOT, "content", "catalog.json"), "utf8"));
+    const lbRows = (order.match(/data-unit="lb"/g) || []).length;
+    const lbExpected = cat.products.filter(p => !p.hidden && p.unit === "lb").reduce((n, p) => n + (p.variants?.length > 1 ? p.variants.length : 1), 0);
+    ok(lbExpected > 0 && lbRows === lbExpected, `every per-pound row takes pounds (${lbRows}/${lbExpected})`);
+    ok((order.match(/data-unit="lb"[^>]*>/g) || []).every(t => /step="0\.5"/.test(t)) || /step="0\.5"[^>]*data-unit="lb"/.test(order), "per-pound rows step by half a pound");
+    ok(/\$16\.98 \/ lb/.test(b.read("products/spaghetti/index.html")), "pasta page shows price per pound");
+    ok(/\$16\.98 \/ lb/.test(b.read("it/products/spaghetti/index.html")) && /\$16\.98 \/ lb/.test(b.read("es/products/spaghetti/index.html")), "per pound in IT/ES");
+    ok(b.read("products/spaghetti/index.html").includes('"unitCode":"LBR"'), "unit price in structured data");
+    ok(!/\/ lb/.test(b.read("products/pesto-alla-genovese/index.html").replace(/<a[^>]*class="card"[\s\S]*?<\/a>/g, "")), "jar products keep a plain price");
+    ok(!b.exists("products/linguine/index.html") && !order.includes('data-handle="linguine"'), "hidden shapes are off the site and the order form");
   } finally { b.cleanup(); }
 }
 { // 2. valid key: direct sending on every form page, privacy names Web3Forms in all languages
@@ -119,6 +131,9 @@ const D = { topic: "Order", from: "from", lName: "Name", lEmail: "Email", lPhone
   ok(m.subject.length < 120 && m.body.length < 4400, "long input trimmed");
   ok(qtyOf("2.7") === 2 && qtyOf("-1") === 0 && qtyOf("abc") === 0 && qtyOf(1e9) === 99, "qtyOf");
   ok(priceOf("12.5") === 12.5 && priceOf("x") === 0 && priceOf(-3) === 0, "priceOf");
+  ok(qtyOf("1.5", true) === 1.5 && qtyOf("1.3", true) === 1.5 && qtyOf("0.2", true) === 0 && qtyOf("500", true) === 99, "qtyOf by the pound");
+  const lb = buildMessage(D, {}, [{ item: "Spaghetti", price: "16.98", qty: "1.5", unit: "lb" }, { item: "Pesto", price: "16", qty: "1.5" }]);
+  ok(lb.body.includes("1.5 lb × Spaghetti - $25.47") && lb.body.includes("1 × Pesto - $16.00") && Math.abs(lb.total - 41.47) < 1e-9, "pound lines and total");
 }
 
 // ---------- security: CSP, captcha, framing ----------

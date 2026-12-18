@@ -195,6 +195,7 @@ cite { display: block; margin-top: 8px; font-style: normal; color: var(--muted);
 .order-row .price { color: var(--muted); white-space: nowrap; }
 .order-row .qty { width: 4.6em; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 8px; text-align: center; background: #fff; }
 .order-row.picked { background: #fffbe8; }
+.order-row .unit { color: var(--muted); margin-left: -6px; }
 .order-total { font-weight: 600; margin: 14px 0 2px; }
 .form-status { grid-column: 1 / -1; margin: 0; padding: 10px 14px; border-radius: 12px; background: #f3f5f8; }
 .form-status.ok { background: #e8f6ec; }
