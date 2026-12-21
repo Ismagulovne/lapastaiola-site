@@ -32,7 +32,7 @@
         "es": "<p>Una crema de alcachofas italianas de la región de Apulia, elaborada según recetas tradicionales, que por su delicadeza se presta a distintos usos en la cocina: desde primeros y segundos platos hasta crostini y bruschetta. </p> <p>Características: </p> <p>7 Oz / 212ml </p> <ul> <li>Zona de producción: Puglia, Italia </li> <li>Producto artesanal </li> <li>Conservado en aceite de oliva </li> <li>Elaborado solo con verduras italianas</li> </ul>"
       },
       "image": "artichokes-tapenade-7-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "bella-from-cerignola-olives-6-34-oz",
@@ -49,7 +49,7 @@
         "es": "<p>¡La aceituna favorita del mundo! La “Bella di Cerignola” es una variedad DOP (Denominación de Origen Protegida) y es imposible resistirse a ella. Carnosas y ligeramente crujientes, estas aceitunas crecen en la región de Apulia* en Italia, donde las recogemos frescas a mano especialmente para ti. Sirve estas grandes aceitunas verdes como un aperitivo sencillo o como parte de un aperitivo al estilo italiano. ¡Las aceitunas “Bella di Cerignola” también combinan de maravilla con carne o pescado! Estas joyas de Apulia, que hacen agua la boca, son ideales para casi cualquier tipo de plato. Seleccionamos con cuidado y almacenamos de forma óptima todas nuestras aceitunas para conservar sus nutrientes esenciales. Disfruta estas delicias sabrosas solas o agrégalas a tu receta italiana favorita. </p> <p>Características: </p> <p>Peso neto escurrido 6.34 Fl Oz / 180g </p> <p>Zona de producción: Puglia, Italia </p> <p>Producto artesanal</p>"
       },
       "image": "bella-from-cerignola-olives-6-34-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "black-olives-tapenade-7-oz",
@@ -66,7 +66,7 @@
         "es": "<p>Un paté con el sabor intenso de las aceitunas de nuestra tierra, que expresa un sabor típico de Apulia. Ideal para ensaladas, carnes, pasta, crostini y bruschetta. </p> <p>Características: </p> <p>7 Oz / 212ml</p> <p> Zona de producción: Puglia, Italia</p> <p> Producto artesanal </p> <p>Conservado en aceite de oliva </p> <p>Elaborado solo con verduras italianas</p>"
       },
       "image": "black-olives-tapenade-7-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "bolognese",
@@ -95,9 +95,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "bucatini.jpg",
       "hidden": false,
@@ -238,9 +238,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Available<br></p> <p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Disponibile<br></p> <p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Disponible<br></p> <p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Available<br></p> <p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Disponibile<br></p> <p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Disponible<br></p> <p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "casarecce.jpg",
       "hidden": false,
@@ -295,7 +295,7 @@
         "es": "<p>Desde Apulia con amor llega este aceite de oliva extra virgen audaz y emocionante. Su sabor y aroma intensos te recordarán el pasto recién cortado, las almendras blancas taninas y las alcachofas terrosas. Este aceite robusto mantiene el equilibrio perfecto entre amargor y picor. Pruébalo con carnes asadas a fuego lento, carnes de caza o sopas invernales contundentes. ¡Sé creativo y ponle un chorrito a una bola de helado de vainilla! Este es un aceite de oliva extra virgen nutracéutico. Perfil sensorial: Frutado verde intenso, herbáceo, con notas de almendra blanca y alcachofa. Sabor: Fluido, con picor y amargor persistentes y equilibrados. Características: - 16,9 Fl Oz / 500ml - IGP (Indicación Geográfica Protegida) - Zona de producción: Puglia central, Italia - Periodo de cosecha: octubre/noviembre - Extracción en frío - Etiqueta antigrasa</p>"
       },
       "image": "extra-virgin-olive-oil-igp-puglia-intense-16-9-fl-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "extra-virgin-olive-oil-igp-sicilia-delicate",
@@ -312,7 +312,7 @@
         "es": "<p>¡Bienvenido a la hermosa isla de Sicilia! El sabor ligeramente picante de nuestro aceite de oliva extra virgen siciliano IGP desprende los aromas de esta famosa isla italiana. Con su delicado sabor a tomates recién cosechados, verduras frescas, alcachofas y hierbas amargas y picantes, este aceite es el compañero perfecto para el carpaccio de salmón, la pasta con salsa de tomate o el pescado a la parrilla, y es delicioso solo para mojar pan. Perfil sensorial: Frutado delicado con notas de tomate recién cosechado y verduras frescas, alcachofa y hierbas. Sabor: Untuoso, con amargor y picor persistentes, ambos equilibrados. Desde Apulia con amor llega este aceite de oliva extra virgen audaz y emocionante.</p>"
       },
       "image": "extra-virgin-olive-oil-igp-sicilia-delicate.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "extra-virgin-olive-oil-igp-toscana-medium",
@@ -329,7 +329,7 @@
         "es": "<p>Un aceite de oliva extra virgen increíblemente frutado, con apenas un toque de alcachofa, fruta madura y tomate fresco en el paladar. De las colinas del Val d’Orcia y la Maremma toscana, este aceite es limpio, fresco y dulce al inicio, y ligeramente amargo y picante al final. Es maravillosamente versátil: combina bien con verduras contundentes y cremas de verduras, así como con ensaladas frescas, carnes y pescados. También es el aceite perfecto para vinagretas y salsas. Y es excelente para freír. Perfil sensorial: Frutado medio, aceituna limpia, con notas herbáceas de alcachofa y fruta madura y, en menor medida, tomate. Sabor: Fresco y limpio, abre con una ligera sensación dulce seguida de un agradable amargor y picor de intensidad media, con rica persistencia de notas vegetales, dominadas por la sensación herbácea de la alcachofa.</p>"
       },
       "image": "extra-virgin-olive-oil-igp-toscana-medium.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "fettuccine",
@@ -341,9 +341,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Available<br><br><p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Disponibile<br><br><p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Disponible<br><br><p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Available<br><br><p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Disponibile<br><br><p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Disponible<br><br><p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "fettuccine.jpg",
       "hidden": false,
@@ -416,7 +416,7 @@
         "es": "<p>Giusti - 1 Medalla de Plata, vinagre balsámico de Módena añejado (6 años) - Cubica. Vinagre balsámico de Módena - Elaborado en Módena con mosto de uva cocido y vinagre de vino añejo, y luego añejado durante 8 años en barricas de roble con vinagre balsámico añejo extraído de barriles centenarios. Versátil - 1 Medalla de Plata, Medaglia d'Argento, tiene una acidez maravillosamente redonda que lo hace perfecto para acompañar ensaladas, verduras, guisos cocinados a fuego lento, salsas y más. Certificado IGP - Vinagre balsámico añejado a la perfección, certificado por los viticultores de Módena y Reggio Emilia, y nombrado por la Medalla de Plata obtenida en ferias internacionales del siglo XIX. Diseño - La botella, de diseño cúbico, lleva la primera etiqueta, diseñada a principios del siglo XX, que muestra todos los premios que Giusti ha ganado a lo largo de los años. Ingredientes: Mosto de uva cocido</p>"
       },
       "image": "giusti-aged-balsamic-vinegar-of-modena-6-yr.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "giusti-aged-balsamic-vinegar-of-modena-8-yr-2-gold-medals",
@@ -433,7 +433,7 @@
         "es": "<p>Giusti - 2 Medallas de Oro, vinagre balsámico de Módena añejado (8 años) - Cubica. </p> <p>Vinagre balsámico elaborado en Módena con mosto de uva cocido y vinagre de vino añejo, y luego añejado durante 10 años en barricas de roble con vinagre balsámico añejo extraído de barriles centenarios. </p> <p>Versátil - 2 Medallas de Oro, Il Classico, tiene un buen equilibrio entre lo dulce y lo ácido, con notas de frutas maduras, regaliz y pimienta negra, y combina bien con pescado, carnes blancas, quesos y mariscos. </p> <p>Certificado IGP - Vinagre balsámico añejado a la perfección, certificado por los viticultores de Módena y Reggio Emilia, y nombrado por la Medalla de Oro obtenida en ferias internacionales del siglo XIX. </p> <p>Diseño histórico - La botella lleva la primera etiqueta, diseñada a principios del siglo XX para mostrar los numerosos premios obtenidos, y tiene el estilo Cubica, en forma de cubo. Ingredientes: Mosto de uva cocido</p>"
       },
       "image": "giusti-aged-balsamic-vinegar-of-modena-8-yr-2-gold-medals.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "giusti-historical-trio-balsamic-vinegar-gift-set",
@@ -450,7 +450,7 @@
         "es": "<p>Cada balsámico se elabora con mosto de uva cocido y vinagre de vino añejo, y luego se añeja a la perfección en barricas de roble, con la adición de vinagre balsámico añejo extraído de barriles centenarios. </p> <p>Los vinagres balsámicos llevan el nombre de las medallas que obtuvieron en ferias internacionales del siglo XIX. </p> <p>1 Medalla de Plata, también conocido como Medaglia d’Argento, se añeja en barricas de roble francés de principios del siglo XX con la adición de vinagre balsámico añejo de barriles centenarios. Es aromático y realza el sabor de los platos con su intensidad. </p> <p>2 Medallas de Oro, Il Classico, es versátil y tiene un buen equilibrio entre lo dulce y lo ácido, con notas de frutas maduras, regaliz y pimienta negra. Se añeja en barricas de roble, con la adición de vinagre balsámico añejo de barriles centenarios. </p> <p>3 Medallas de Oro, Riccardo Giusti, se elabora con uvas dulces secadas al sol, lo que le da un aroma y sabor a mermelada de ciruela y frutos rojos, entrelazados con toques de miel y vainilla. </p> <p>HECHO EN: MÓDENA, ITALIA</p>"
       },
       "image": "giusti-historical-trio-balsamic-vinegar-gift-set.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "giusti-italian-handmade-panettone-fruit-cake-w-balsamic",
@@ -467,7 +467,7 @@
         "es": "<p>FRESCO - ¡Recién llegado! Fresco de Italia para la temporada navideña 2024, bellamente envuelto en estilo rústico: un regalo maravilloso para los anfitriones en las fiestas. </p> <p>DULCE NAVIDEÑO ITALIANO TRADICIONAL - Un auténtico pan dulce navideño importado de Italia, elaborado según nuestra receta y criterios tradicionales. Hecho con ingredientes totalmente naturales, estrictamente frescos y genuinos. </p> <p>SABOR ÚNICO - El agridulce del vinagre balsámico complementa a la perfección la suavidad aromática del panettone. </p> <p>CON BALSÁMICO - El vinagre balsámico Giusti 3 Medallas de Oro se agrega a la masa, se usa para remojar las pasas y, por último, se añade en forma de relleno de crema.</p> <p>Hecho en Italia</p>"
       },
       "image": "giusti-italian-handmade-panettone-fruit-cake-w-balsamic.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "gnocchetti-sardi",
@@ -479,9 +479,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "gnocchetti-sardi.jpg",
       "hidden": false,
@@ -502,7 +502,7 @@
         "es": "<p>Lleva tus creaciones culinarias a otro nivel con nuestra sal de mar siciliana. Perfecta para carne y pescado, esta sal de mar saborizada tiene una mezcla de hierbas y especias aromáticas, como orégano, romero, tomillo, cáscara de limón seca y chile. Ya sea para frotar la carne antes de asarla o saltearla, o como toque final, esta sal convertirá tus platos en delicias gourmet. ¡Descubre los ricos sabores de Sicilia en cada pizca! </p> <p>Frantoi Cutrera es conocida por su aceite de oliva extra virgen de alta calidad. Desde 1906, la finca cultiva olivares y procesa aceite y aceitunas en el sureste de Sicilia. También ofrece una gran variedad de mermeladas, hierbas y sales, todas cultivadas en la misma región. </p> <p>HECHO EN: SICILIA, ITALIA</p>"
       },
       "image": "gourmet-coarse-sicilian-herbs-salt-for-meat-and-fish.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "gourmet-italian-capers-in-sea-salt-capers-non-pareil",
@@ -519,7 +519,7 @@
         "es": "<p>NON-PAREIL - Son las alcaparras más apreciadas por su textura firme y su sabor delicado. Nuestras alcaparras llegan frescas de Sicilia, donde se cultivan las mejores alcaparras del mundo. </p> <p>Totalmente naturales, sin conservadores ni aditivos, veganas, sin OGM; hechas solo con alcaparras y sal de mar. Seleccionamos a mano las mejores alcaparras sicilianas y las conservamos de forma natural en sal con nuestra receta familiar tradicional. Cada frasco guarda un pedacito de nuestra tierra, un secreto de nuestra tradición aún no revelado. Como verdadera familia siciliana, queremos compartir los productos y las recetas más auténticos de esta isla. </p> <p>UN CONDIMENTO O ADORNO DELICIOSO - Te sugerimos desalar las alcaparras antes de usarlas (remojándolas en agua hasta 15 minutos). Dale un toque ácido maravilloso y único a tus salsas, mariscos, carnes, aves, pastas o ensaladas. ¡Tan atractivas a la vista como deliciosas! </p> <p>UN SUSTITUTO SALUDABLE DE LA SAL, LLENO DE SABOR – Usa las alcaparras non-pareil en recetas frías y calientes para añadir un sabor mediterráneo agrio y salado.</p>"
       },
       "image": "gourmet-italian-capers-in-sea-salt-capers-non-pareil.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "linguine",
@@ -531,9 +531,9 @@
       "price": 16,
       "variants": [],
       "description_html": {
-        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>14.1 oz (400gr)</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>14.1 oz (400gr)</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>14.1 oz (400gr)</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "linguine.jpg",
       "hidden": true
@@ -548,9 +548,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "mafaldine.jpg",
       "hidden": false,
@@ -589,7 +589,7 @@
         "es": "<p>De la unión de pimientos, berenjena, zanahoria roja, chile y otras verduras tradicionales nace el Tapenade picante de verduras mixtas: una crema picante de sabor intenso, ideal para crostini, bruschetta o para aderezar platos de pasta. </p> <p>Características: </p> <p>7 Oz / 212ml </p> <ul> <li>Zona de producción: Puglia, Italia </li> <li>Producto artesanal </li> <li>Conservado en aceite de oliva </li> <li>Elaborado solo con verduras italianas</li> </ul>"
       },
       "image": "mixed-spicy-veggie-tapenade-7-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "mushroom-tapenade-7-oz",
@@ -606,7 +606,7 @@
         "es": "<p>Crema de hongos de sabor delicado, para usar en primeros y segundos platos, crostini y bruschetta. </p> <p>Características: </p> <p>7 Oz / 212ml </p> <p>Zona de producción: Puglia, Italia </p> <ul> <li>Producto artesanal</li> <li>Conservado en aceite de oliva </li> <li>Elaborado solo con verduras italianas</li> <li>Zona de producción: Puglia, Italia</li> <li></li> </ul>"
       },
       "image": "mushroom-tapenade-7-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "orecchiette",
@@ -618,9 +618,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "orecchiette.jpg",
       "hidden": false,
@@ -641,7 +641,7 @@
         "es": "<p>Tomates secos - Tienen un aroma intenso a tomate y aceite de oliva, y un color rojo intenso. El intenso afrutado de la Tonda Iblea realza el sabor dulce del tomate cherry, ligeramente aromatizado con ajo y albahaca. Pomodori Ciliegino Secco - El verdadero secreto de Sicilia es el sol que baña la isla y le regala las mejores frutas. Orgánicos - Los tomates orgánicos se seleccionan con cuidado y se combinan con nuestros mejores aceites de oliva orgánicos. Ingredientes naturales - Nos esforzamos constantemente por conservar las propiedades organolépticas de cada producto. Versátiles - Los tomates secados al sol son excelentes para entradas, bruschetta, sándwiches o pasta.</p>"
       },
       "image": "organic-sun-dried-cherry-tomatoes-in-evoo-italian.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "pappardelle",
@@ -653,9 +653,9 @@
       "price": 18.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "pappardelle.jpg",
       "hidden": false,
@@ -676,7 +676,7 @@
         "es": "<p>Directo de Provenza con amor, estas aceitunas oscuras, firmes y ligeramente picantes, de sabor único, llegaron de Francia a Italia en el siglo VIII. Hoy siguen siendo unas de las favoritas en Italia. Pruébalas en una ensalada u horneadas en una focaccia casera. Estas aceitunas franco-italianas también son ideales para cócteles. Estas joyas, que hacen agua la boca, son ideales para casi cualquier tipo de plato. Seleccionamos con cuidado y almacenamos de forma óptima todas nuestras aceitunas para conservar sus nutrientes esenciales. Disfruta estas delicias sabrosas solas o agrégalas a tu receta italiana favorita. </p> <p>Características: </p> <p>Peso neto escurrido 6.34 Fl Oz / 180g </p> <ul> <li>Zona de producción: Puglia, Italia </li> <li>Producto artesanal</li> </ul>"
       },
       "image": "peranzana-olives-6-34-oz.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "pesto-alla-genovese",
@@ -722,9 +722,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + water</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + acqua</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + agua</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "rigatoni.jpg",
       "hidden": false,
@@ -745,7 +745,7 @@
         "es": "<p>Tienen un aroma intenso a tomate y aceite de oliva, y un color rojo intenso. El intenso afrutado de la Tonda Iblea realza el sabor dulce del tomate cherry, ligeramente aromatizado con ajo y albahaca. El verdadero secreto de Sicilia es el sol que baña la isla y le regala las mejores frutas. Los tomates se seleccionan con cuidado y se combinan con los mejores aceites de oliva. Nos esforzamos constantemente por conservar las propiedades organolépticas de cada producto. Excelentes para entradas, bruschetta, sándwiches o pasta.</p>"
       },
       "image": "semi-dried-cherry-tomatoes-in-evoo-product-of-italy.jpg",
-      "hidden": false
+      "hidden": true
     },
     {
       "handle": "spaghetti-alla-chittara",
@@ -757,9 +757,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "spaghetti-alla-chittara.jpg",
       "hidden": false,
@@ -775,9 +775,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Ingredients: Vegan/durum wheat flour + eggs + water </p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: semola di grano duro (vegan) + uova + acqua </p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: Vegana/harina de trigo duro + huevos + agua </p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
+        "en": "<p>Sold by the pound.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p> <p>*Note: All pastas can be made Vegan or with eggs. Please specify in your order notes*</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p> <p>*Nota: tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine*</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p> <p>*Nota: Todas las pastas se pueden hacer veganas o con huevo. Indícalo en las notas de tu pedido*</p>"
       },
       "image": "spaghetti.jpg",
       "hidden": false,
@@ -863,9 +863,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p>"
       },
       "image": "",
       "hidden": false,
@@ -881,9 +881,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p>"
       },
       "image": "",
       "hidden": false,
@@ -899,9 +899,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p>"
       },
       "image": "",
       "hidden": false,
@@ -917,9 +917,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p>"
       },
       "image": "",
       "hidden": false,
@@ -935,9 +935,9 @@
       "price": 16.98,
       "variants": [],
       "description_html": {
-        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p>",
-        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p>",
-        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p>"
+        "en": "<p>Sold by the pound.</p> <p>Fresh handmade pasta.</p> <p>Ingredients: durum wheat pasta, bronze-die extruded.</p>",
+        "it": "<p>Venduta a peso, prezzo per libbra (lb).</p> <p>Pasta fresca fatta a mano.</p> <p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p>",
+        "es": "<p>Se vende por libra (lb).</p> <p>Pasta fresca hecha a mano.</p> <p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p>"
       },
       "image": "",
       "hidden": false,
@@ -1059,9 +1059,9 @@
         "es": "Pastas largas"
       },
       "description_html": {
-        "en": "<p>Each of our string pastas are made with durum wheat flour + eggs + water</p> <p>All pastas can be made Vegan or with eggs. Please specify in your order notes!</p>",
-        "it": "<p>Tutta la nostra pasta lunga è preparata con semola di grano duro + uova + acqua</p> <p>Tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine!</p>",
-        "es": "<p>Todas nuestras pastas largas se hacen con harina de trigo duro + huevos + agua</p> <p>Todas las pastas se pueden hacer veganas o con huevo. ¡Indícalo en las notas de tu pedido!</p>"
+        "en": "<p>Our string pastas are durum wheat pasta, bronze-die extruded.</p> <p>All pastas can be made Vegan or with eggs. Please specify in your order notes!</p>",
+        "it": "<p>La nostra pasta lunga è di grano duro, trafilata al bronzo.</p> <p>Tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo nelle note dell'ordine!</p>",
+        "es": "<p>Nuestras pastas largas son de trigo duro, extruidas con molde de bronce.</p> <p>Todas las pastas se pueden hacer veganas o con huevo. ¡Indícalo en las notas de tu pedido!</p>"
       },
       "show_in_shop": true,
       "products": [
@@ -1129,7 +1129,7 @@
         "it": "<p>Benvenuti nelle <em>Delizie mediterranee di La Pastaiola</em>, dove potete scoprire una selezione curata di pregiati oli d'oliva italiani, aceti balsamici invecchiati e autentiche specialità mediterranee. Dagli oli extravergini spremuti a freddo ai ricchi e vivaci aceti balsamici, i nostri prodotti portano i sapori dell'Italia direttamente nella vostra cucina.</p> <p>I nostri prodotti gourmet per la dispensa provengono da piccoli produttori italiani, a garanzia della massima qualità e del miglior gusto. Che versiate un filo d'olio sulla pasta fresca, intingiate un pane artigianale o arricchiate le vostre insalate preferite, le nostre delizie mediterranee aggiungono un tocco di tradizione italiana a ogni pasto.</p> <p>Scoprite la nostra collezione esclusiva e date un tocco in più alle vostre creazioni con i migliori ingredienti dall'Italia e dal Mediterraneo.</p>",
         "es": "<p>Bienvenido a las <em>Delicias mediterráneas de La Pastaiola</em>, donde puedes explorar una selección cuidada de aceites de oliva italianos premium, vinagres balsámicos añejos y auténticos productos mediterráneos. Desde aceites de oliva extra virgen prensados en frío hasta intensos y ácidos vinagres balsámicos, nuestros productos llevan los sabores de Italia directo a tu cocina.</p> <p>Nuestros básicos gourmet para la despensa provienen de pequeños productores italianos, lo que garantiza la mejor calidad y sabor. Ya sea que pongas un chorrito de aceite de oliva sobre pasta fresca, mojes pan artesanal o realces tus ensaladas favoritas, nuestras delicias mediterráneas le dan un toque de tradición italiana a cada comida.</p> <p>Compra en nuestra colección exclusiva y lleva tus creaciones culinarias a otro nivel con los mejores ingredientes de Italia y el Mediterráneo.</p>"
       },
-      "show_in_shop": true,
+      "show_in_shop": false,
       "products": [
         "bella-from-cerignola-olives-6-34-oz",
         "peranzana-olives-6-34-oz",
@@ -1158,9 +1158,9 @@
         "es": "Pastas cortas"
       },
       "description_html": {
-        "en": "<p>Ingredients: Vegan/durum wheat flour + water</p>",
-        "it": "<p>Ingredienti: semola di grano duro (vegan) + acqua</p>",
-        "es": "<p>Ingredientes: Vegana/harina de trigo duro + agua</p>"
+        "en": "<p>Ingredients: durum wheat pasta, bronze-die extruded.</p>",
+        "it": "<p>Ingredienti: pasta di grano duro, trafilata al bronzo.</p>",
+        "es": "<p>Ingredientes: pasta de trigo duro, extruida con molde de bronce.</p>"
       },
       "show_in_shop": false,
       "products": [

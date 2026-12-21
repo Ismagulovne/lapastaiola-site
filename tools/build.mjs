@@ -24,6 +24,9 @@ const DEFAULT = "en";
 const LANG_NAMES = { en: "English", it: "Italiano", es: "Español" };
 const LOCALES = { en: "en_US", it: "it_IT", es: "es_US" };
 const BUILD = Date.now().toString(36);
+// Holiday notice (content/pages.json → holiday): shown on every page until the "until" date (YYYY-MM-DD, shop time);
+// site.js also hides it in the browser after that date, so an old build never shows stale hours.
+const TODAY = new Date().toISOString().slice(0, 10);
 
 // Analytics: Google tag only when valid IDs are set in settings.json → analytics (empty = no tracking at all).
 const AN = settings.analytics || {};
@@ -76,6 +79,7 @@ const L = (lang, path) => prefix(lang) + path;
 const tel = "+" + settings.phone.replace(/\D/g, "");
 const cityLine = `${settings.city}, ${settings.state} ${settings.zip}`;
 const products = catalog.products.filter(p => !p.hidden);
+const HOLIDAY = /^\d{4}-\d{2}-\d{2}$/.test(pagesTxt.holiday?.until || "") && pagesTxt.holiday.until >= TODAY && P("holiday", "text", DEFAULT) ? pagesTxt.holiday.until : "";
 const prod = h => products.find(p => p.handle === h);
 const col = h => catalog.collections.find(c => c.handle === h);
 const shopCols = catalog.collections.filter(c => c.show_in_shop);
@@ -207,6 +211,7 @@ ${ld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/<
 <body>
 <a class="skip" href="#main">${esc(S("skip", lang))}</a>
 <div class="announce">${esc(tr(settings.announcement, lang))} · <a href="tel:${tel}">${esc(settings.phone)}</a></div>
+${HOLIDAY ? `<div class="holiday" data-until="${esc(HOLIDAY)}"><div class="wrap"><p>${esc(P("holiday", "text", lang))}</p><a class="pill pill-sm" href="${L(lang, "/pages/order/")}">${esc(P("holiday", "button", lang))}</a></div></div>` : ""}
 <header class="site-header">
   <div class="wrap header-row">
     <details class="menu">
@@ -401,6 +406,7 @@ for (const lang of LANGS) {
 
   // Collections
   for (const c of catalog.collections) {
+    if (!colProducts(c).length) { redirect(L(lang, `/collections/${c.handle}/`), L(lang, "/collections/all/")); continue; }
     add(`/collections/${c.handle}/`, {
       title: `${tr(c.title, lang)} · ${S("seo_place", lang)}`, description: seoDesc(tr(c.title, lang), tr(c.description_html, lang), lang, "seo_collection"),
       jsonld: crumbsLd(lang, [[settings.name, "/"], [P("shop", "title", lang), "/collections/all/"], [tr(c.title, lang), `/collections/${c.handle}/`]]),
@@ -530,7 +536,8 @@ for (const lang of LANGS) {
 
   // Mediterranean Delights (old Shopify page) mirrors its collection
   const med = col("mediterranean-delights");
-  if (med) add("/pages/mediterranean-delights/", {
+  if (med && !colProducts(med).length) redirect(L(lang, "/pages/mediterranean-delights/"), L(lang, "/collections/all/"));
+  else if (med) add("/pages/mediterranean-delights/", {
     title: tr(med.title, lang), description: plain(tr(med.description_html, lang)).slice(0, 160),
     body: `<section class="section"><div class="wrap"><h1 class="page-title">${esc(tr(med.title, lang))}</h1><div class="rte lead">${tr(med.description_html, lang)}</div>${grid(colProducts(med), lang)}</div></section>`
   });
@@ -544,6 +551,9 @@ for (const lang of LANGS) {
   <div class="rte">${P("privacy", "intro_html", lang).replace("{forms}", P("privacy", FORM_KEY ? "forms_direct_html" : "forms_mailto_html", lang) + (CAPTCHA ? P("privacy", "captcha_html", lang) : ""))}${P("privacy", TRACKING ? "analytics_html" : "no_analytics_html", lang)}${P("privacy", "contact_html", lang).replace("{email}", `<a href="mailto:${settings.email}">${esc(settings.email)}</a>`).replace("{phone}", `<a href="tel:${tel}">${esc(settings.phone)}</a>`).replace("{address}", esc(`${settings.street}, ${cityLine}`))}</div>
 </div></section>`
   });
+
+  // Hidden products: old links (Google, ads, bookmarks) land on the shop instead of a 404.
+  for (const p of catalog.products.filter(p => p.hidden)) redirect(L(lang, `/products/${p.handle}/`), L(lang, "/collections/all/"));
 
   // Redirects for retired Shopify URLs
   for (const [from, to] of [["/collections/", "/collections/all/"], ["/collections/frontpage/", "/collections/all/"], ["/products/", "/collections/all/"],

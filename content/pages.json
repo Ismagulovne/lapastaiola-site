@@ -92,9 +92,9 @@
     },
     "review_1_author": "Michael M.",
     "review_2": {
-      "en": "Their balsamic selection from Modena is simply divine.",
-      "it": "La loro selezione di aceti balsamici di Modena è semplicemente divina.",
-      "es": "Su selección de balsámicos de Módena es simplemente divina."
+      "en": "",
+      "it": "",
+      "es": ""
     },
     "review_2_author": "David R.",
     "review_3": {
@@ -111,9 +111,9 @@
       "es": "Tienda"
     },
     "description": {
-      "en": "Fresh pasta, ravioli, sauces, Italian desserts and Mediterranean pantry items from La Pastaiola in Basalt, Colorado.",
-      "it": "Pasta fresca, ravioli, sughi, dolci italiani e specialità mediterranee per la dispensa da La Pastaiola a Basalt, Colorado.",
-      "es": "Pasta fresca, ravioli, salsas, postres italianos y productos mediterráneos para la despensa de La Pastaiola en Basalt, Colorado."
+      "en": "Fresh pasta, ravioli, sauces and Italian desserts made by La Pastaiola in Basalt, Colorado.",
+      "it": "Pasta fresca, ravioli, sughi e dolci italiani fatti da La Pastaiola a Basalt, Colorado.",
+      "es": "Pasta fresca, ravioli, salsas y postres italianos hechos por La Pastaiola en Basalt, Colorado."
     }
   },
   "contact": {
@@ -167,9 +167,9 @@
       "es": "Nuestra tienda"
     },
     "description": {
-      "en": "An authentic pastificio in Basalt, Colorado: fresh pasta made daily, in-house sauces and Italian imports.",
-      "it": "Un autentico pastificio a Basalt, Colorado: pasta fresca fatta ogni giorno, sughi della casa e prodotti importati dall'Italia.",
-      "es": "Un auténtico pastificio en Basalt, Colorado: pasta fresca hecha a diario, salsas de la casa e importaciones italianas."
+      "en": "An authentic pastificio in Basalt, Colorado: fresh pasta made daily and in-house sauces.",
+      "it": "Un autentico pastificio a Basalt, Colorado: pasta fresca fatta ogni giorno e sughi della casa.",
+      "es": "Un auténtico pastificio en Basalt, Colorado: pasta fresca hecha a diario y salsas de la casa."
     },
     "heading": {
       "en": "Our shop",
@@ -182,9 +182,9 @@
       "es": "Para nosotros no es solo una tienda. Es nuestro estilo de vida, de donde venimos y lo que más valoramos."
     },
     "body_html": {
-      "en": "<p>Italian food culture is about sharing a meal with family. Meals are made with attention, care and pride, using only fresh, quality ingredients. We have taken that tradition, along with our experience in the industry, to create a place where friends and family can shop for the freshest pasta and Italian imported goods.</p><p>At La Pastaiola we are an authentic <em>pastificio</em>, making fresh pasta from scratch in our kitchen with premium ingredients and traditional Italian recipes. Our bronze extruding dies give the pasta a rough, porous texture that absorbs the sauce when you finish the dish.</p><p>In the shop you'll find fresh pasta, sauces made in-house and carefully selected artisanal products made in Italy. We also create custom Italian menus for catering.</p>",
-      "it": "<p>La cultura gastronomica italiana è condividere un pasto in famiglia. I piatti si preparano con attenzione, cura e orgoglio, usando solo ingredienti freschi e di qualità. Abbiamo portato con noi questa tradizione, insieme alla nostra esperienza nel settore, per creare un luogo dove amici e famiglie possano trovare la pasta più fresca e prodotti importati dall'Italia.</p><p>La Pastaiola è un autentico <em>pastificio</em>: prepariamo la pasta fresca da zero nel nostro laboratorio, con ingredienti di prima qualità e ricette tradizionali italiane. Le nostre trafile in bronzo danno alla pasta una superficie ruvida e porosa che assorbe il sugo quando mantecate il piatto.</p><p>In negozio troverete pasta fresca, sughi preparati da noi e prodotti artigianali made in Italy selezionati con cura. Realizziamo anche menù italiani personalizzati per il catering.</p>",
-      "es": "<p>La cultura gastronómica italiana gira en torno a compartir la mesa en familia. Las comidas se preparan con atención, cariño y orgullo, usando solo ingredientes frescos y de calidad. Tomamos esa tradición, junto con nuestra experiencia en el sector, para crear un lugar donde amigos y familias puedan comprar la pasta más fresca y productos importados de Italia.</p><p>En La Pastaiola somos un auténtico <em>pastificio</em>: hacemos pasta fresca desde cero en nuestra cocina, con ingredientes de primera y recetas italianas tradicionales. Nuestros moldes de extrusión de bronce le dan a la pasta una textura rugosa y porosa que absorbe la salsa al terminar el plato.</p><p>En la tienda encontrarás pasta fresca, salsas hechas en casa y productos artesanales cuidadosamente seleccionados, hechos en Italia. También creamos menús italianos personalizados para catering.</p>"
+      "en": "<p>Italian food culture is about sharing a meal with family. Meals are made with attention, care and pride, using only fresh, quality ingredients. We have taken that tradition, along with our experience in the industry, to create a place where friends and family can shop for the freshest pasta.</p><p>At La Pastaiola we are an authentic <em>pastificio</em>, making fresh pasta from scratch in our kitchen with premium ingredients and traditional Italian recipes. Our bronze extruding dies give the pasta a rough, porous texture that absorbs the sauce when you finish the dish.</p><p>In the shop you'll find fresh pasta and sauces made in-house. We also create custom Italian menus for catering.</p>",
+      "it": "<p>La cultura gastronomica italiana è condividere un pasto in famiglia. I piatti si preparano con attenzione, cura e orgoglio, usando solo ingredienti freschi e di qualità. Abbiamo portato con noi questa tradizione, insieme alla nostra esperienza nel settore, per creare un luogo dove amici e famiglie possano trovare la pasta più fresca.</p><p>La Pastaiola è un autentico <em>pastificio</em>: prepariamo la pasta fresca da zero nel nostro laboratorio, con ingredienti di prima qualità e ricette tradizionali italiane. Le nostre trafile in bronzo danno alla pasta una superficie ruvida e porosa che assorbe il sugo quando mantecate il piatto.</p><p>In negozio troverete pasta fresca e sughi preparati da noi. Realizziamo anche menù italiani personalizzati per il catering.</p>",
+      "es": "<p>La cultura gastronómica italiana gira en torno a compartir la mesa en familia. Las comidas se preparan con atención, cariño y orgullo, usando solo ingredientes frescos y de calidad. Tomamos esa tradición, junto con nuestra experiencia en el sector, para crear un lugar donde amigos y familias puedan comprar la pasta más fresca.</p><p>En La Pastaiola somos un auténtico <em>pastificio</em>: hacemos pasta fresca desde cero en nuestra cocina, con ingredientes de primera y recetas italianas tradicionales. Nuestros moldes de extrusión de bronce le dan a la pasta una textura rugosa y porosa que absorbe la salsa al terminar el plato.</p><p>En la tienda encontrarás pasta fresca y salsas hechas en casa. También creamos menús italianos personalizados para catering.</p>"
     },
     "button": {
       "en": "See what's available",
@@ -303,9 +303,9 @@
       "es": "Kits de comida"
     },
     "lead": {
-      "en": "Planning a gathering with family and friends, or need an easy party solution? We prepare pre-packaged three-course meal kits made for your event.",
-      "it": "State organizzando un ritrovo con famiglia e amici o vi serve una soluzione semplice per una festa? Prepariamo meal kit di tre portate, già confezionati, pensati per il vostro evento.",
-      "es": "¿Estás planeando una reunión con familia y amigos o necesitas una solución fácil para tu fiesta? Preparamos kits de comida de tres tiempos, listos y pensados para tu evento."
+      "en": "Planning a gathering with family and friends, or need an easy party solution? We prepare pre-packaged three-course meal kits made for your event. Kits start at $75 per person.",
+      "it": "State organizzando un ritrovo con famiglia e amici o vi serve una soluzione semplice per una festa? Prepariamo meal kit di tre portate, già confezionati, pensati per il vostro evento. I kit partono da 75 $ a persona.",
+      "es": "¿Estás planeando una reunión con familia y amigos o necesitas una solución fácil para tu fiesta? Preparamos kits de comida de tres tiempos, listos y pensados para tu evento. Los kits empiezan desde $75 por persona."
     },
     "text": {
       "en": "Each kit includes an appetizer or salad, your choice of pasta, meat or seafood, and a dessert. If you have something specific in mind, get in touch and we'll make it happen.",
@@ -447,6 +447,19 @@
       "en": "Preferred pick-up date",
       "it": "Data di ritiro preferita",
       "es": "Fecha de recogida preferida"
+    }
+  },
+  "holiday": {
+    "until": "2027-01-02",
+    "text": {
+      "en": "Holiday hours: Dec 24 open until 6 PM · Dec 25 closed · Dec 31 open until 5 PM · Jan 1 closed. Christmas pre-orders by Dec 23; pick up at the shop during business hours.",
+      "it": "Orari delle feste: 24 dicembre aperto fino alle 18 · 25 dicembre chiuso · 31 dicembre aperto fino alle 17 · 1° gennaio chiuso. Preordini di Natale entro il 23 dicembre; ritiro in negozio negli orari di apertura.",
+      "es": "Horario festivo: 24 de diciembre abierto hasta las 6 PM · 25 de diciembre cerrado · 31 de diciembre abierto hasta las 5 PM · 1 de enero cerrado. Pedidos anticipados de Navidad hasta el 23 de diciembre; recógelos en la tienda en horario de atención."
+    },
+    "button": {
+      "en": "Pre-order",
+      "it": "Preordina",
+      "es": "Pedir"
     }
   }
 }

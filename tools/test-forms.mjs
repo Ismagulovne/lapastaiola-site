@@ -63,7 +63,16 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
     ok(/\$16\.98 \/ lb/.test(b.read("it/products/spaghetti/index.html")) && /\$16\.98 \/ lb/.test(b.read("es/products/spaghetti/index.html")), "per pound in IT/ES");
     ok(b.read("products/spaghetti/index.html").includes('"unitCode":"LBR"'), "unit price in structured data");
     ok(!/\/ lb/.test(b.read("products/pesto-alla-genovese/index.html").replace(/<a[^>]*class="card"[\s\S]*?<\/a>/g, "")), "jar products keep a plain price");
-    ok(!b.exists("products/linguine/index.html") && !order.includes('data-handle="linguine"'), "hidden shapes are off the site and the order form");
+    const isRedirect = p => b.exists(p) && /http-equiv="refresh" content="0; url=[^"]*collections\/all\//.test(b.read(p));
+    ok(isRedirect("products/linguine/index.html") && !order.includes('data-handle="linguine"'), "hidden shapes: off the order form, old link goes to the shop");
+    // Aina 20.12: only La Pastaiola's own products; holiday notice; pasta ingredients.
+    ok(["giusti-italian-handmade-panettone-fruit-cake-w-balsamic", "peranzana-olives-6-34-oz", "mushroom-tapenade-7-oz"].every(h => isRedirect(`products/${h}/index.html`) && !order.includes(`data-handle="${h}"`)), "third-party products removed");
+    ok(isRedirect("collections/mediterranean-delights/index.html") && isRedirect("pages/mediterranean-delights/index.html") && isRedirect("it/pages/mediterranean-delights/index.html"), "Mediterranean pages redirect to the shop");
+    ok(!/Giusti|Peranzana|Tapenade|balsamic/i.test(b.read("collections/all/index.html") + b.read("index.html")), "no third-party names on shop and home");
+    const hol = cat && JSON.parse(readFileSync(join(ROOT, "content", "pages.json"), "utf8")).holiday;
+    const holOn = hol && hol.until >= new Date().toISOString().slice(0, 10);
+    ok(holOn ? ["index.html", "it/index.html", "es/pages/order/index.html"].every(p => b.read(p).includes('class="holiday" data-until=')) : !b.read("index.html").includes('class="holiday"'), `holiday notice ${holOn ? "on every page" : "gone after its date"}`);
+    ok(b.read("products/spaghetti/index.html").includes("bronze-die extruded") && b.read("it/products/spaghetti/index.html").includes("trafilata al bronzo"), "pasta ingredients: bronze-die (EN/IT)");
   } finally { b.cleanup(); }
 }
 { // 2. valid key: direct sending on every form page, privacy names Web3Forms in all languages
@@ -161,10 +170,13 @@ const D = { topic: "Order", from: "from", lName: "Name", lEmail: "Email", lPhone
     const top = { location: { replaced: "", replace(u) { if (crossOrigin === "blocked") throw new Error("x"); this.replaced = u; } } };
     const html = { style: { display: "" } };
     const w = { location: { href: "https://lapastaiola.co/" } }; w.self = w; w.top = framed ? top : w;
-    vm.runInNewContext(site, { window: w, document: { addEventListener() {}, querySelectorAll: () => [], documentElement: html } });
+    vm.runInNewContext(site, { window: w, document: { addEventListener() {}, querySelectorAll: () => [], querySelector: () => null, documentElement: html } });
     return { top, html };
   };
   ok(run1(false).html.style.display === "", "not framed: page untouched");
+  const holiday = until => { const n = { dataset: { until }, hidden: false }; const w = {}; w.self = w; w.top = w;
+    vm.runInNewContext(site, { window: w, Date, document: { addEventListener() {}, querySelectorAll: () => [], querySelector: () => n, documentElement: {} } }); return n.hidden; };
+  ok(holiday("2000-01-01") === true && holiday("2999-01-01") === false, "holiday notice hides itself after its date");
   ok(run1(true).top.location.replaced === "https://lapastaiola.co/", "framed: breaks out of the frame");
   ok(run1(true, "blocked").html.style.display === "none", "framed and blocked: page hidden");
 }
