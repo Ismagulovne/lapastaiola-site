@@ -102,7 +102,77 @@
       "it": "Il servizio è eccezionale quanto la pasta. Aina e Marco sono cordialissimi, preparati e sempre disponibili.",
       "es": "El servicio es tan excepcional como la pasta. Aina y Marco son muy amables, saben muchísimo y siempre están dispuestos a ayudar."
     },
-    "review_3_author": "Olivia T."
+    "review_3_author": "Olivia T.",
+    "make": {
+      "title": {
+        "en": "How we make it",
+        "it": "Come la facciamo",
+        "es": "Cómo la hacemos"
+      },
+      "lead": {
+        "en": "Every batch is made in our shop, step by step.",
+        "it": "Ogni impasto nasce nel nostro negozio, passo dopo passo.",
+        "es": "Cada tanda se hace en nuestra tienda, paso a paso."
+      },
+      "steps": [
+        {
+          "media": "flour",
+          "video": true,
+          "title": {
+            "en": "Weighed for every batch",
+            "it": "Pesata per ogni impasto",
+            "es": "Pesada para cada tanda"
+          },
+          "text": {
+            "en": "Durum wheat flour is weighed fresh before each batch.",
+            "it": "La farina di grano duro viene pesata prima di ogni impasto.",
+            "es": "La harina de trigo duro se pesa antes de cada tanda."
+          }
+        },
+        {
+          "media": "die",
+          "video": false,
+          "title": {
+            "en": "Bronze die",
+            "it": "Trafila al bronzo",
+            "es": "Molde de bronce"
+          },
+          "text": {
+            "en": "The dough is pushed through a bronze die. It leaves a rough surface that holds the sauce.",
+            "it": "L'impasto passa da una trafila al bronzo, che lascia una superficie ruvida che trattiene il sugo.",
+            "es": "La masa pasa por un molde de bronce, que deja una superficie rugosa que retiene la salsa."
+          }
+        },
+        {
+          "media": "extrude",
+          "video": true,
+          "title": {
+            "en": "Fresh from the die",
+            "it": "Appena trafilata",
+            "es": "Recién extruida"
+          },
+          "text": {
+            "en": "Fettuccine, spaghetti and more come out fresh, shape by shape.",
+            "it": "Fettuccine, spaghetti e altri formati escono freschi, uno dopo l'altro.",
+            "es": "Fettuccine, espaguetis y más formas salen frescos, una tras otra."
+          }
+        },
+        {
+          "media": "nest",
+          "video": true,
+          "title": {
+            "en": "Nested by hand",
+            "it": "Nidi fatti a mano",
+            "es": "Nidos hechos a mano"
+          },
+          "text": {
+            "en": "Each nest is shaped by hand and goes to our counter.",
+            "it": "Ogni nido è formato a mano e va al nostro banco.",
+            "es": "Cada nido se forma a mano y va a nuestro mostrador."
+          }
+        }
+      ]
+    }
   },
   "shop": {
     "title": {

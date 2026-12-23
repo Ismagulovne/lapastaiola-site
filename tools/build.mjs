@@ -138,7 +138,7 @@ function relativize(html, path) {
   const depth = path.endsWith("/") ? segs.length : segs.length - 1;
   const pre = depth ? "../".repeat(depth) : "./";
   return html
-    .replace(/(href|src)="\/(?!\/)/g, `$1="${pre}`)
+    .replace(/(href|src|poster)="\/(?!\/)/g, `$1="${pre}`)
     .replace(/url\('\/(?!\/)/g, `url('${pre}`)
     .replace(/(content="0; url=)\/(?!\/)/g, `$1${pre}`);
 }
@@ -168,6 +168,24 @@ function langSwitcher(lang, path) {
   <summary aria-label="${esc(S("language", lang))}" title="${esc(S("language", lang))}">${GLOBE}<span>${lang.toUpperCase()}</span></summary>
   <ul class="lang-panel">${LANGS.map(l => `<li><a href="${L(l, path)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}><b>${l.toUpperCase()}</b> ${LANG_NAMES[l] || l}</a></li>`).join("")}</ul>
 </details>`;
+}
+
+// "How we make it" on the home page: short silent loops (played by site.js only while visible) and a photo.
+function makeBlock(lang) {
+  const m = pagesTxt.home?.make;
+  if (!m || !Array.isArray(m.steps) || !m.steps.length) return "";
+  const steps = m.steps.map((st, i) => {
+    const t = esc(tr(st.title, lang)), img = `/img/make/${st.media}.jpg`;
+    const media = st.video
+      ? `<video class="make-media" muted loop playsinline preload="none" poster="${img}" width="600" height="800" aria-label="${t}" data-loop><source src="/img/make/${st.media}.mp4" type="video/mp4"></video>`
+      : `<img class="make-media" src="${img}" alt="${t}" loading="lazy" decoding="async" width="600" height="800" sizes="(max-width: 600px) 92vw, 280px">`;
+    return `<li class="make-step">${media}<h3><span class="make-n">${i + 1}</span>${t}</h3><p>${esc(tr(st.text, lang))}</p></li>`;
+  }).join("");
+  return `<section class="section make" id="how-we-make-it"><div class="wrap">
+  <h2 class="section-title">${esc(tr(m.title, lang))}</h2>
+  <p class="lead center">${esc(tr(m.lead, lang))}</p>
+  <ol class="make-steps">${steps}</ol>
+</div></section>`;
 }
 
 function layout({ lang, path, title, description, body, image = "/img/og.jpg", jsonld, home = false, ogType = "website", preload = null, noindex = false }) {
@@ -379,6 +397,7 @@ for (const lang of LANGS) {
   <div><h2>${esc(P("home", "story_title", lang))}</h2><div class="rte">${P("home", "story_html", lang)}</div>
   <a class="pill pill-light" href="${L(lang, "/pages/about-us/")}">${esc(P("home", "story_button", lang))}</a></div>
 </div></section>
+${makeBlock(lang)}
 <section class="section"><div class="wrap three">
   <a class="feature" href="${L(lang, "/pages/book-master-class-1/")}"><img src="/img/pasta-room.jpg" alt="${esc(P("home", "classes_title", lang))}" loading="lazy" decoding="async" width="1200" height="900" sizes="(max-width: 600px) 92vw, 380px"><h3>${esc(P("home", "classes_title", lang))}</h3><p>${esc(P("home", "classes_text", lang))}</p></a>
   <a class="feature" href="${L(lang, "/pages/caterings-1/")}"><img src="/img/marco.jpg" alt="${esc(P("home", "catering_title", lang))}" loading="lazy" decoding="async" width="1200" height="900" sizes="(max-width: 600px) 92vw, 380px"><h3>${esc(P("home", "catering_title", lang))}</h3><p>${esc(P("home", "catering_text", lang))}</p></a>

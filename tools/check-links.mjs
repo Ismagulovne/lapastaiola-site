@@ -10,7 +10,7 @@ const html = walk(ROOT).filter(f => f.endsWith(".html"));
 const bad = new Set(); let n = 0;
 for (const f of html) {
   const s = readFileSync(f, "utf8");
-  const refs = [...s.matchAll(/(?:href|src)="([^"#?]*)/g), ...s.matchAll(/url\('([^'#?]+)'\)/g), ...s.matchAll(/content="0; url=([^"#?]+)"/g)]
+  const refs = [...s.matchAll(/(?:href|src|poster)="([^"#?]*)/g), ...s.matchAll(/url\('([^'#?]+)'\)/g), ...s.matchAll(/content="0; url=([^"#?]+)"/g)]
     .map(m => m[1]).filter(u => u && !/^(https?:|mailto:|tel:|data:|\/\/)/.test(u));
   for (const u of refs) {
     n++;

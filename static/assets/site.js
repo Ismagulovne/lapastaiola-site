@@ -16,3 +16,16 @@
   const t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
   if (t.toISOString().slice(0, 10) > n.dataset.until) n.hidden = true;
 })();
+
+// "How we make it" loops: play only while on screen, never with reduced motion or Save-Data.
+(() => {
+  const vids = document.querySelectorAll("video[data-loop]");
+  if (!vids.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  }), { threshold: 0.25 });
+  vids.forEach(v => io.observe(v));
+})();

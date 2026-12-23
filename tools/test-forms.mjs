@@ -73,6 +73,10 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
     const holOn = hol && hol.until >= new Date().toISOString().slice(0, 10);
     ok(holOn ? ["index.html", "it/index.html", "es/pages/order/index.html"].every(p => b.read(p).includes('class="holiday" data-until=')) : !b.read("index.html").includes('class="holiday"'), `holiday notice ${holOn ? "on every page" : "gone after its date"}`);
     ok(b.read("products/spaghetti/index.html").includes("bronze-die extruded") && b.read("it/products/spaghetti/index.html").includes("trafilata al bronzo"), "pasta ingredients: bronze-die (EN/IT)");
+    const homes = ["index.html", "it/index.html", "es/index.html"].map(p => b.read(p));
+    ok(homes.every(h => (h.match(/class="make-step"/g) || []).length === 4 && (h.match(/<video [^>]*muted loop playsinline preload="none"/g) || []).length === 3), "how-we-make-it: 4 steps, 3 muted lazy loops (EN/IT/ES)");
+    ok(["flour", "extrude", "nest"].every(n => b.exists(`img/make/${n}.mp4`) && b.exists(`img/make/${n}.jpg`)) && b.exists("img/make/die.jpg"), "how-we-make-it: media files shipped");
+    ok(homes[1].includes("Come la facciamo") && homes[2].includes("Cómo la hacemos"), "how-we-make-it translated (IT/ES)");
   } finally { b.cleanup(); }
 }
 { // 2. valid key: direct sending on every form page, privacy names Web3Forms in all languages
@@ -176,6 +180,9 @@ const D = { topic: "Order", from: "from", lName: "Name", lEmail: "Email", lPhone
   ok(run1(false).html.style.display === "", "not framed: page untouched");
   const holiday = until => { const n = { dataset: { until }, hidden: false }; const w = {}; w.self = w; w.top = w;
     vm.runInNewContext(site, { window: w, Date, document: { addEventListener() {}, querySelectorAll: () => [], querySelector: () => n, documentElement: {} } }); return n.hidden; };
+  const loops = reduced => { const seen = []; const w = { matchMedia: () => ({ matches: reduced }), IntersectionObserver: class { observe(v) { seen.push(v); } } }; w.self = w; w.top = w;
+    vm.runInNewContext(site, { window: w, IntersectionObserver: w.IntersectionObserver, matchMedia: w.matchMedia, navigator: {}, Date, document: { addEventListener() {}, querySelectorAll: s => s === "video[data-loop]" ? [{}, {}, {}] : [], querySelector: () => null, documentElement: {} } }); return seen.length; };
+  ok(loops(false) === 3 && loops(true) === 0, "make loops: observed, but not with reduced motion");
   ok(holiday("2000-01-01") === true && holiday("2999-01-01") === false, "holiday notice hides itself after its date");
   ok(run1(true).top.location.replaced === "https://lapastaiola.co/", "framed: breaks out of the frame");
   ok(run1(true, "blocked").html.style.display === "none", "framed and blocked: page hidden");

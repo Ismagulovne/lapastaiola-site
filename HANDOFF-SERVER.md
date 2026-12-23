@@ -22,3 +22,13 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
 - Still open: browser check of GA4/Ads/hCaptcha under CSP (Tag Assistant, browser session); Web3Forms key; owner's DNS: DMARC on .co, SPF -all + DMARC reject on .com.
 - Waiting for Aina (asked 18.12): photos for the 10 new products; GF Maccheroni still sold? (hidden now); fillings for Summer Squash & Lemon, Prosciutto & Mascarpone, Cappelletti, Cappellacci, Tortellini, Triangoli.
 - 2026-12-21: aina-answers LIVE (c6e4399, owner OK via coordinator, deploy 50746310374): 17 third-party products hidden + redirects, holiday banner until 2027-01-02, bronze-die ingredients, meal kits from $75. Question to Aina: are sauces and desserts their own?
+
+## 2026-12-23: owner's answers (via coordinator, questions-2026-12-23)
+- "How we make it" home block: owner said build and show. Branch how-we-make-it (NOT live). 4 steps: flour (IMG_2968 loop), bronze die (IMG_3028 photo), extrusion (IMG_3027 loop), nests (IMG_3032 loop); 600x800, muted, preload none, played by site.js only while visible, never with reduced motion/Save-Data. ~1 MB total. Preview artifact (owner only): https://claude.ai/artifact/FDtj3g3c7pTcBA4sK8Sxyc . Publish only after owner's "yes".
+- DNS mail protection: owner does it himself at GoDaddy this week. Records (TXT):
+  lapastaiola.co   _dmarc  "v=DMARC1; p=none; rua=mailto:info@lapastaiola.co"
+  lapastaiola.com  @       "v=spf1 -all"
+  lapastaiola.com  _dmarc  "v=DMARC1; p=reject; adkim=s; aspf=s"
+  Do not touch existing MX/TXT of lapastaiola.co (.com has no MX and no TXT as of 23.12). After he is done: verify with dig.
+- Admin first login: owner will retry himself (steps in the admin login screen: fine-grained token, only lapastaiola-site, Contents read/write, Actions read-only; one tab only).
+- Web3Forms key: ask Aina (she already has the email with steps); reminder goes via coordinator/owner.

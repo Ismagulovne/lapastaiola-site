@@ -205,3 +205,11 @@ cite { display: block; margin-top: 8px; font-style: normal; color: var(--muted);
 .form-status.ok { background: #e8f6ec; }
 .form-status.err { background: #fdecec; }
 .request button[disabled] { opacity: .6; cursor: progress; }
+/* How we make it */
+.make-steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.make-step { border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: #fff; }
+.make-media { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #eee; }
+.make-step h3, .make-step p { padding-inline: 18px; }
+.make-step h3 { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
+.make-step p { color: var(--muted); }
+.make-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--steel); color: #fff; font-size: 15px; display: inline-grid; place-items: center; }
