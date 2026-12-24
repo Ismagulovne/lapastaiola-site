@@ -102,7 +102,87 @@
       "it": "Il servizio è eccezionale quanto la pasta. Aina e Marco sono cordialissimi, preparati e sempre disponibili.",
       "es": "El servicio es tan excepcional como la pasta. Aina y Marco son muy amables, saben muchísimo y siempre están dispuestos a ayudar."
     },
-    "review_3_author": "Olivia T."
+    "review_3_author": "Olivia T.",
+    "make": {
+      "title": {
+        "en": "How we make it",
+        "it": "Come la facciamo",
+        "es": "Cómo la hacemos"
+      },
+      "lead": {
+        "en": "We make fresh pasta from scratch every day. Here's how.",
+        "it": "Facciamo pasta fresca da zero ogni giorno. Ecco come.",
+        "es": "Hacemos pasta fresca desde cero todos los días. Te mostramos cómo."
+      },
+      "steps": [
+        {
+          "media": "flour",
+          "video": true,
+          "title": {
+            "en": "Durum wheat flour",
+            "it": "Farina di grano duro",
+            "es": "Harina de trigo duro"
+          },
+          "text": {
+            "en": "We start with durum wheat flour, weighed on the scale.",
+            "it": "Si parte dalla farina di grano duro, pesata sulla bilancia.",
+            "es": "Empezamos con harina de trigo duro, pesada en la balanza."
+          }
+        },
+        {
+          "media": "die",
+          "video": false,
+          "title": {
+            "en": "Bronze die",
+            "it": "Trafila in bronzo",
+            "es": "Molde de bronce"
+          },
+          "text": {
+            "en": "Traditional bronze dies give the pasta a rough, porous texture that holds the sauce better.",
+            "it": "Le trafile tradizionali in bronzo danno alla pasta una superficie ruvida e porosa che trattiene meglio il sugo.",
+            "es": "Los moldes de bronce tradicionales dan a la pasta una textura rugosa y porosa que retiene mejor la salsa."
+          }
+        },
+        {
+          "media": "extrude",
+          "video": true,
+          "title": {
+            "en": "Fresh from the die",
+            "it": "Appena trafilata",
+            "es": "Recién extruida"
+          },
+          "text": {
+            "en": "Fettuccine, spaghetti and other shapes come out of the die fresh.",
+            "it": "Fettuccine, spaghetti e altri formati escono freschi dalla trafila.",
+            "es": "Fettuccine, espaguetis y otras formas salen frescos del molde."
+          }
+        },
+        {
+          "media": "nest",
+          "video": true,
+          "title": {
+            "en": "Nested by hand",
+            "it": "Nidi fatti a mano",
+            "es": "Nidos hechos a mano"
+          },
+          "text": {
+            "en": "Long pasta is shaped into nests by hand.",
+            "it": "La pasta lunga viene avvolta a nido a mano.",
+            "es": "La pasta larga se forma en nidos a mano."
+          }
+        }
+      ],
+      "pause": {
+        "en": "Pause videos",
+        "it": "Metti in pausa i video",
+        "es": "Pausar videos"
+      },
+      "play": {
+        "en": "Play videos",
+        "it": "Riproduci i video",
+        "es": "Reproducir videos"
+      }
+    }
   },
   "shop": {
     "title": {
