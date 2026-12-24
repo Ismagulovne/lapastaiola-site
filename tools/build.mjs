@@ -184,6 +184,7 @@ function makeBlock(lang) {
   return `<section class="section make" id="how-we-make-it"><div class="wrap">
   <h2 class="section-title">${esc(tr(m.title, lang))}</h2>
   <p class="lead center">${esc(tr(m.lead, lang))}</p>
+  <p class="center"><button type="button" class="pill pill-outline pill-sm make-toggle" data-pause="${esc(tr(m.pause, lang))}" data-play="${esc(tr(m.play, lang))}" hidden>${esc(tr(m.pause, lang))}</button></p>
   <ol class="make-steps">${steps}</ol>
 </div></section>`;
 }

@@ -17,15 +17,29 @@
   if (t.toISOString().slice(0, 10) > n.dataset.until) n.hidden = true;
 })();
 
-// "How we make it" loops: play only while on screen, never with reduced motion or Save-Data.
+// "How we make it" loops: play only while on screen, never with reduced motion or Save-Data;
+// a visible button pauses them all (WCAG 2.2.2).
 (() => {
   const vids = document.querySelectorAll("video[data-loop]");
   if (!vids.length || !("IntersectionObserver" in window)) return;
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
+  let paused = false;
+  const seen = new Set();
+  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   const io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
-    if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    if (e.isIntersecting) { seen.add(v); if (!paused) play(v); } else { seen.delete(v); v.pause(); }
   }), { threshold: 0.25 });
   vids.forEach(v => io.observe(v));
+  const btn = document.querySelector(".make-toggle");
+  if (!btn) return;
+  btn.hidden = false;
+  btn.setAttribute("aria-pressed", "false");
+  btn.addEventListener("click", () => {
+    paused = !paused;
+    btn.textContent = paused ? btn.dataset.play : btn.dataset.pause;
+    btn.setAttribute("aria-pressed", String(paused));
+    vids.forEach(v => { if (paused) v.pause(); else if (seen.has(v)) play(v); });
+  });
 })();

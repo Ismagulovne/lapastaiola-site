@@ -77,6 +77,7 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
     ok(homes.every(h => (h.match(/class="make-step"/g) || []).length === 4 && (h.match(/<video [^>]*muted loop playsinline preload="none"/g) || []).length === 3), "how-we-make-it: 4 steps, 3 muted lazy loops (EN/IT/ES)");
     ok(["flour", "extrude", "nest"].every(n => b.exists(`img/make/${n}.mp4`) && b.exists(`img/make/${n}.jpg`)) && b.exists("img/make/die.jpg"), "how-we-make-it: media files shipped");
     ok(homes[1].includes("Come la facciamo") && homes[2].includes("Cómo la hacemos"), "how-we-make-it translated (IT/ES)");
+    ok(homes.every(h => /<button type="button" class="pill pill-outline pill-sm make-toggle" data-pause="[^"]+" data-play="[^"]+" hidden>/.test(h)), "how-we-make-it: pause button for the loops");
   } finally { b.cleanup(); }
 }
 { // 2. valid key: direct sending on every form page, privacy names Web3Forms in all languages
