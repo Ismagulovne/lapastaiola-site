@@ -452,9 +452,9 @@
   "holiday": {
     "until": "2027-01-02",
     "text": {
-      "en": "Holiday hours: Dec 24 open until 6 PM · Dec 25 closed · Dec 31 open until 5 PM · Jan 1 closed. Christmas pre-orders by Dec 23; pick up at the shop during business hours.",
-      "it": "Orari delle feste: 24 dicembre aperto fino alle 18 · 25 dicembre chiuso · 31 dicembre aperto fino alle 17 · 1° gennaio chiuso. Preordini di Natale entro il 23 dicembre; ritiro in negozio negli orari di apertura.",
-      "es": "Horario festivo: 24 de diciembre abierto hasta las 6 PM · 25 de diciembre cerrado · 31 de diciembre abierto hasta las 5 PM · 1 de enero cerrado. Pedidos anticipados de Navidad hasta el 23 de diciembre; recógelos en la tienda en horario de atención."
+      "en": "Holiday hours: Dec 24 open until 6 PM · Dec 25 closed · Dec 31 open until 5 PM · Jan 1 closed.",
+      "it": "Orari delle feste: 24 dicembre aperto fino alle 18 · 25 dicembre chiuso · 31 dicembre aperto fino alle 17 · 1° gennaio chiuso.",
+      "es": "Horario festivo: 24 de diciembre abierto hasta las 6 PM · 25 de diciembre cerrado · 31 de diciembre abierto hasta las 5 PM · 1 de enero cerrado."
     },
     "button": {
       "en": "Pre-order",
