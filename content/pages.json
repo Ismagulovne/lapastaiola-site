@@ -112,7 +112,7 @@
       "lead": {
         "en": "We make fresh pasta from scratch every day. Here's how.",
         "it": "Facciamo pasta fresca da zero ogni giorno. Ecco come.",
-        "es": "Hacemos pasta fresca desde cero todos los días. Así la hacemos."
+        "es": "Hacemos pasta fresca desde cero todos los días. Te mostramos cómo."
       },
       "steps": [
         {
@@ -134,12 +134,12 @@
           "video": false,
           "title": {
             "en": "Bronze die",
-            "it": "Trafila al bronzo",
+            "it": "Trafila in bronzo",
             "es": "Molde de bronce"
           },
           "text": {
             "en": "Traditional bronze dies give the pasta a rough, porous texture that holds the sauce better.",
-            "it": "Le trafile al bronzo tradizionali danno alla pasta una superficie ruvida e porosa che trattiene meglio il sugo.",
+            "it": "Le trafile tradizionali in bronzo danno alla pasta una superficie ruvida e porosa che trattiene meglio il sugo.",
             "es": "Los moldes de bronce tradicionales dan a la pasta una textura rugosa y porosa que retiene mejor la salsa."
           }
         },
