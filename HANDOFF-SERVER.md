@@ -36,5 +36,5 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
 ## 2026-12-24
 - Owner's rule (relayed by coordinator via the Hub session): prices, invoices and payment for La Pastaiola are decided by the owner himself; do the work without waiting for payment; never ask him about the price of work and never write to the client about money. Paid services still only after his "yes".
 - holiday-text LIVE (2edd6fe, deploy 51520485057, owner OK via coordinator): past Christmas pre-order line removed, hours kept. Rollback point before it: 8b8c161.
-- how-we-make-it merged into main LOCALLY only (e6f66c4); push to main blocked by auto mode until the owner says "yes" in this chat. After push: check home EN/IT/ES, 7 files in img/make, speed vs before (200 req avg 0.34 s).
+- how-we-make-it LIVE: main c0dbe3c (merge e6f66c4), deploy 51521807957 success. Pushed by the Hub session after the owner's direct "yes" in its chat (my push was blocked by auto mode). Verified live: EN/IT/ES 4 steps + 3 videos, 7 files in img/make 200, order form + Ads label in place, 200 requests avg 0.31 s (before 0.34 s). Rollback: git revert -m 1 e6f66c4.
 - Google shows Jan 1 10:00-17:00, the site says closed: the site is right (Aina 20.12); Google hours are Aina's task.
