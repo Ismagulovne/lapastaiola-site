@@ -32,3 +32,9 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
   Do not touch existing MX/TXT of lapastaiola.co (.com has no MX and no TXT as of 23.12). After he is done: verify with dig.
 - Admin first login: owner will retry himself (steps in the admin login screen: fine-grained token, only lapastaiola-site, Contents read/write, Actions read-only; one tab only).
 - Web3Forms key: ask Aina (she already has the email with steps); reminder goes via coordinator/owner.
+
+## 2026-12-24
+- Owner's rule (relayed by coordinator via the Hub session): prices, invoices and payment for La Pastaiola are decided by the owner himself; do the work without waiting for payment; never ask him about the price of work and never write to the client about money. Paid services still only after his "yes".
+- holiday-text LIVE (2edd6fe, deploy 51520485057, owner OK via coordinator): past Christmas pre-order line removed, hours kept. Rollback point before it: 8b8c161.
+- how-we-make-it merged into main LOCALLY only (e6f66c4); push to main blocked by auto mode until the owner says "yes" in this chat. After push: check home EN/IT/ES, 7 files in img/make, speed vs before (200 req avg 0.34 s).
+- Google shows Jan 1 10:00-17:00, the site says closed: the site is right (Aina 20.12); Google hours are Aina's task.
