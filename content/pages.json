@@ -208,9 +208,9 @@
       "es": "Llama, escribe o visita La Pastaiola en Basalt, Colorado."
     },
     "lead": {
-      "en": "Online checkout is paused for now. To order fresh pasta, sauces or desserts, call or email us with what you need and when you'd like to pick it up.",
-      "it": "Per ora gli acquisti online sono sospesi. Per ordinare pasta fresca, sughi o dolci, chiamateci o scriveteci un'email indicando cosa vi serve e quando vorreste ritirarlo.",
-      "es": "Por ahora el pago en línea está en pausa. Para pedir pasta fresca, salsas o postres, llámanos o escríbenos con lo que necesitas y cuándo te gustaría recogerlo."
+      "en": "There is no online payment for now. To order fresh pasta, sauces or desserts, use our online order form, or call or email us with what you need and when you'd like to pick it up.",
+      "it": "Per ora il pagamento online non è disponibile. Per ordinare pasta fresca, sughi o dolci, compilate il modulo d'ordine online, chiamateci o scriveteci un'email indicando cosa vi serve e quando vorreste ritirarlo.",
+      "es": "Por ahora no hay pago en línea. Para pedir pasta fresca, salsas o postres, llena nuestro formulario de pedido en línea, llámanos o escríbenos con lo que necesitas y cuándo te gustaría recogerlo."
     }
   },
   "about": {
@@ -280,8 +280,8 @@
     },
     "description": {
       "en": "Hands-on fresh pasta classes in Basalt, Colorado, on request: $150 per person, groups of up to 6, 2–3 hours, all ingredients and tools provided.",
-      "it": "Corsi pratici di pasta fresca a Basalt, Colorado. Gruppi fino a 6 persone, 2–3 ore, ingredienti e attrezzatura inclusi.",
-      "es": "Clases prácticas de pasta fresca en Basalt, Colorado. Grupos de hasta 6 personas, de 2 a 3 horas, con todos los ingredientes y utensilios incluidos."
+      "it": "Corsi pratici di pasta fresca a Basalt, Colorado, su richiesta: $150 a persona, gruppi fino a 6 persone, 2–3 ore, tutto incluso.",
+      "es": "Clases prácticas de pasta fresca en Basalt, Colorado, a pedido: $150 por persona, grupos de hasta 6, de 2 a 3 horas, todo incluido."
     },
     "heading": {
       "en": "Discover the ultimate pasta-making experience",
@@ -296,7 +296,7 @@
     "price_line": {
       "en": "per person · about 2–3 hours · up to 6 guests · on request, you pick the date",
       "it": "a persona · circa 2–3 ore · fino a 6 partecipanti · su richiesta, scegli tu la data",
-      "es": "por persona · unas 2–3 horas · hasta 6 personas · a pedido, usted elige la fecha"
+      "es": "por persona · unas 2–3 horas · hasta 6 personas · a pedido, tú eliges la fecha"
     },
     "button": {
       "en": "Request a class",
@@ -310,7 +310,7 @@
     },
     "kids_title": {
       "en": "Kids' pasta fun",
-      "it": "Pasta per bambini",
+      "it": "Corsi di pasta per bambini",
       "es": "Pasta divertida para niños"
     },
     "kids_html": {
@@ -531,6 +531,12 @@
   },
   "holiday": {
     "until": "2027-01-02",
+    "special_hours": [
+      { "date": "2026-12-24", "open": "10:00", "close": "18:00" },
+      { "date": "2026-12-25", "closed": true },
+      { "date": "2026-12-31", "open": "10:00", "close": "17:00" },
+      { "date": "2027-01-01", "closed": true }
+    ],
     "text": {
       "en": "Holiday hours: Dec 24 open until 6 PM · Dec 25 closed · Dec 31 open until 5 PM · Jan 1 closed.",
       "it": "Orari delle feste: 24 dicembre aperto fino alle 18 · 25 dicembre chiuso · 31 dicembre aperto fino alle 17 · 1° gennaio chiuso.",

@@ -73,6 +73,13 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
     const holOn = hol && hol.until >= new Date().toISOString().slice(0, 10);
     ok(holOn ? ["index.html", "it/index.html", "es/pages/order/index.html"].every(p => b.read(p).includes('class="holiday" data-until=')) : !b.read("index.html").includes('class="holiday"'), `holiday notice ${holOn ? "on every page" : "gone after its date"}`);
     ok(b.read("products/spaghetti/index.html").includes("bronze-die extruded") && b.read("it/products/spaghetti/index.html").includes("trafilata al bronzo"), "pasta ingredients: bronze-die (EN/IT)");
+    const orgOf = p => [...b.read(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j.openingHoursSpecification);
+    const special = p => orgOf(p).openingHoursSpecification.filter(h => h.validFrom);
+    ok(["index.html", "it/index.html", "es/pages/contact-us/index.html"].every(p => {
+      const l = special(p), jan = l.find(h => h.validFrom === "2027-01-01");
+      return !holOn ? l.length === 0 : !hol.special_hours || (l.length === hol.special_hours.length && (!jan || (jan.validThrough === "2027-01-01" && jan.opens === "00:00" && jan.closes === "00:00")));
+    }), "holiday dates in structured data, closed days as 00:00-00:00");
+    ok(!/<h3/.test(b.read("collections/sauces/index.html").split("<main")[1]) && /class="card-body"><h2>/.test(b.read("collections/sauces/index.html")), "collection page: product names follow h1 as h2");
     const homes = ["index.html", "it/index.html", "es/index.html"].map(p => b.read(p));
     ok(homes.every(h => (h.match(/class="make-step"/g) || []).length === 4 && (h.match(/<video [^>]*muted loop playsinline preload="none"/g) || []).length === 3), "how-we-make-it: 4 steps, 3 muted lazy loops (EN/IT/ES)");
     ok(["flour", "extrude", "nest"].every(n => b.exists(`img/make/${n}.mp4`) && b.exists(`img/make/${n}.jpg`)) && b.exists("img/make/die.jpg"), "how-we-make-it: media files shipped");

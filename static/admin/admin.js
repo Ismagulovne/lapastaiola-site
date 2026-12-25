@@ -595,11 +595,17 @@
   }
   function viewPage(key) {
     const page = S.data.pages[key], names = T("page_names"), labels = FIELD[S.ui] || FIELD.en;
-    const fields = Object.keys(page).map(f => {
-      const [label, hint] = labels[f] || FIELD.en[f] || [humanize(f)];
-      if (isLoc(page[f])) return locField(page, f, { label, hint, kind: /email_body/.test(f) ? "area" : undefined });
-      return h("div", { class: "field" }, h("label", {}, label), textInput(page[f], v => { page[f] = v; }));
+    // Nested blocks (lists of steps, holiday dates) are walked field by field, so an edit never replaces a whole block with text.
+    const fieldsOf = (obj, path = "") => Object.keys(obj).flatMap(f => {
+      const v = obj[f], [name, hint] = labels[f] || FIELD.en[f] || [humanize(f)];
+      const label = path ? `${path} › ${name}` : name;
+      if (isLoc(v)) return [locField(obj, f, { label, hint, kind: /email_body/.test(f) ? "area" : undefined })];
+      if (Array.isArray(v)) return v.flatMap((x, i) => x && typeof x === "object" ? fieldsOf(x, `${label} ${i + 1}`) : []);
+      if (v && typeof v === "object") return fieldsOf(v, label);
+      if (typeof v !== "string" || f === "media") return [];
+      return [h("div", { class: "field" }, h("label", {}, label), textInput(v, x => { obj[f] = x; }))];
     });
+    const fields = fieldsOf(page);
     return [
       h("p", {}, h("button", { type: "button", class: "link", onclick: () => { S.view.id = null; renderMain(); } }, `‹ ${T("back")}`)),
       h("h1", {}, names[key] || humanize(key)), langTabs(page),

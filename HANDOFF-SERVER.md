@@ -39,3 +39,18 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
 - how-we-make-it LIVE: main c0dbe3c (merge e6f66c4), deploy 51521807957 success. Pushed by the Hub session after the owner's direct "yes" in its chat (my push was blocked by auto mode). Verified live: EN/IT/ES 4 steps + 3 videos, 7 files in img/make 200, order form + Ads label in place, 200 requests avg 0.31 s (before 0.34 s). Rollback: git revert -m 1 e6f66c4.
 - Google shows Jan 1 10:00-17:00, the site says closed: the site is right (Aina 20.12); Google hours are Aina's task.
 - 2026-12-24, re-check after session restart: live main c0dbe3c; home EN/IT/ES 200 with 4 steps each; 7 img/make files identical to the repo; order (EN/IT/ES), catering and meal-kits pages 200 with form, request.js and Ads label (markup check only, no test order sent); 100 requests all 200, avg 0.29 s, max 0.35 s.
+
+## 2026-12-25: site audit (branch audit-2026-12-25, NOT live, needs the owner's "yes")
+Done in the branch:
+- Structured data: Dec 24, 25, 31 and Jan 1 hours are now sent to search engines (before, only the regular Friday 10-19 was there, so Jan 1 looked open). Source: pages.json -> holiday.special_hours; keep in step with holiday.text. Dropped automatically with the banner after holiday.until.
+- Accessibility: product names on collection pages are h2 (was h1 -> h3); both menus have a translated label; the loop button no longer has aria-pressed together with a changing name.
+- Texts EN/IT/ES: online ordering is mentioned in the top bar, contact page and search snippets; class price and "on request" added to IT/ES snippets; IT/ES product snippets no longer have a gender mismatch; small EN/IT/ES corrections.
+- Admin: nested fields ("How we make it", holiday dates) are edited one by one. Before, such a block was one text box and an edit there would have replaced the whole block.
+Checked, no change needed: 144 pages, titles, canonical, hreflang, sitemap, robots, links, image alt and sizes, contrast of the main text and background colours (at least 4.5:1, computed).
+Questions for Aina (NOT sent; ask only with the owner's OK):
+1. Vegan: the site says ALL pasta can be made vegan, also next to the ravioli, whose listed fillings contain cheese. Is there a vegan filled pasta? (allergies)
+2. Tagliatelle: the text says "Only In-store purchases", but it can be ordered in the form. Which is right?
+3. Sauces: "best local ingredients", while the recipes list Italian tomatoes and Pecorino. Keep "local"?
+4. Classes: "everyone needs their own paid spot" and "children under 6 join for free". Is a child counted in the 6 places?
+5. Sunday: the site says closed; a web search summary of the Toast listing (355 Gold Rivers Ct) says open daily 10:00-18:45. Which is right? (Toast page itself not opened)
+Not checked: Google Business hours for Jan 1 (needs a browser), Lighthouse, real screen reader, visual check in a browser.

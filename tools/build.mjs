@@ -235,7 +235,7 @@ ${HOLIDAY ? `<div class="holiday" data-until="${esc(HOLIDAY)}"><div class="wrap"
   <div class="wrap header-row">
     <details class="menu">
       <summary aria-label="${esc(S("menu", lang))}"><span></span><span></span><span></span></summary>
-      <nav class="menu-panel">${nav}</nav>
+      <nav class="menu-panel" aria-label="${esc(S("menu", lang))}">${nav}</nav>
     </details>
     <a class="brand" href="${L(lang, "/")}"><img src="/img/logo.png" alt="${esc(settings.name)}" width="180" height="90" sizes="180px"></a>
     <div class="header-actions">
@@ -243,7 +243,7 @@ ${HOLIDAY ? `<div class="holiday" data-until="${esc(HOLIDAY)}"><div class="wrap"
       <a class="pill pill-sm header-cta" href="${L(lang, "/pages/order/")}">${esc(S("order", lang))}</a>
     </div>
   </div>
-  <nav class="wrap desktop-nav" aria-label="Main">${nav}</nav>
+  <nav class="wrap desktop-nav" aria-label="${esc(S("menu", lang))}">${nav}</nav>
 </header>
 <main id="main">
 ${body}
@@ -269,11 +269,12 @@ ${body}
 `;
 }
 
-const card = (p, lang) => `<a class="card" href="${L(lang, `/products/${p.handle}/`)}">
+// h: heading level of the card names (h2 where the cards follow the page title directly).
+const card = (p, lang, h = "h3") => `<a class="card" href="${L(lang, `/products/${p.handle}/`)}">
   <div class="card-media"><img src="${imgOf(p)}" alt="${esc(tr(p.title, lang))}" loading="lazy" decoding="async" width="450" height="450" sizes="(max-width: 719px) 46vw, (max-width: 1039px) 31vw, 280px"></div>
-  <div class="card-body"><h3>${esc(tr(p.title, lang))}</h3><p class="price">${priceLabel(p, lang)}</p></div>
+  <div class="card-body"><${h}>${esc(tr(p.title, lang))}</${h}><p class="price">${priceLabel(p, lang)}</p></div>
 </a>`;
-const grid = (list, lang) => `<div class="grid">${list.map(p => card(p, lang)).join("")}</div>`;
+const grid = (list, lang, h) => `<div class="grid">${list.map(p => card(p, lang, h)).join("")}</div>`;
 const colProducts = c => c.products.map(prod).filter(Boolean);
 
 const orderBox = (what, lang, handle = "") => `<div class="order-box">
@@ -347,6 +348,12 @@ const hero = (img, inner, small = false) =>
 const DAY_NAMES = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
 const BIZ_ID = `${SITE_URL}/#business`;
 const allPrices = products.flatMap(pricesOf);
+// Holiday dates for search engines (content/pages.json → holiday.special_hours); keep them in step with holiday.text.
+// A closed day is written as 00:00-00:00, as Google's structured data guide asks.
+const specialHours = (HOLIDAY && Array.isArray(pagesTxt.holiday.special_hours) ? pagesTxt.holiday.special_hours : [])
+  .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d?.date || "") && (d.closed || (validTime(d.open) && validTime(d.close))))
+  .map(d => ({ "@type": "OpeningHoursSpecification", validFrom: d.date, validThrough: d.date,
+    opens: d.closed ? "00:00" : fmtTime(d.open, "24h"), closes: d.closed ? "00:00" : fmtTime(d.close, "24h") }));
 const orgLd = lang => ({
   "@context": "https://schema.org", "@type": ["Store", "FoodEstablishment"], "@id": BIZ_ID,
   name: settings.name, legalName: settings.legal_name, url: SITE_URL + L(lang, "/"), description: P("home", "description", lang),
@@ -355,7 +362,7 @@ const orgLd = lang => ({
   address: { "@type": "PostalAddress", streetAddress: settings.street, addressLocality: settings.city, addressRegion: settings.state, postalCode: settings.zip, addressCountry: "US" },
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${settings.street}, ${cityLine}`)}`,
   areaServed: ["Basalt, CO", "Aspen, CO", "Carbondale, CO", "Glenwood Springs, CO", "Snowmass Village, CO", "Roaring Fork Valley"],
-  openingHoursSpecification: settings.hours.filter(d => !d.closed && validTime(d.open) && validTime(d.close)).map(d => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${DAY_NAMES[d.day]}`, opens: fmtTime(d.open, "24h"), closes: fmtTime(d.close, "24h") })),
+  openingHoursSpecification: settings.hours.filter(d => !d.closed && validTime(d.open) && validTime(d.close)).map(d => ({ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${DAY_NAMES[d.day]}`, opens: fmtTime(d.open, "24h"), closes: fmtTime(d.close, "24h") })).concat(specialHours),
   sameAs: [settings.instagram, settings.facebook].filter(Boolean),
   ...(allPrices.length ? { makesOffer: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...allPrices).toFixed(2), highPrice: Math.max(...allPrices).toFixed(2) } } : {})
 });
@@ -434,7 +441,7 @@ ${makeBlock(lang)}
   <p class="crumbs"><a href="${L(lang, "/collections/all/")}">${esc(P("shop", "title", lang))}</a> / ${esc(tr(c.title, lang))}</p>
   <h1 class="page-title">${esc(tr(c.title, lang))}</h1>
   ${tr(c.description_html, lang) ? `<div class="rte lead">${tr(c.description_html, lang)}</div>` : ""}
-  ${grid(colProducts(c), lang)}
+  ${grid(colProducts(c), lang, "h2")}
 </div></section>`
     });
   }
@@ -559,7 +566,7 @@ ${makeBlock(lang)}
   if (med && !colProducts(med).length) redirect(L(lang, "/pages/mediterranean-delights/"), L(lang, "/collections/all/"));
   else if (med) add("/pages/mediterranean-delights/", {
     title: tr(med.title, lang), description: plain(tr(med.description_html, lang)).slice(0, 160),
-    body: `<section class="section"><div class="wrap"><h1 class="page-title">${esc(tr(med.title, lang))}</h1><div class="rte lead">${tr(med.description_html, lang)}</div>${grid(colProducts(med), lang)}</div></section>`
+    body: `<section class="section"><div class="wrap"><h1 class="page-title">${esc(tr(med.title, lang))}</h1><div class="rte lead">${tr(med.description_html, lang)}</div>${grid(colProducts(med), lang, "h2")}</div></section>`
   });
 
   // Privacy policy: the analytics section appears only while the Google tag is switched on.

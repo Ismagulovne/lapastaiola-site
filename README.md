@@ -22,7 +22,7 @@ admin panel ──(GitHub API, commits to content/ and static/img/p/)──┘
 |---|---|
 | `content/settings.json` | Business info, opening hours, announcement bar, site languages |
 | `content/catalog.json` | Products (title, description, price, options, photo, hidden) and collections (order, shown on Shop page) |
-| `content/pages.json` | Texts of every page |
+| `content/pages.json` | Texts of every page. `holiday`: banner text, last day (`until`) and `special_hours` (the same dates for search engines) |
 | `content/strings.json` | Buttons, menu and small labels |
 | `static/` | CSS, JS, photos (`static/img/p/` = product photos) and the admin panel (`static/admin/`) |
 | `tools/build.mjs` | Generates every page in every language into `dist/` |

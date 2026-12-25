@@ -35,11 +35,9 @@
   const btn = document.querySelector(".make-toggle");
   if (!btn) return;
   btn.hidden = false;
-  btn.setAttribute("aria-pressed", "false");
   btn.addEventListener("click", () => {
     paused = !paused;
     btn.textContent = paused ? btn.dataset.play : btn.dataset.pause;
-    btn.setAttribute("aria-pressed", String(paused));
     vids.forEach(v => { if (paused) v.pause(); else if (seen.has(v)) play(v); });
   });
 })();
