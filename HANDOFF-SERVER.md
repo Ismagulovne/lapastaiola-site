@@ -40,7 +40,8 @@ Main docs: README.md. Laptop session archived; final handoff: ~/projects/handoff
 - Google shows Jan 1 10:00-17:00, the site says closed: the site is right (Aina 20.12); Google hours are Aina's task.
 - 2026-12-24, re-check after session restart: live main c0dbe3c; home EN/IT/ES 200 with 4 steps each; 7 img/make files identical to the repo; order (EN/IT/ES), catering and meal-kits pages 200 with form, request.js and Ads label (markup check only, no test order sent); 100 requests all 200, avg 0.29 s, max 0.35 s.
 
-## 2026-12-25: site audit (branch audit-2026-12-25, NOT live, needs the owner's "yes")
+## 2026-12-25: site audit LIVE (7e2e037, deploy 51754962206, owner's "yes" in this chat)
+Verified live: EN/IT/ES pages, 7 menu links each, 4 holiday dates in structured data, order form 40 rows + Ads label (no test order sent). Rollback: git revert 7e2e037, push main. Backup: ~/projects/handoffs/backup-lapastaiola-2026-12-25/. Draft of the questions for Aina: ~/projects/handoffs/lapastaiola-aina-questions-2026-12-25.md (owner reads first).
 Done in the branch:
 - Structured data: Dec 24, 25, 31 and Jan 1 hours are now sent to search engines (before, only the regular Friday 10-19 was there, so Jan 1 looked open). Source: pages.json -> holiday.special_hours; keep in step with holiday.text. Dropped automatically with the banner after holiday.until.
 - Accessibility: product names on collection pages are h2 (was h1 -> h3); both menus have a translated label; the loop button no longer has aria-pressed together with a changing name.
