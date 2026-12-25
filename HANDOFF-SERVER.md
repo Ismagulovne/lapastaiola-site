@@ -55,3 +55,7 @@ Questions for Aina (NOT sent; ask only with the owner's OK):
 4. Classes: "everyone needs their own paid spot" and "children under 6 join for free". Is a child counted in the 6 places?
 5. Sunday: the site says closed; a web search summary of the Toast listing (355 Gold Rivers Ct) says open daily 10:00-18:45. Which is right? (Toast page itself not opened)
 Not checked: Google Business hours for Jan 1 (needs a browser), Lighthouse, real screen reader, visual check in a browser.
+
+## 2026-12-25: vegan note (branch vegan-note, NOT live, needs the owner's "yes")
+- Before: "All pastas can be made vegan" showed on every pasta page, including ravioli with cheese and meat agnolotti. Now only plain pasta with `vegan_option: true`; the note is removed from the 6 filled products and potato gnocchi (ingredients unknown).
+- The letter with 5 questions went to Aina on Dec 25 (sent by the coordinator, owner's OK). Adjust the note when she answers question 1.

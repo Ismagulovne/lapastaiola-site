@@ -165,9 +165,9 @@
     "es": "(escribe los productos que quieres)"
   },
   "vegan_note": {
-    "en": "All pastas can be made vegan or with eggs. Tell us which when you order.",
-    "it": "Tutta la nostra pasta può essere preparata vegana o all'uovo. Indicatelo quando ordinate.",
-    "es": "Todas las pastas se pueden hacer veganas o con huevo. Indícanos cuál prefieres al hacer tu pedido."
+    "en": "Plain pasta (without filling) can be made vegan or with eggs. Tell us which when you order.",
+    "it": "La pasta semplice (senza ripieno) può essere preparata vegana o all'uovo. Indicatelo quando ordinate.",
+    "es": "La pasta simple (sin relleno) se puede hacer vegana o con huevo. Indícanos cuál prefieres al hacer tu pedido."
   },
   "related": {
     "en": "You may also like",

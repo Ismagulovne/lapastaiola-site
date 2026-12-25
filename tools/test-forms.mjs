@@ -73,6 +73,10 @@ const expectedRows = catalog.products.filter(p => !p.hidden && p.handle !== "fre
     const holOn = hol && hol.until >= new Date().toISOString().slice(0, 10);
     ok(holOn ? ["index.html", "it/index.html", "es/pages/order/index.html"].every(p => b.read(p).includes('class="holiday" data-until=')) : !b.read("index.html").includes('class="holiday"'), `holiday notice ${holOn ? "on every page" : "gone after its date"}`);
     ok(b.read("products/spaghetti/index.html").includes("bronze-die extruded") && b.read("it/products/spaghetti/index.html").includes("trafilata al bronzo"), "pasta ingredients: bronze-die (EN/IT)");
+    // Allergies: the vegan note may appear only on plain pasta marked vegan_option, never on filled pasta or gnocchi.
+    const FILLED = ["butternut-squash-ricotta-ravioli", "meat-agnolotti", "cappelletti", "cappellacci", "tortellini", "triangoli", "potato-gnocchi"];
+    ok(["", "it/", "es/"].every(l => FILLED.every(h => !/vegan/i.test(b.read(`${l}products/${h}/index.html`)))), "no vegan promise on filled pasta and gnocchi (EN/IT/ES)");
+    ok(["", "it/", "es/"].every(l => /class="note">[^<]*vegan/i.test(b.read(`${l}products/spaghetti/index.html`))), "plain pasta keeps the vegan note (EN/IT/ES)");
     const orgOf = p => [...b.read(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j.openingHoursSpecification);
     const special = p => orgOf(p).openingHoursSpecification.filter(h => h.validFrom);
     ok(["index.html", "it/index.html", "es/pages/contact-us/index.html"].every(p => {

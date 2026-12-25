@@ -447,7 +447,6 @@ ${makeBlock(lang)}
   }
 
   // Products
-  const PASTA = new Set(["raviolis-short-pasta", "string-pastas", "short-pastas"]);
   for (const p of products) {
     const cols = catalog.collections.filter(c => c.products.includes(p.handle));
     const firstCol = cols.find(c => c.show_in_shop) || cols[0];
@@ -469,7 +468,7 @@ ${makeBlock(lang)}
       <p class="price price-lg">${priceLabel(p, lang)}</p>
       ${variants}
       <div class="rte">${desc}</div>
-      ${cols.some(c => PASTA.has(c.handle)) ? `<p class="note">${esc(S("vegan_note", lang))}</p>` : ""}
+      ${p.vegan_option === true ? `<p class="note">${esc(S("vegan_note", lang))}</p>` : ""}
       ${isClass ? `<div class="actions"><a class="pill" href="${L(lang, "/pages/book-master-class-1/")}">${esc(S("class_details", lang))}</a></div>` : orderBox(title, lang, p.handle)}
     </div>
   </div>
